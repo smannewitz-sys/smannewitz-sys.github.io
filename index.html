@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stephan Mannewitz</title>
-<meta name="description" content="Stephan Mannewitz, Head of Supply Chain bei IONTO Health &amp; Beauty. Notizen zu Aktien, Wirtschaft und Gesellschaft.">
+<meta name="description" content="Stephan Mannewitz, Head of Supply Chain bei IONTO Health &amp; Beauty im Raum Leipzig: Einkauf, Produktionsplanung und Lieferantenmanagement.">
 <link rel="canonical" href="https://smannewitz-sys.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stephan Mannewitz">
 <meta property="og:locale" content="de_DE">
 <meta property="og:url" content="https://smannewitz-sys.github.io/">
-<meta property="og:title" content="Stephan Mannewitz · Supply Chain, Einkauf, Märkte">
-<meta property="og:description" content="Stephan Mannewitz, Head of Supply Chain bei IONTO Health &amp; Beauty. Notizen zu Aktien, Wirtschaft und Gesellschaft.">
+<meta property="og:title" content="Stephan Mannewitz · Head of Supply Chain">
+<meta property="og:description" content="Stephan Mannewitz, Head of Supply Chain bei IONTO Health &amp; Beauty im Raum Leipzig: Einkauf, Produktionsplanung und Lieferantenmanagement.">
 <meta property="og:image" content="https://smannewitz-sys.github.io/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Stephan Mannewitz – Supply Chain, Einkauf, Märkte">
+<meta property="og:image:alt" content="Stephan Mannewitz – Head of Supply Chain, Raum Leipzig">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -83,7 +83,9 @@ nav.main a, .brand { white-space: nowrap; }
 .hero { padding-block: var(--space-7) var(--space-6); }
 .hero-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-5); align-items: end; }
 @media (min-width: 820px) { .hero-grid { grid-template-columns: minmax(0, 1fr) 260px; } }
-.hero h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.06; font-weight: 700; letter-spacing: -0.03em; max-width: 14ch; }
+.hero h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.06; font-weight: 700; letter-spacing: -0.03em; max-width: 20ch; }
+.hero .tagline { margin-top: var(--space-3); font-size: clamp(24px, 3.4vw, 32px); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
+.hero .tagline em { font-style: normal; color: var(--accent); }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .hero .lede { margin-top: var(--space-4); font-size: 21px; line-height: 31px; color: var(--ink-muted); max-width: 34em; }
 .hero .ctas { margin-top: var(--space-5); display: flex; flex-wrap: wrap; gap: var(--space-3); }
@@ -94,23 +96,6 @@ nav.main a, .brand { white-space: nowrap; }
 .btn-ghost:hover { background: var(--surface-muted); }
 .portrait-img { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--hairline); background: var(--surface-muted); }
 @media (max-width: 819px) { .portrait-img { max-width: 240px; } }
-
-/* Featured */
-.featured {
-  border-radius: var(--radius-lg); background: var(--surface-muted); overflow: hidden;
-  display: grid; grid-template-columns: 1fr;
-}
-@media (min-width: 820px) { .featured { grid-template-columns: 1.1fr 1fr; } }
-.featured .art { min-height: 240px; position: relative; background: linear-gradient(160deg, #0b2b52 0%, #0a0a0c 100%); color: var(--ink); padding: var(--space-5); display: flex; flex-direction: column; justify-content: space-between; }
-.featured .art .big { font-size: clamp(56px, 9vw, 96px); line-height: 1; font-weight: 600; letter-spacing: -0.04em; }
-.featured .art .big span { color: var(--accent); }
-.featured .art .cap { font-size: 14px; line-height: 20px; opacity: .7; max-width: 26em; }
-.featured .body { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
-.featured .badge { display: inline-flex; width: fit-content; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--accent-fill); color: var(--accent-ink); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-.featured h2 { font-size: clamp(26px, 3.4vw, 32px); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
-.featured p { color: var(--ink-muted); }
-.more { color: var(--accent); font-weight: 500; font-size: 15px; }
-.more:hover { text-decoration: underline; }
 
 /* Stats strip */
 .stats { margin-top: var(--space-5); padding-block: var(--space-4); border-block: 1px solid var(--hairline); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
@@ -134,6 +119,7 @@ section.block { padding-block: var(--space-7) 0; }
 .notes p { font-size: 15px; line-height: 23px; color: var(--ink-muted); margin-top: 2px; }
 .notes .meta { font-size: 13px; color: var(--ink-muted); white-space: nowrap; }
 .notes .arr { color: var(--ink-muted); transition: transform .2s ease, color .2s ease; }
+.notes-hint { margin-top: var(--space-3); font-size: 14px; line-height: 20px; color: var(--ink-muted); }
 .notes a:hover h3 { color: var(--accent); }
 .notes a:hover .arr { color: var(--accent); transform: translateX(3px); }
 @media (max-width: 719px) { .notes .arr { display: none; } }
@@ -154,7 +140,7 @@ section.block { padding-block: var(--space-7) 0; }
 @media (min-width: 560px) { .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 900px) { .topics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .topic { border: 1px solid var(--hairline); border-radius: var(--radius-lg); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); min-height: 180px; transition: background .2s ease; }
-.topic:hover { background: var(--surface-muted); }
+a.topic:hover { background: var(--surface-muted); }
 .topic h3 { font-size: 19px; line-height: 26px; font-weight: 600; }
 .topic p { font-size: 15px; line-height: 22px; color: var(--ink-muted); flex: 1; }
 .topic .open { font-size: 14px; color: var(--accent); font-weight: 500; }
@@ -207,10 +193,9 @@ html { scroll-padding-top: 76px; }
       <span class="brand-name">Stephan Mannewitz</span>
     </a>
     <nav class="main" aria-label="Hauptnavigation">
-      <a href="#notizen">Notizen</a>
-      <a href="depot.html">Depot</a>
       <a href="#ueber-mich">Über mich</a>
-      <a href="#themen" class="opt">Themen</a>
+      <a href="#schwerpunkte" class="opt">Schwerpunkte</a>
+      <a href="#notizen">Notizen</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
   </div>
@@ -222,12 +207,13 @@ html { scroll-padding-top: 76px; }
     <section class="hero">
       <div class="hero-grid">
         <div>
-          <span class="label">Supply Chain · Einkauf · Märkte</span>
-          <h1 style="margin-top:16px">Zahlen lesen, <em>Dinge ordnen.</em></h1>
-          <p class="lede">Ich leite die Supply Chain bei IONTO Health &amp; Beauty in der Nähe von Leipzig: Einkauf, Produktionsplanung und Lieferantenmanagement. Hier schreibe ich auf, was ich nebenbei auseinandernehme: Unternehmen und ihre Kennzahlen sowie Fragen von Wirtschaft und Gesellschaft.</p>
+          <span class="label">Head of Supply Chain · Raum Leipzig</span>
+          <h1 style="margin-top:16px">Stephan Mannewitz</h1>
+          <p class="tagline">Zahlen lesen, <em>Dinge ordnen.</em></p>
+          <p class="lede">Ich verantworte Einkauf, Produktionsplanung und Lieferantenmanagement bei IONTO Health &amp; Beauty, einem Hersteller von Kosmetikgeräten. Mein Weg dorthin begann 2003 als Elektroinstallateur im selben Unternehmen.</p>
           <div class="ctas">
-            <a class="btn btn-primary" href="#notizen">Neueste Notizen</a>
-            <a class="btn btn-ghost" href="#ueber-mich">Über mich</a>
+            <a class="btn btn-primary" href="#kontakt">Kontakt aufnehmen</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/stephan-mannewitz/" target="_blank" rel="noopener">LinkedIn ↗<span class="sr-only"> (öffnet in neuem Fenster)</span></a>
           </div>
         </div>
         <img class="portrait-img" src="foto.jpg" width="860" height="1075" alt="Stephan Mannewitz im grauen Anzug mit Fliege">
@@ -235,33 +221,55 @@ html { scroll-padding-top: 76px; }
       </div>
     </section>
 
-    <article class="featured" aria-labelledby="feat-title">
-      <div class="art" aria-hidden="true">
-        <span class="label" style="color:inherit;opacity:.7">Aktien</span>
-        <div class="big num">15,3<span>×</span></div>
-        <p class="cap">So hoch ist das erwartete KGV von TSMC, niedriger als beim S&amp;P 500 mit 18,3. Von einer Blase kann keine Rede sein.</p>
-      </div>
-      <div class="body">
-        <span class="badge">Neue Notiz</span>
-        <span class="label num">27. November 2026 · 5 Min. Lesezeit</span>
-        <h2 id="feat-title"><a href="notiz-tsmc-asml.html">TSMC und ASML: Verkaufen oder halten?</a></h2>
-        <p>Nach dem Kursrutsch im Herbst liegt Gewinnmitnahme nahe. Zwei Recherche-Agenten haben die These von beiden Seiten geprüft und kommen zum selben Ergebnis.</p>
-        <a class="more" href="notiz-tsmc-asml.html">Weiterlesen →</a>
-      </div>
-    </article>
-
     <div class="stats" role="group" aria-label="Kurz in Zahlen">
       <div class="stat"><b class="num">23</b><span>Jahre im selben Unternehmen</span></div>
       <div class="stat"><b class="num">5</b><span>Rollen, vom Elektroinstallateur bis zum Head of Supply Chain</span></div>
-      <div class="stat"><b class="num">8</b><span>Jahre Produktionsleitung</span></div>
-      <div class="stat"><b class="num">3</b><span>Notizen bisher, mehr folgen</span></div>
+      <div class="stat"><b class="num">9</b><span>Jahre Produktionsleitung</span></div>
+      <div class="stat"><b class="num">2</b><span>Zertifikate in KI Readiness, 2025</span></div>
     </div>
+
+    <section class="block" id="ueber-mich" aria-labelledby="about-h">
+      <div class="sec-head">
+        <div>
+          <span class="label">Über mich</span>
+          <h2 id="about-h">Vom Schaltschrank zur Lieferkette.</h2>
+        </div>
+      </div>
+      <div class="about">
+        <div class="text">
+          <p>Angefangen habe ich 2003 als Elektroinstallateur bei IONTO Health &amp; Beauty, dem Hersteller hinter SÜDA, IONTO-COMED und CARE MORE. Über die Assistenz der Geschäftsleitung und neun Jahre Produktionsleitung bin ich in Einkauf und Supply Chain hineingewachsen. Heute verantworte ich Einkauf, Produktionsplanung und ein internationales Lieferantennetz, mit dem Ziel, Lieferketten stabil und Prozesse schlank zu halten. Nebenbei habe ich mich zum Technischen Betriebswirt weitergebildet.</p>
+          <p>Weil ich die Fertigung von der Werkbank aus kenne, denke ich Einkauf und Planung von der Produktion her: Was nützt der beste Preis, wenn das Material zu spät an der Linie steht?</p>
+          <p>Privat lese ich Geschäftsberichte und beschäftige mich damit, wie Unternehmen, Märkte und Staat zusammenhängen.</p>
+        </div>
+        <ol class="timeline" aria-label="Stationen">
+          <li><span class="yr num">seit 2022</span><div><b>Head of Supply Chain</b><span>Einkauf, Produktionsplanung, Lieferantenstrukturen</span></div></li>
+          <li><span class="yr num">2020–2022</span><div><b>Leiter Produktion und Einkauf</b><span>Strategischer Einkauf, kontinuierliche Verbesserung</span></div></li>
+          <li><span class="yr num">2011–2020</span><div><b>Produktionsleiter</b><span>Prozessoptimierung in der Gerätefertigung</span></div></li>
+          <li><span class="yr num">2010–2011</span><div><b>Assistent der Geschäftsleitung</b><span>IONTO Health &amp; Beauty</span></div></li>
+          <li><span class="yr num">2003–2010</span><div><b>Elektroinstallateur</b><span>IONTO Health &amp; Beauty</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="schwerpunkte" aria-labelledby="schwerpunkte-h">
+      <div class="sec-head">
+        <div>
+          <span class="label">Schwerpunkte</span>
+          <h2 id="schwerpunkte-h">Worum ich mich kümmere</h2>
+        </div>
+      </div>
+      <div class="topics">
+        <div class="topic"><span class="label">Einkauf</span><h3>Lieferanten &amp; Beschaffung</h3><p>Ein internationales Lieferantennetz aufbauen und pflegen, Konditionen verhandeln und Risiken früh erkennen, damit die Versorgung stabil bleibt.</p></div>
+        <div class="topic"><span class="label">Planung</span><h3>Produktion &amp; Prozesse</h3><p>Produktionsplanung, die zur Fertigung passt. Schlanke Abläufe und kontinuierliche Verbesserung statt großer Umwälzungen.</p></div>
+        <div class="topic"><span class="label">Werkzeuge</span><h3>KI im Arbeitsalltag</h3><p>Pragmatisch ausprobieren, wo KI im Einkauf und in der Planung wirklich Zeit spart, und eigene kleine Werkzeuge bauen.</p></div>
+      </div>
+    </section>
 
     <section class="block" id="notizen" aria-labelledby="notizen-h">
       <div class="sec-head">
         <div>
           <span class="label">Notizen</span>
-          <h2 id="notizen-h">Zuletzt aufgeschrieben</h2>
+          <h2 id="notizen-h">Nebenbei aufgeschrieben</h2>
         </div>
       </div>
       <ul class="notes">
@@ -281,43 +289,7 @@ html { scroll-padding-top: 76px; }
           <span class="meta num">18. Okt. · 4 Min.</span><span class="arr" aria-hidden="true">→</span>
         </a></li>
       </ul>
-    </section>
-
-    <section class="block" id="ueber-mich" aria-labelledby="about-h">
-      <div class="sec-head">
-        <div>
-          <span class="label">Über mich</span>
-          <h2 id="about-h">Vom Schaltschrank zur Lieferkette.</h2>
-        </div>
-      </div>
-      <div class="about">
-        <div class="text">
-          <p>Angefangen habe ich 2003 als Elektroinstallateur bei IONTO Health &amp; Beauty, dem Hersteller hinter SÜDA, IONTO-COMED und CARE MORE. Über die Assistenz der Geschäftsleitung und neun Jahre Produktionsleitung bin ich in Einkauf und Supply Chain hineingewachsen. Heute verantworte ich Einkauf, Produktionsplanung und ein internationales Lieferantennetz, mit dem Ziel, Lieferketten stabil und Prozesse schlank zu halten. Nebenbei habe ich mich zum Technischen Betriebswirt weitergebildet.</p>
-          <p>Privat lese ich Geschäftsberichte und beschäftige mich damit, wie Unternehmen, Märkte und Staat zusammenhängen.</p>
-          <p>Diese Seite ist mein Notizbuch. Keine Anlageberatung und keine Werbung, nur aufgeschrieben, wie ich an Dinge herangehe.</p>
-        </div>
-        <ol class="timeline" aria-label="Stationen">
-          <li><span class="yr num">seit 2022</span><div><b>Head of Supply Chain</b><span>Einkauf, Produktionsplanung, Lieferantenstrukturen</span></div></li>
-          <li><span class="yr num">2020–2022</span><div><b>Leiter Produktion und Einkauf</b><span>Strategischer Einkauf, kontinuierliche Verbesserung</span></div></li>
-          <li><span class="yr num">2011–2020</span><div><b>Produktionsleiter</b><span>Prozessoptimierung in der Gerätefertigung</span></div></li>
-          <li><span class="yr num">2010–2011</span><div><b>Assistent der Geschäftsleitung</b><span>IONTO Health &amp; Beauty</span></div></li>
-          <li><span class="yr num">2003–2010</span><div><b>Elektroinstallateur</b><span>IONTO Health &amp; Beauty</span></div></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="block" id="themen" aria-labelledby="themen-h">
-      <div class="sec-head">
-        <div>
-          <span class="label">Themen</span>
-          <h2 id="themen-h">Worüber ich schreibe</h2>
-        </div>
-      </div>
-      <div class="topics">
-        <a class="topic" href="notiz-tsmc-asml.html"><span class="label">Aktien</span><h3>Analysen</h3><p>Unternehmen einzeln durchgerechnet, mit Bewertung, Burggraben und Renditemodell.</p><span class="open">Neueste Analyse lesen →</span></a>
-        <a class="topic" href="notiz-sozialstaat.html"><span class="label">Gesellschaft</span><h3>Wirtschaft &amp; Staat</h3><p>Steuern, Sozialstaat und was Automatisierung daran ändert.</p><span class="open">Essay lesen →</span></a>
-        <a class="topic" href="depot.html"><span class="label">Depot</span><h3>Was ich besitze</h3><p>ETFs, Einzelaktien, P2P und Krypto mit Gewichtung und Entwicklung seit Kauf.</p><span class="open">Depot ansehen →</span></a>
-      </div>
+      <p class="notes-hint">Gedanken zu Unternehmen, Wirtschaft und Gesellschaft. Keine Anlageberatung.</p>
     </section>
 
     <section class="contact" id="kontakt" aria-labelledby="kontakt-h">
@@ -341,9 +313,9 @@ html { scroll-padding-top: 76px; }
     <div class="foot">
       <div>
         <a class="brand" href="#start"><svg aria-hidden="true"><use href="#logo-sm"/></svg>Stephan Mannewitz</a>
-        <p>Head of Supply Chain, Raum Leipzig. Notizen zu Märkten, Wirtschaft und Gesellschaft.</p>
+        <p>Head of Supply Chain bei IONTO Health &amp; Beauty, Raum Leipzig.</p>
       </div>
-      <div><h2 class="label">Lesen</h2><ul><li><a href="#notizen">Notizen</a></li><li><a href="depot.html">Depot</a></li><li><a href="#themen">Themen</a></li></ul></div>
+      <div><h2 class="label">Seite</h2><ul><li><a href="#schwerpunkte">Schwerpunkte</a></li><li><a href="#notizen">Notizen</a></li></ul></div>
       <div><h2 class="label">Person</h2><ul><li><a href="#ueber-mich">Über mich</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="https://www.linkedin.com/in/stephan-mannewitz/" target="_blank" rel="noopener">LinkedIn ↗<span class="sr-only"> (öffnet in neuem Fenster)</span></a></li></ul></div>
       <div><h2 class="label">Rechtliches</h2><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div>
     </div>
