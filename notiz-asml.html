@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASML: Das Monopol hinter jedem modernen Chip · Stephan Mannewitz</title>
+<meta name="description" content="ASML-Aktienanalyse: EUV-Monopol, Rekordquartal Q3 2026, Bewertung und Renditemodell bis 2030.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1d1f'/%3E%3Cpath d='M28.9 26.4 C27.9 24.3 25.8 23.2 22.9 23.2 C19.4 23.2 17 24.9 17 27.6 C17 30.4 19.4 31.4 23 32.2 C26.8 33 29.3 34.4 29.3 37.4 C29.3 40.3 26.8 42.1 23 42.1 C19.8 42.1 17.3 40.8 16.4 38.4' fill='none' stroke='%23f5f5f7' stroke-width='5.8'/%3E%3Cpath d='M28.6 45 V20.6 L40 41.2 L51.4 20.6 V45' fill='none' stroke='%230a84ff' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* Notiz-Layout – Mannewitz Design System. Eine Lesespalte (720px), Tabellen und Kennzahlen dürfen breiter laufen. */
+:root, :root[data-theme="light"], :root[data-theme="dark"] {
+  --surface: #000000; --surface-muted: #1c1c1e; --ink: #f5f5f7; --ink-muted: #a1a1a6;
+  --hairline: #38383c; --accent: #0a84ff; --accent-ink: #ffffff;
+  --positive: #30d158; --critical: #ff453a;
+  color-scheme: dark;
+}
+:root {
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --radius-md: 12px; --radius-lg: 20px; --radius-pill: 980px;
+}
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 28px; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+img { max-width: 100%; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 720px) { .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--hairline); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 16px; letter-spacing: -0.01em; color: var(--ink); }
+.brand:hover { text-decoration: none; }
+.brand svg { width: 38px; height: 38px; flex: none; }
+.back { font-size: 14px; color: var(--ink-muted); }
+.back:hover { color: var(--ink); text-decoration: none; }
+
+article { max-width: 720px; margin: 0 auto; padding-block: 64px 32px; }
+.label { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.label .cat { color: var(--accent); }
+h1 { margin: 16px 0 0; font-size: clamp(34px, 6vw, 48px); line-height: 1.1; font-weight: 700; letter-spacing: -0.028em; text-wrap: balance; }
+.lede { margin: 20px 0 0; font-size: 21px; line-height: 32px; color: var(--ink-muted); }
+.meta { margin-top: 24px; padding-bottom: 32px; border-bottom: 1px solid var(--hairline); font-size: 14px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+h2 { margin: 56px 0 0; font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.018em; text-wrap: balance; }
+h3 { margin: 32px 0 0; font-size: 19px; line-height: 26px; font-weight: 600; }
+p { margin: 16px 0 0; }
+ul, ol { margin: 16px 0 0; padding-left: 22px; }
+li + li { margin-top: 8px; }
+strong { font-weight: 600; }
+
+.verdict { margin-top: 32px; padding: 24px; border-radius: var(--radius-lg); background: var(--surface-muted); }
+.verdict .label { display: block; margin-bottom: 8px; }
+.verdict p { margin: 0; font-size: 19px; line-height: 29px; }
+
+.figures { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); border-radius: var(--radius-md); overflow: hidden; }
+@media (min-width: 640px) { .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.figures div { background: var(--surface); padding: 16px; min-width: 0; }
+.figures b { display: block; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.figures span { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+
+.table-wrap { margin-top: 20px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 600; background: var(--surface-muted); padding: 10px 12px; white-space: nowrap; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+td.r, th.r { text-align: right; }
+tr.sum td { font-weight: 600; }
+tr.hl td { color: var(--accent); font-weight: 600; }
+.pos { color: var(--positive); } .neg { color: var(--critical); }
+
+.note { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--hairline); font-size: 14px; line-height: 21px; color: var(--ink-muted); }
+.note ul { padding-left: 18px; }
+.note li + li { margin-top: 4px; }
+
+.next { max-width: 720px; margin: 0 auto 64px; display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 22px; line-height: 22px; border-radius: var(--radius-pill); font-size: 15px; font-weight: 500; border: 1px solid var(--hairline); color: var(--ink); }
+.btn:hover { background: var(--surface-muted); text-decoration: none; }
+
+footer { border-top: 1px solid var(--hairline); padding-block: 32px 48px; font-size: 13px; color: var(--ink-muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer a { color: var(--ink-muted); }
+.skip { position: absolute; left: 16px; top: -48px; z-index: 20; padding: 8px 14px; border-radius: 8px; background: #0071e3; color: #fff; font-size: 14px; font-weight: 600; } .skip:focus { top: 12px; text-decoration: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+html { scroll-padding-top: 76px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true"><rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="#1d1d1f" stroke="#5a5a5e" stroke-width="1.5"/><path d="M28.9 26.4 C27.9 24.3 25.8 23.2 22.9 23.2 C19.4 23.2 17 24.9 17 27.6 C17 30.4 19.4 31.4 23 32.2 C26.8 33 29.3 34.4 29.3 37.4 C29.3 40.3 26.8 42.1 23 42.1 C19.8 42.1 17.3 40.8 16.4 38.4" fill="none" stroke="#f5f5f7" stroke-width="5.8"/><path d="M28.6 45 V20.6 L40 41.2 L51.4 20.6 V45" fill="none" stroke="#0a84ff" stroke-opacity=".92" stroke-width="2.6" stroke-linejoin="round"/></svg>Stephan Mannewitz</a>
+    <a class="back" href="index.html#notizen">← Alle Notizen</a>
+  </div>
+</header>
+
+<main class="wrap" id="inhalt">
+<article>
+  <span class="label"><span class="cat">Aktien</span> · Analyse</span>
+  <h1>ASML: Das Monopol hinter jedem modernen Chip</h1>
+  <p class="lede">Ohne die EUV-Maschinen aus Veldhoven entsteht kein moderner Chip. Nach einem Rekordquartal stellt sich die Frage, ob die Aktie das schon einpreist.</p>
+  <div class="meta">18. Oktober 2026 · 4 Min. Lesezeit · Kurs vom 16.10.2026</div>
+
+  <div class="verdict" style="margin-top:24px">
+    <span class="label">Nachtrag November 2026</span>
+    <p>Seit dieser Analyse ist der Kurs deutlich gefallen, das erwartete KGV liegt nur noch bei rund 20. Die aktuelle Einschätzung steht in <a href="notiz-tsmc-asml.html">TSMC und ASML: Verkaufen oder halten?</a></p>
+  </div>
+
+  <div class="verdict">
+    <span class="label">Urteil vorab</span>
+    <p>Monopolist mit Rekordquartal, notiert knapp über dem fairen Wert. Bei 1.467 € erwarte ich rund <strong>10 % Rendite pro Jahr</strong> (Spanne −8 % bis +20 %). Fairer Wert 1.350–1.460 €, attraktiv unter 1.300 €.</p>
+  </div>
+
+  <div class="figures" aria-label="Kennzahlen">
+    <div><b>11,7 Mrd. €</b><span>Umsatz Q3 2026, Rekord</span></div>
+    <div><b>57,5 %</b><span>Bruttomarge Q3 (Prognose 55–57 %)</span></div>
+    <div><b>ca. 36</b><span>KGV 2026e</span></div>
+    <div><b>9 / 10</b><span>Qualitätsscore</span></div>
+  </div>
+
+  <h2>Drei Thesen</h2>
+  <ol>
+    <li><strong>Ein echtes Monopol.</strong> Ohne EUV-Maschinen von ASML können weder TSMC noch Samsung noch Intel die modernsten Chips fertigen.</li>
+    <li><strong>Mehr Nachfrage als Kapazität.</strong> ASML erwartet, dass das geplante Angebot 2027 und 2028 die Nachfrage nicht deckt. Das stützt Preise und Margen.</li>
+    <li><strong>Teuer, aber nicht ohne Grund.</strong> Ein KGV von rund 36 ist viel. Wachstum und Preissetzungsmacht rechtfertigen einen Großteil davon, lassen aber wenig Puffer.</li>
+  </ol>
+
+  <h2>Geschäftsmodell</h2>
+  <p>ASML wirkt wie ein Maschinenbauer, ist aber ein Technologie-Monopolist mit wiederkehrendem Servicegeschäft. Das Unternehmen verkauft Lithografiesysteme und verdient danach über Jahrzehnte an Wartung, Upgrades und Ersatzteilen.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Bereich</th><th scope="col" class="r">Umsatz Q3/26</th><th scope="col" class="r">Anteil</th><th scope="col">Einschätzung</th></tr></thead>
+    <tbody>
+      <tr><td>Neue und gebrauchte Systeme</td><td class="r">8,4 Mrd. €</td><td class="r">72 %</td><td>121 Systeme verkauft, EUV ist der Werttreiber</td></tr>
+      <tr><td>Service und Upgrades</td><td class="r">3,3 Mrd. €</td><td class="r">28 %</td><td>0,4 Mrd. € über Prognose, hochmargig</td></tr>
+      <tr class="sum"><td>Gesamt</td><td class="r">11,7 Mrd. €</td><td class="r">100 %</td><td>+25 % ggü. Vorquartal</td></tr>
+    </tbody>
+  </table></div>
+  <p>Mehr als ein Viertel des Umsatzes ist Servicegeschäft, das auch in schwachen Jahren läuft.</p>
+
+  <h3>Burggraben</h3>
+  <p>Einer der stärksten weltweit: einziger EUV-Anbieter, Jahrzehnte Entwicklungsvorsprung, keine Alternative für Kunden und eine Lieferkette (etwa die Zeiss-Optik), die exklusiv auf ASML ausgerichtet ist. Das Risiko liegt in der Politik und im Investitionszyklus der Chiphersteller.</p>
+
+  <h2>Was 2026 passiert ist</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Datum</th><th scope="col">Ereignis</th><th scope="col">Bedeutung</th></tr></thead>
+    <tbody>
+      <tr><td>14.10.2026</td><td>Q3: Rekordumsatz, Marge 57,5 %, Q4-Prognose bis 15,2 Mrd. €</td><td>Starke Bestätigung der These</td></tr>
+      <tr><td>Juli 2026</td><td>Margenprognose für das 2. Halbjahr auf 56 % angehoben</td><td>Margenexpansion bestätigt</td></tr>
+      <tr><td>Anfang Juli 2026</td><td>Rekordhoch 1.748 €, dann Ausverkauf im Chipsektor</td><td>Hohe Schwankung</td></tr>
+      <tr><td>2026</td><td>ASML meldet keine Auftragseingänge mehr</td><td>Weniger Transparenz</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Risiken</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Risiko</th><th scope="col">Wahrscheinlichkeit</th><th scope="col">Auswirkung</th></tr></thead>
+    <tbody>
+      <tr><td>Exportbeschränkungen China</td><td>hoch</td><td>mittel</td></tr>
+      <tr><td>Abschwung im Chip-Investitionszyklus (Rückgänge von 30 bis 50 % gab es mehrfach)</td><td>mittel</td><td>hoch</td></tr>
+      <tr><td>Hohe Bewertung, wenig Puffer bei Enttäuschungen</td><td>hoch</td><td>mittel</td></tr>
+      <tr><td>Einzelner Schlüssellieferant (Zeiss)</td><td>niedrig</td><td>hoch</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Bewertung: Renditemodell bis 2030</h2>
+  <p>Basis ist ein Gewinn je Aktie 2026 von rund 41 € (Schätzung aus den Quartalen und der Q4-Prognose).</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Szenario</th><th scope="col">Annahme bis 2030</th><th scope="col" class="r">Kurs Ende 2030</th><th scope="col" class="r">Rendite p. a.</th><th scope="col" class="r">Gewicht</th></tr></thead>
+    <tbody>
+      <tr><td>Bulle</td><td>Gewinn +24 % p. a., KGV 32</td><td class="r">ca. 3.100 €</td><td class="r pos">+20 %</td><td class="r">25 %</td></tr>
+      <tr><td>Basis</td><td>Gewinn +18 % p. a., KGV 28</td><td class="r">ca. 2.230 €</td><td class="r pos">+11 %</td><td class="r">50 %</td></tr>
+      <tr><td>Bär</td><td>Zyklusabschwung ab 2028, KGV 22</td><td class="r">ca. 990 €</td><td class="r neg">−8 %</td><td class="r">25 %</td></tr>
+      <tr class="sum"><td>Gewichtet</td><td></td><td class="r">ca. 2.175 € inkl. Dividenden</td><td class="r">+9,8 %</td><td class="r"></td></tr>
+    </tbody>
+  </table></div>
+
+  <p>Die gewichteten 9,8 % ergeben sich aus dem gewichteten Endwert einschließlich Dividenden, nicht aus dem Mittel der drei Szenario-Renditen.</p>
+
+  <h3>Rendite je Einstiegskurs</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col" class="r">Kurs</th><th scope="col" class="r">Abweichung</th><th scope="col" class="r">Erwartete Rendite p. a.</th></tr></thead>
+    <tbody>
+      <tr><td class="r">1.174 €</td><td class="r">−20 %</td><td class="r">15,8 %</td></tr>
+      <tr><td class="r">1.320 €</td><td class="r">−10 %</td><td class="r">12,6 %</td></tr>
+      <tr class="hl"><td class="r">1.467 €</td><td class="r">heute</td><td class="r">9,8 %</td></tr>
+      <tr><td class="r">1.614 €</td><td class="r">+10 %</td><td class="r">7,4 %</td></tr>
+      <tr><td class="r">1.760 €</td><td class="r">+20 %</td><td class="r">5,2 %</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Fazit</h2>
+  <p><strong>Haltenswert, bei Rücksetzern kaufenswert.</strong> ASML ist unersetzlich, liefert über Plan und notiert knapp über dem fairen Wert. Wer einsteigt, braucht einen Horizont von mindestens fünf Jahren und Nerven: Rückgänge von 10 bis 15 % in wenigen Tagen sind bei dieser Aktie normal.</p>
+  <p>Woran ich die These prüfe: Q4-Umsatz Ende Januar 2027 im Korridor von 14,2 bis 15,2 Mrd. €, ein Ausblick 2027 mit bestätigtem Angebotsengpass, eine Bruttomarge über 52 % und keine deutliche Verschärfung der China-Exportregeln.</p>
+
+  <div class="note">
+    <p style="margin:0">Eigene Berechnungen, keine Anlageberatung. Datenstand: Kurs 16.10.2026, Zahlen Q3 2026.</p>
+    <ul>
+      <li><a href="https://investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026" target="_blank" rel="noopener">ASML: Q3-2026-Ergebnis (Investor Relations)<span class="sr-only"> (öffnet in neuem Fenster)</span></a></li>
+      <li><a href="https://www.sec.gov/Archives/edgar/data/0000937966/000162828026065813/pressreleasefinancialresul.htm" target="_blank" rel="noopener">ASML: Q3-2026-Ergebnis (SEC)<span class="sr-only"> (öffnet in neuem Fenster)</span></a></li>
+      <li><a href="https://www.boerse-express.com/news/articles/asml-aktie-bernstein-setzt-rekordmarke-928937" target="_blank" rel="noopener">Börse Express: Kursziele nach Q2<span class="sr-only"> (öffnet in neuem Fenster)</span></a></li>
+    </ul>
+  </div>
+</article>
+<nav class="next" aria-label="Weitere Notizen">
+  <a class="btn" href="notiz-tsmc-asml.html">Zur neuesten Notiz →</a>
+  <a class="btn" href="index.html#notizen">Alle Notizen</a>
+</nav>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Stephan Mannewitz</span><span><a href="index.html">Startseite</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.linkedin.com/in/stephan-mannewitz/" target="_blank" rel="noopener">LinkedIn ↗<span class="sr-only"> (öffnet in neuem Fenster)</span></a></span></div></footer>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TSMC und ASML: Verkaufen oder halten? · Stephan Mannewitz</title>
+<meta name="description" content="Bull/Bear-Research zu TSMC und ASML im November 2026: Bewertung, Fundamentaldaten, Risiken und warum Halten besser ist als Umschichten.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1d1f'/%3E%3Cpath d='M28.9 26.4 C27.9 24.3 25.8 23.2 22.9 23.2 C19.4 23.2 17 24.9 17 27.6 C17 30.4 19.4 31.4 23 32.2 C26.8 33 29.3 34.4 29.3 37.4 C29.3 40.3 26.8 42.1 23 42.1 C19.8 42.1 17.3 40.8 16.4 38.4' fill='none' stroke='%23f5f5f7' stroke-width='5.8'/%3E%3Cpath d='M28.6 45 V20.6 L40 41.2 L51.4 20.6 V45' fill='none' stroke='%230a84ff' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* Notiz-Layout – Mannewitz Design System. Eine Lesespalte (720px), Tabellen und Kennzahlen dürfen breiter laufen. */
+:root, :root[data-theme="light"], :root[data-theme="dark"] {
+  --surface: #000000; --surface-muted: #1c1c1e; --ink: #f5f5f7; --ink-muted: #a1a1a6;
+  --hairline: #38383c; --accent: #0a84ff; --accent-ink: #ffffff;
+  --positive: #30d158; --critical: #ff453a;
+  color-scheme: dark;
+}
+:root {
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --radius-md: 12px; --radius-lg: 20px; --radius-pill: 980px;
+}
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 28px; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+img { max-width: 100%; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 720px) { .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--hairline); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 16px; letter-spacing: -0.01em; color: var(--ink); }
+.brand:hover { text-decoration: none; }
+.brand svg { width: 38px; height: 38px; flex: none; }
+.back { font-size: 14px; color: var(--ink-muted); }
+.back:hover { color: var(--ink); text-decoration: none; }
+
+article { max-width: 720px; margin: 0 auto; padding-block: 64px 32px; }
+.label { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.label .cat { color: var(--accent); }
+h1 { margin: 16px 0 0; font-size: clamp(34px, 6vw, 48px); line-height: 1.1; font-weight: 700; letter-spacing: -0.028em; text-wrap: balance; }
+.lede { margin: 20px 0 0; font-size: 21px; line-height: 32px; color: var(--ink-muted); }
+.meta { margin-top: 24px; padding-bottom: 32px; border-bottom: 1px solid var(--hairline); font-size: 14px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+h2 { margin: 56px 0 0; font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.018em; text-wrap: balance; }
+h3 { margin: 32px 0 0; font-size: 19px; line-height: 26px; font-weight: 600; }
+p { margin: 16px 0 0; }
+ul, ol { margin: 16px 0 0; padding-left: 22px; }
+li + li { margin-top: 8px; }
+strong { font-weight: 600; }
+
+.verdict { margin-top: 32px; padding: 24px; border-radius: var(--radius-lg); background: var(--surface-muted); }
+.verdict .label { display: block; margin-bottom: 8px; }
+.verdict p { margin: 0; font-size: 19px; line-height: 29px; }
+
+.figures { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); border-radius: var(--radius-md); overflow: hidden; }
+@media (min-width: 640px) { .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.figures div { background: var(--surface); padding: 16px; min-width: 0; }
+.figures b { display: block; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.figures span { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+
+.table-wrap { margin-top: 20px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 600; background: var(--surface-muted); padding: 10px 12px; white-space: nowrap; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+td.r, th.r { text-align: right; }
+tr.sum td { font-weight: 600; }
+tr.hl td { color: var(--accent); font-weight: 600; }
+.pos { color: var(--positive); } .neg { color: var(--critical); }
+
+.note { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--hairline); font-size: 14px; line-height: 21px; color: var(--ink-muted); }
+.note ul { padding-left: 18px; }
+.note li + li { margin-top: 4px; }
+
+.next { max-width: 720px; margin: 0 auto 64px; display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 22px; line-height: 22px; border-radius: var(--radius-pill); font-size: 15px; font-weight: 500; border: 1px solid var(--hairline); color: var(--ink); }
+.btn:hover { background: var(--surface-muted); text-decoration: none; }
+
+footer { border-top: 1px solid var(--hairline); padding-block: 32px 48px; font-size: 13px; color: var(--ink-muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer a { color: var(--ink-muted); }
+.skip { position: absolute; left: 16px; top: -48px; z-index: 20; padding: 8px 14px; border-radius: 8px; background: #0071e3; color: #fff; font-size: 14px; font-weight: 600; } .skip:focus { top: 12px; text-decoration: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+html { scroll-padding-top: 76px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true"><rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="#1d1d1f" stroke="#5a5a5e" stroke-width="1.5"/><path d="M28.9 26.4 C27.9 24.3 25.8 23.2 22.9 23.2 C19.4 23.2 17 24.9 17 27.6 C17 30.4 19.4 31.4 23 32.2 C26.8 33 29.3 34.4 29.3 37.4 C29.3 40.3 26.8 42.1 23 42.1 C19.8 42.1 17.3 40.8 16.4 38.4" fill="none" stroke="#f5f5f7" stroke-width="5.8"/><path d="M28.6 45 V20.6 L40 41.2 L51.4 20.6 V45" fill="none" stroke="#0a84ff" stroke-opacity=".92" stroke-width="2.6" stroke-linejoin="round"/></svg>Stephan Mannewitz</a>
+    <a class="back" href="index.html#notizen">← Alle Notizen</a>
+  </div>
+</header>
+
+<main class="wrap" id="inhalt">
+<article>
+  <span class="label"><span class="cat">Aktien</span> · Bull/Bear-Research</span>
+  <h1>TSMC und ASML: Verkaufen oder halten?</h1>
+  <p class="lede">Nach dem Kursrutsch im Herbst liegt eine These nahe: Die beiden Chip-Monopolisten seien ihrem Wert davongelaufen, Gewinne mitnehmen und breit streuen. Ich habe sie von beiden Seiten prüfen lassen.</p>
+  <div class="meta">27. November 2026 · 5 Min. Lesezeit</div>
+
+  <div class="verdict">
+    <span class="label">Kurzfazit</span>
+    <p><strong>Halten statt verkaufen.</strong> Beide Seiten der Debatte kommen zum selben Ergebnis. Das verbleibende Risiko ist ein zyklisches Gewinnplateau ab 2028, keine Bewertungsblase. Daraus folgen eine Obergrenze für die Position und feste Ausstiegssignale, kein Komplettverkauf.</p>
+  </div>
+
+  <div class="figures" role="group" aria-label="Kennzahlen">
+    <div><b>15,3</b><span>KGV forward TSMC</span></div>
+    <div><b>20,5</b><span>KGV forward ASML</span></div>
+    <div><b>18,3</b><span>KGV forward S&amp;P 500</span></div>
+    <div><b>−18 / −23 %</b><span>TSMC / ASML seit Ende August</span></div>
+  </div>
+
+  <h2>Die These und wie ich sie geprüft habe</h2>
+  <p>Die These: TSMC und ASML werden künftig eher stagnieren, weil die Marktkapitalisierung dem Wert vorausgelaufen ist, ähnlich wie bei Palantir. Also Gewinne zum Jahresende mitnehmen und in einen breiten Weltindex-ETF (MSCI ACWI) umschichten.</p>
+  <ol>
+    <li>Zwei KI-Agenten haben unabhängig recherchiert: einer für die These (Bear), einer dagegen (Bull). Jede Zahl mit Quelle und Datum.</li>
+    <li>In einer zweiten Runde musste jeder auf die Argumente des anderen antworten und sagen, was er entkräften kann und was er zugeben muss.</li>
+    <li>Die Kosten des Umschichtens habe ich getrennt gerechnet.</li>
+  </ol>
+
+  <h2>Bewertung: kaum Aufschlag zum Markt</h2>
+  <p>TSMC ist auf erwartete Gewinne günstiger als der S&amp;P 500, ASML nur leicht teurer, wächst aber etwa dreimal so schnell. Beide liegen unter ihrem eigenen Fünfjahresschnitt.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col"></th><th scope="col" class="r">KGV trailing</th><th scope="col" class="r">KGV forward</th><th scope="col" class="r">Eigener 5-J.-Schnitt</th><th scope="col" class="r">PEG</th></tr></thead>
+    <tbody>
+      <tr><td>TSMC</td><td class="r">21,6</td><td class="r">15,3</td><td class="r">ca. 18–21</td><td class="r">0,3–0,4</td></tr>
+      <tr><td>ASML</td><td class="r">33,0</td><td class="r">20,5</td><td class="r">34</td><td class="r">0,45–0,55</td></tr>
+      <tr><td>S&amp;P 500</td><td class="r">–</td><td class="r">18,3</td><td class="r">19,8</td><td class="r">ca. 1,1</td></tr>
+      <tr><td>MSCI ACWI</td><td class="r">20,8</td><td class="r">15,6</td><td class="r">–</td><td class="r">–</td></tr>
+    </tbody>
+  </table></div>
+  <p>Konsensprognosen für den Gewinn je Aktie: TSMC 2026 +67 %, 2027 +35 %; ASML 2027 +37 %, 2028 +34 %. Stand der Kennzahlen: 20./21. November 2026, PEG eigene Rechnung.</p>
+
+  <h2>Der Anstieg ist mit Gewinnen unterlegt</h2>
+  <p>Bei TSMC erklärt das Gewinnwachstum etwa zwei Drittel des Kursanstiegs seit 2023. Bei ASML ist das KGV seither sogar gesunken, der Anstieg kam ganz aus den Gewinnen.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col"></th><th scope="col">Q3 2026</th><th scope="col">Ausblick</th><th scope="col">Gewinn je Aktie</th></tr></thead>
+    <tbody>
+      <tr><td>TSMC</td><td>Umsatz 46,7 Mrd. $ (+41 %), Bruttomarge 66,4 %</td><td>Q4: 52,3–54,3 Mrd. $; 2026 ca. +44 %</td><td>NT$ 32,85 (2023) → 97,48 (TTM)</td></tr>
+      <tr><td>ASML</td><td>Umsatz 11,7 Mrd. €, Bruttomarge 57,5 %</td><td>2026: 44–45 Mrd. €; Angebot 2027/28 deckt Nachfrage nicht</td><td>14,13 € (2022) → 34,97 € (TTM)</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>TSMC erwartet beim Umsatz mit KI-Beschleunigern bis 2029 ein Wachstum von mittleren bis hohen 50 % pro Jahr.</li>
+    <li>Die Anzahlungen von Kunden bei ASML stiegen von 3,6 auf 9,3 Mrd. €. Erste Kunden fragen nach Kapazität für 2029/30.</li>
+    <li>Free Cashflow: TSMC 44,9 Mrd. $ in zwölf Monaten, Dividende +34 %; ASML mit 53,6 % FCF-Marge, Dividende +26 %.</li>
+  </ul>
+
+  <h2>Bear-Case: Das niedrige KGV könnte täuschen</h2>
+  <p>Das stärkste Gegenargument, das auch die Bull-Seite zugibt: Ein niedriges KGV auf Rekordgewinnen ist bei Zyklikern eine bekannte Falle. Fallen die Gewinne ab 2028, war ein KGV von 15 rückblickend teuer.</p>
+  <ul>
+    <li><strong>Finanzierung der KI-Investitionen:</strong> Moody's erwartet Investitionen der großen Cloud-Anbieter von 785 Mrd. $ in 2026 und fast 1 Bio. $ in 2027, bei steigenden Schulden. Ein großer Teil der Aufträge hängt an wenigen KI-Firmen.</li>
+    <li><strong>TSMC:</strong> Investitionen 2027 voraussichtlich 83–90 Mrd. $, Margendruck durch den 2-nm-Ausbau und Auslandsfabriken. Nvidia steht für rund 22 % des Umsatzes.</li>
+    <li><strong>ASML:</strong> China machte im dritten Quartal 23 % des Umsatzes aus. Der geplante US-MATCH-Act könnte auch DUV-Anlagen für China verbieten.</li>
+    <li><strong>Präzedenzfälle:</strong> ASML lag Ende 2024 trotz wachsender Gewinne unter dem Kurs von Ende 2021. Der Halbleiterindex brauchte nach 2000 rund 17 Jahre bis zum neuen Hoch. Beide Fälle starteten aber bei deutlich höheren Bewertungen.</li>
+  </ul>
+
+  <h2>Palantir als Vergleich trägt nicht</h2>
+  <p>Palantir lief 2026 tatsächlich seitwärts, aber auf einem völlig anderen Bewertungsniveau.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col"></th><th scope="col">Palantir</th><th scope="col">TSMC / ASML</th></tr></thead>
+    <tbody>
+      <tr><td>Bewertung</td><td>KGV forward 71, Kurs-Umsatz-Verhältnis 54</td><td>KGV forward 15–20</td></tr>
+      <tr><td>Kurs 2026</td><td>ca. −8 % trotz +96 % Umsatz</td><td>TSMC ca. +13 %, ASML ca. +22 %</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Was das Umschichten kostet</h2>
+  <p>Der Verkauf kostet sicher Steuer, der Nutzen ist unsicher, und das KI-Risiko bleibt im Weltindex zu einem guten Teil erhalten.</p>
+  <ul>
+    <li><strong>Steuer:</strong> Auf realisierte Gewinne fallen sofort 26,375 % Abgeltungsteuer und Soli an. Pro 10.000 € Gewinn sind das 2.637,50 €, die der ETF erst wieder aufholen muss.</li>
+    <li><strong>Im ACWI bleibt man investiert:</strong> TSMC ist mit 1,78 % die Nummer fünf im MSCI ACWI, IT macht 31 % aus, Nvidia allein 4,7 %.</li>
+    <li><strong>Währung:</strong> Der Euro fiel 2026 von 1,172 auf 1,097 US-Dollar. Das hat Euro-Gewinne aus US-notierten Titeln um rund 7 % aufgebläht, ist für die Zukunft aber kein Argument.</li>
+  </ul>
+
+  <h2>Ergebnis</h2>
+  <p>Nach der Gegenrede hat die Bear-Seite ihre These aufgegeben. Beide Seiten einigen sich auf eine Obergrenze und feste Signale statt auf Prognosen.</p>
+  <ol>
+    <li><strong>Halten.</strong> Ein Verkauf aus Bewertungsangst wäre Market-Timing nach einem Rückgang von rund 25 %.</li>
+    <li><strong>Obergrenze statt Prognose.</strong> Übersteigt eine Position die eigene Grenze für Einzelwerte oder den Halbleiteranteil, nur den Überhang umschichten.</li>
+    <li><strong>Neues Geld in den breiten ETF.</strong> Das senkt das Gewicht ohne Steuer.</li>
+    <li><strong>Neu prüfen</strong> nach den Jahresausblicken: TSMC Mitte Januar, ASML am 27. Januar 2027.</li>
+  </ol>
+  <p><strong>Ausstiegssignale</strong>, bei denen ich einen Teilverkauf prüfe: TSMC-Umsatz zwei Quartale in Folge unter Vorjahr, ein Einbruch bei den ASML-Aufträgen oder gekürzte Investitionsprognosen der großen Cloud-Anbieter.</p>
+
+  <div class="note">
+    <p style="margin:0">Keine Anlage- oder Steuerberatung, sondern eine private Recherche. Recherchiert mit KI-Agenten auf Basis von Webquellen, Stand Oktober/November 2026; PEG und Jahresentwicklung sind eigene Rechnungen. Auswahl der Quellen:</p>
+    <ul>
+      <li><a href="https://pr.tsmc.com/english/news/3346" target="_blank" rel="noopener">TSMC: Q3-2026-Ergebnis<span class="sr-only"> (öffnet in neuem Fenster)</span></a></li>
+      <li><a href="https://www.sec.gov/Archives/edgar/data/0000937966/000162828026065813/pressreleasefinancialresul.htm" target="_blank" rel="noopener">ASML: Q3-2026-Ergebnis (SEC)<span class="sr-only"> (öffnet in neuem Fenster)</span></a></li>
+      <li><a href="https://stockanalysis.com/stocks/tsm/statistics/" target="_blank" rel="noopener">stockanalysis: TSMC-Kennzahlen<span class="sr-only"> (öffnet in neuem Fenster)</span></a></li>
+      <li><a href="https://stockanalysis.com/stocks/asml/statistics/" target="_blank" rel="noopener">stockanalysis: ASML-Kennzahlen<span class="sr-only"> (öffnet in neuem Fenster)</span></a></li>
+      <li><a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_111326.pdf" target="_blank" rel="noopener">FactSet Earnings Insight, 13.11.2026<span class="sr-only"> (öffnet in neuem Fenster)</span></a></li>
+      <li><a href="https://www.msci.com/documents/10199/255599/msci-acwi-net.pdf" target="_blank" rel="noopener">MSCI-ACWI-Factsheet, 30.10.2026<span class="sr-only"> (öffnet in neuem Fenster)</span></a></li>
+      <li><a href="https://datacenterdynamics.com/en/news/moodys-hyperscaler-capex-forecasts-marked-up-by-85bn-to-close-in-on-1trn-by-2027/" target="_blank" rel="noopener">DCD: Moody's zu den KI-Investitionen<span class="sr-only"> (öffnet in neuem Fenster)</span></a></li>
+      <li><a href="https://www.trendforce.com/news/2026/10/16/news-after-tsmcs-3q26-earnings-key-brokerage-takeaways-as-2028-capex-forecasts-reach-us105b/" target="_blank" rel="noopener">TrendForce: TSMC-Investitionen<span class="sr-only"> (öffnet in neuem Fenster)</span></a></li>
+    </ul>
+  </div>
+</article>
+<nav class="next" aria-label="Weitere Notizen">
+  <a class="btn" href="notiz-sozialstaat.html">Ältere Notiz: Sozialstaat →</a>
+  <a class="btn" href="index.html#notizen">Alle Notizen</a>
+</nav>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Stephan Mannewitz</span><span><a href="index.html">Startseite</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.linkedin.com/in/stephan-mannewitz/" target="_blank" rel="noopener">LinkedIn ↗<span class="sr-only"> (öffnet in neuem Fenster)</span></a></span></div></footer>
+</body>
+</html>
