@@ -110,7 +110,7 @@ html { scroll-padding-top: 76px; }
 .lang { border: 1px solid var(--hairline); border-radius: var(--radius-pill); padding: 0 10px; line-height: 24px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--ink-muted); }
 .lang:hover { color: var(--ink); text-decoration: none; }
 .brand, .back { white-space: nowrap; }
-@media (max-width: 420px) { .brand-name { display: none; } }
+@media (max-width: 420px) { .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 </style>
 </head>
 <body>
