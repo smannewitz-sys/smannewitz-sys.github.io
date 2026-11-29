@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI at work: between speed and exhaustion · Stephan Mannewitz</title>
+<meta name="description" content="How AI makes a supply chain manager’s work faster and more tiring at the same time, what researchers call “AI brain fry” and what helps day to day.">
+<link rel="canonical" href="https://smannewitz-sys.github.io/en/notiz-ki-arbeitsalltag.html">
+<link rel="alternate" hreflang="de" href="https://smannewitz-sys.github.io/notiz-ki-arbeitsalltag.html">
+<link rel="alternate" hreflang="en" href="https://smannewitz-sys.github.io/en/notiz-ki-arbeitsalltag.html">
+<link rel="alternate" hreflang="x-default" href="https://smannewitz-sys.github.io/notiz-ki-arbeitsalltag.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Stephan Mannewitz">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://smannewitz-sys.github.io/en/notiz-ki-arbeitsalltag.html">
+<meta property="og:title" content="AI at work: between speed and exhaustion · Stephan Mannewitz">
+<meta property="og:description" content="How AI makes a supply chain manager’s work faster and more tiring at the same time, what researchers call “AI brain fry” and what helps day to day.">
+<meta property="og:image" content="https://smannewitz-sys.github.io/og-ki-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Note: AI at work – between speed and exhaustion">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1d1f'/%3E%3Cpath d='M28.9 26.4 C27.9 24.3 25.8 23.2 22.9 23.2 C19.4 23.2 17 24.9 17 27.6 C17 30.4 19.4 31.4 23 32.2 C26.8 33 29.3 34.4 29.3 37.4 C29.3 40.3 26.8 42.1 23 42.1 C19.8 42.1 17.3 40.8 16.4 38.4' fill='none' stroke='%23f5f5f7' stroke-width='5.8'/%3E%3Cpath d='M28.6 45 V20.6 L40 41.2 L51.4 20.6 V45' fill='none' stroke='%230a84ff' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* Notiz-Layout – Mannewitz Design System. Eine Lesespalte (720px), Tabellen und Kennzahlen dürfen breiter laufen. */
+:root, :root[data-theme="light"], :root[data-theme="dark"] {
+  --surface: #000000; --surface-muted: #1c1c1e; --ink: #f5f5f7; --ink-muted: #a1a1a6;
+  --hairline: #38383c; --accent: #0a84ff; --accent-ink: #ffffff;
+  --positive: #30d158; --critical: #ff453a;
+  color-scheme: dark;
+}
+:root {
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --radius-md: 12px; --radius-lg: 20px; --radius-pill: 980px;
+}
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 28px; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+img { max-width: 100%; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 720px) { .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--hairline); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 16px; letter-spacing: -0.01em; color: var(--ink); }
+.brand:hover { text-decoration: none; }
+.brand svg { width: 38px; height: 38px; flex: none; }
+.back { font-size: 14px; color: var(--ink-muted); }
+.back:hover { color: var(--ink); text-decoration: none; }
+
+article { max-width: 720px; margin: 0 auto; padding-block: 64px 32px; }
+.label { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.label .cat { color: var(--accent); }
+h1 { margin: 16px 0 0; font-size: clamp(34px, 6vw, 48px); line-height: 1.1; font-weight: 700; letter-spacing: -0.028em; text-wrap: balance; }
+.lede { margin: 20px 0 0; font-size: 21px; line-height: 32px; color: var(--ink-muted); }
+.meta { margin-top: 24px; padding-bottom: 32px; border-bottom: 1px solid var(--hairline); font-size: 14px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+h2 { margin: 56px 0 0; font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.018em; text-wrap: balance; }
+h3 { margin: 32px 0 0; font-size: 19px; line-height: 26px; font-weight: 600; }
+p { margin: 16px 0 0; }
+ul, ol { margin: 16px 0 0; padding-left: 22px; }
+li + li { margin-top: 8px; }
+strong { font-weight: 600; }
+
+.verdict { margin-top: 32px; padding: 24px; border-radius: var(--radius-lg); background: var(--surface-muted); }
+.verdict .label { display: block; margin-bottom: 8px; }
+.verdict p { margin: 0; font-size: 19px; line-height: 29px; }
+
+.figures { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); border-radius: var(--radius-md); overflow: hidden; }
+@media (min-width: 640px) { .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.figures div { background: var(--surface); padding: 16px; min-width: 0; }
+.figures b { display: block; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.figures span { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+
+.table-wrap { margin-top: 20px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 600; background: var(--surface-muted); padding: 10px 12px; white-space: nowrap; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+td.r, th.r { text-align: right; }
+tr.sum td { font-weight: 600; }
+tr.hl td { color: var(--accent); font-weight: 600; }
+.pos { color: var(--positive); } .neg { color: var(--critical); }
+
+.note { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--hairline); font-size: 14px; line-height: 21px; color: var(--ink-muted); }
+.note ul { padding-left: 18px; }
+.note li + li { margin-top: 4px; }
+
+.next { max-width: 720px; margin: 0 auto 64px; display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 22px; line-height: 22px; border-radius: var(--radius-pill); font-size: 15px; font-weight: 500; border: 1px solid var(--hairline); color: var(--ink); }
+.btn:hover { background: var(--surface-muted); text-decoration: none; }
+
+footer { border-top: 1px solid var(--hairline); padding-block: 32px 48px; font-size: 13px; color: var(--ink-muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer a { color: var(--ink-muted); }
+.skip { position: absolute; left: 16px; top: -48px; z-index: 20; padding: 8px 14px; border-radius: 8px; background: #0071e3; color: #fff; font-size: 14px; font-weight: 600; } .skip:focus { top: 12px; text-decoration: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+html { scroll-padding-top: 76px; }
+.hdr-right { display: flex; align-items: center; gap: 16px; }
+.lang { border: 1px solid var(--hairline); border-radius: var(--radius-pill); padding: 0 10px; line-height: 24px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--ink-muted); }
+.lang:hover { color: var(--ink); text-decoration: none; }
+.brand, .back { white-space: nowrap; }
+@media (max-width: 420px) { .brand-name { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true"><rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="#1d1d1f" stroke="#5a5a5e" stroke-width="1.5"/><path d="M28.9 26.4 C27.9 24.3 25.8 23.2 22.9 23.2 C19.4 23.2 17 24.9 17 27.6 C17 30.4 19.4 31.4 23 32.2 C26.8 33 29.3 34.4 29.3 37.4 C29.3 40.3 26.8 42.1 23 42.1 C19.8 42.1 17.3 40.8 16.4 38.4" fill="none" stroke="#f5f5f7" stroke-width="5.8"/><path d="M28.6 45 V20.6 L40 41.2 L51.4 20.6 V45" fill="none" stroke="#0a84ff" stroke-opacity=".92" stroke-width="2.6" stroke-linejoin="round"/></svg><span class="brand-name">Stephan Mannewitz</span></a>
+    <span class="hdr-right"><a class="back" href="./#notes">← All notes</a><a class="lang" href="../notiz-ki-arbeitsalltag.html" lang="de" hreflang="de" aria-label="Deutsche Version">DE</a></span>
+  </div>
+</header>
+
+<main class="wrap" id="content">
+<article>
+  <span class="label"><span class="cat">AI at work</span> · Experience and research</span>
+  <h1>Between speed and exhaustion</h1>
+  <p class="lede">AI makes my work as head of supply chain faster and my analyses better. At the same time, it is more tiring than before. Both are true, and research shows this isn’t just me. It’s a pattern, and it has a name.</p>
+  <div class="meta">November 28, 2026 · 6 min read</div>
+
+  <p>In supply chain, making decisions has always been part of the daily routine: order quantities, supplier bottlenecks, stock coverage, production priorities. With AI, these decisions come faster and closer together. I run a demand analysis, check a supplier comparison at the same time and draft an email to purchasing in between. It’s fun, because I get results that used to take me days. But by the evening I feel noticeably more drained than I used to.</p>
+
+  <div class="verdict">
+    <span class="label">In short</span>
+    <p><strong>Not less AI, but more deliberate AI.</strong> AI shifts work from creating to reviewing and deciding, and that is exactly what wears you out. Fewer parallel threads, reviews in batches, hand off routine work and pace your decisions.</p>
+  </div>
+
+  <div class="figures" role="group" aria-label="Figures from the BCG study">
+    <div><b>14%</b><span>of respondents report “AI brain fry”</span></div>
+    <div><b>+33%</b><span>decision fatigue with brain fry</span></div>
+    <div><b>+39%</b><span>major errors with brain fry</span></div>
+    <div><b>4+</b><span>AI tools and self-rated productivity went down</span></div>
+  </div>
+
+  <h2>The phenomenon: “AI brain fry”</h2>
+  <p>Researchers at Boston Consulting Group call it “AI brain fry”: mental exhaustion from using or overseeing AI tools beyond your own cognitive capacity. The study explicitly sets it apart from burnout. Burnout is emotional exhaustion over a long period, brain fry is acute cognitive overload.</p>
+  <p>The mechanism is simple. AI takes the creating off my hands, but in return hands me the checking, evaluating and deciding. My role shifts from doer to reviewer. Every AI thread running in parallel is a context of its own that I have to keep in my head: What did I ask? What came back? Where’s the gap? What’s the next step?</p>
+  <p>In day-to-day supply chain work, it looks like this:</p>
+  <ul>
+    <li><strong>More decisions per hour:</strong> When the analysis is done in minutes instead of days, the next decision follows right away. The breathing space between decisions disappears.</li>
+    <li><strong>Working in parallel:</strong> Inventory analysis, supplier evaluation and forecasting run at the same time. Every switch costs working memory.</li>
+    <li><strong>Review load:</strong> AI results on quantities, dates or costs need a sanity check. A mistake in material planning costs real money.</li>
+    <li><strong>Self-made pressure:</strong> Because more is possible, I take on more. Nobody asks for it, but it happens.</li>
+  </ul>
+  <p>Why it’s still fun: fast results and a constant stream of new input feel rewarding. Whatever stimulates the brain can wear it out at the same time. The fun and the fatigue probably have the same cause.</p>
+
+  <h2>What the research says</h2>
+  <p>Three studies from 2026 paint the same picture: AI increases speed and quality, but makes work denser. According to BCG, what wears people out is mainly overseeing many AI threads, not AI as such.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Study</th><th scope="col">Sample</th><th scope="col">Key finding</th></tr></thead>
+    <tbody>
+      <tr><td>BCG / Harvard Business Review (Bedard, Kellerman et al., March 2026)</td><td>1,488 full-time employees, USA</td><td>14% report AI brain fry</td></tr>
+      <tr><td>UC Berkeley, Haas (Ranganathan, Ye; HBR, February 2026)</td><td>US tech company with around 200 employees, 8 months of ethnographic observation, more than 40 interviews</td><td>Faster pace, more tasks, work spills into breaks and evenings, often without anyone asking</td></tr>
+      <tr><td>ZHAW, qualitative study</td><td>30 professionals and managers, daily users, all but one working in Switzerland</td><td>Just over half find their work more valuable, but feel growing pressure from expectations</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Details from the BCG study</h3>
+  <p>Each compared with its own reference group:</p>
+  <ul>
+    <li>High AI oversight load (vs. low): mental effort +14%, mental fatigue +12%, information overload +19%.</li>
+    <li>With brain fry (vs. without): decision fatigue +33%, minor errors +11%, major errors +39%.</li>
+    <li>Intention to quit: 34% with brain fry vs. 25% without.</li>
+    <li>Self-rated productivity rose with 1 to 3 AI tools and fell from 4 tools upward.</li>
+    <li>People who used AI for routine and repetitive tasks reported around 15% less burnout, but not less mental fatigue.</li>
+  </ul>
+  <p><strong>Context:</strong> The BCG figures are self-reports from US employees and show correlations, not proven causes. The percentages come from press coverage of the study, not from the original HBR publication. There are no solid figures yet specifically for Germany or for supply chain roles.</p>
+
+  <h2>What helps me day to day</h2>
+  <p>My main takeaway from the research: use AI to lighten the load, not to multiply it. The tips below are based on that and tailored to supply chain work.</p>
+
+  <h3>Limit parallel work</h3>
+  <ul>
+    <li>No more than 2 to 3 AI threads at once. That’s my own rule of thumb, based on the BCG finding that self-rated productivity dropped from 4 AI tools upward.</li>
+    <li>Finish one thread before starting the next. An open thread weighs on working memory, even when you’re not working on it.</li>
+    <li>One line of notes for each running topic: question, status, next step. Then your head doesn’t have to hold it.</li>
+  </ul>
+
+  <h3>Review in batches instead of jumping in constantly</h3>
+  <ul>
+    <li>Check AI results in fixed blocks, for example two or three times a day, instead of reacting to every output right away.</li>
+    <li>Use a fixed sanity checklist for supply chain results: Are units and quantities right? Do dates match replenishment lead times? Is the data current? Are the values within the usual range?</li>
+    <li>Scale the depth of review to the risk: wording in an email needs a quick look, an order quantity or pricing decision needs the full check.</li>
+  </ul>
+
+  <h3>Use AI where it takes work off your plate</h3>
+  <ul>
+    <li>Hand off routine work: data preparation, formatting, summaries, email drafts, minutes. In the BCG study, people who handed routine work to AI reported around 15% less burnout, though not less mental fatigue.</li>
+    <li>Save recurring analyses as a fixed template or prompt instead of phrasing them from scratch every time. That saves decisions.</li>
+    <li>In big projects such as an ERP migration, use AI for data mapping, reconciliation lists and documentation, but make the business decisions in planned blocks.</li>
+  </ul>
+
+  <h3>Pace your decisions</h3>
+  <ul>
+    <li>Put important decisions in the part of the day when you concentrate best, usually the morning.</li>
+    <li>Not every quick analysis calls for an immediate decision. A result can wait until the next meeting.</li>
+    <li>After a series of decisions, deliberately slot in a task away from the screen: a walk through the warehouse, a chat with the team.</li>
+  </ul>
+
+  <h3>Set boundaries</h3>
+  <ul>
+    <li>No AI work during breaks or after hours. That’s exactly where work spread in the Berkeley study, often without anyone asking. The researchers recommend structured breaks and deliberately pacing tasks.</li>
+    <li>Don’t automatically fill the time you save with new topics. Keep part of it as a buffer.</li>
+    <li>Take warning signs seriously: trouble concentrating, mental fog, headaches, slower decisions. These are the symptoms described in the study. More errors are a documented consequence.</li>
+  </ul>
+
+  <h3>For the team</h3>
+  <ul>
+    <li>Say openly that working with AI can be tiring. Many people feel it, few say it.</li>
+    <li>Measure success by the quality of decisions, not by the amount of AI output.</li>
+  </ul>
+
+  <h2>Bottom line</h2>
+  <p>The feeling of “faster, better, but also more exhausted” isn’t a personal problem. It’s a documented pattern. AI shifts work from creating to reviewing and deciding, and that is exactly what wears you out. The studies suggest not less AI, but more deliberate AI. My takeaway: fewer parallel threads, reviews in batches, hand off routine work and pace your decisions. Then the fun stays, and the battery lasts until the end of the day.</p>
+
+  <div class="note">
+    <p style="margin:0">Personal experience, supplemented by press coverage and publications on the studies mentioned, as of November 2026. Translated from the German original. Sources:</p>
+    <ul>
+      <li><a href="https://www.bcg.com/news/5march2026-when-using-ai-leads-brain-fry" target="_blank" rel="noopener">BCG: press release, March 5, 2026<span class="sr-only"> (opens in a new window)</span></a></li>
+      <li><a href="https://www.ebsco.com/articles/life-sciences/e9c45d90-41e8-51ca-aea4-6bb26cf4ee06/when-using-ai-leads-to-brain-fry" target="_blank" rel="noopener">EBSCO: When Using AI Leads to “Brain Fry” (HBR, 2026)<span class="sr-only"> (opens in a new window)</span></a></li>
+      <li><a href="https://fortune.com/2026/03/10/ai-brain-fry-workplace-productivity-bcg-study/" target="_blank" rel="noopener">Fortune, March 10, 2026<span class="sr-only"> (opens in a new window)</span></a></li>
+      <li><a href="https://theregister.com/2026/03/09/ai_brain_fry_managing_agents" target="_blank" rel="noopener">The Register, March 9, 2026<span class="sr-only"> (opens in a new window)</span></a></li>
+      <li><a href="https://cointelegraph.com/news/ai-use-work-causing-brain-fry-say-researchers" target="_blank" rel="noopener">Cointelegraph, March 9, 2026<span class="sr-only"> (opens in a new window)</span></a></li>
+      <li><a href="https://www.jpost.com/science/article-889334" target="_blank" rel="noopener">Jerusalem Post<span class="sr-only"> (opens in a new window)</span></a></li>
+      <li><a href="https://newsroom.haas.berkeley.edu/ai-promised-to-free-up-workers-time-uc-berkeley-haas-researchers-found-the-opposite/" target="_blank" rel="noopener">UC Berkeley Haas Newsroom<span class="sr-only"> (opens in a new window)</span></a></li>
+      <li><a href="https://www.it-daily.net/?p=169403" target="_blank" rel="noopener">it-daily: Berkeley study (German)<span class="sr-only"> (opens in a new window)</span></a></li>
+      <li><a href="https://www.blick.ch/digital/studie-aus-den-usa-warum-ki-nutzer-mehr-arbeiten-als-vorher-id21755585.html" target="_blank" rel="noopener">Blick: why AI users work more than before (German)<span class="sr-only"> (opens in a new window)</span></a></li>
+      <li><a href="https://www.zhaw.ch/de/psychologie/ueber-uns/medien-news/news-und-medienmitteilungen/news-detailansicht/event-news/ki-bei-der-arbeit-entlastung-bei-steigenden-herausforderungen" target="_blank" rel="noopener">ZHAW: AI at work (German)<span class="sr-only"> (opens in a new window)</span></a></li>
+      <li><a href="https://www.psychologytoday.com/za/blog/the-mindful-epidemiologist/202603/ai-and-the-rise-of-cognitive-overload" target="_blank" rel="noopener">Psychology Today: AI and the Rise of Cognitive Overload<span class="sr-only"> (opens in a new window)</span></a></li>
+    </ul>
+  </div>
+</article>
+<nav class="next" aria-label="More notes">
+  <a class="btn" href="../notiz-tsmc-asml.html" hreflang="de">Older note: TSMC and ASML (German) →</a>
+  <a class="btn" href="./#notes">All notes</a>
+</nav>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Stephan Mannewitz</span><span><a href="./">Home</a> · <a href="../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../datenschutz.html" hreflang="de">Privacy policy (German)</a> · <a href="https://www.linkedin.com/in/stephan-mannewitz/" target="_blank" rel="noopener">LinkedIn ↗<span class="sr-only"> (opens in a new window)</span></a></span></div></footer>
+<script data-goatcounter="https://smannewitz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
