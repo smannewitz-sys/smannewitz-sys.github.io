@@ -27,7 +27,18 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1d1f'/%3E%3Cpath d='M28.9 26.4 C27.9 24.3 25.8 23.2 22.9 23.2 C19.4 23.2 17 24.9 17 27.6 C17 30.4 19.4 31.4 23 32.2 C26.8 33 29.3 34.4 29.3 37.4 C29.3 40.3 26.8 42.1 23 42.1 C19.8 42.1 17.3 40.8 16.4 38.4' fill='none' stroke='%23f5f5f7' stroke-width='5.8'/%3E%3Cpath d='M28.6 45 V20.6 L40 41.2 L51.4 20.6 V45' fill='none' stroke='%230a84ff' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/PublicSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Schrift: Public Sans (SIL Open Font License), selbst gehostet – keine Verbindung zu Google */
+@font-face { font-family: "Public Sans"; src: url("../fonts/PublicSans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("../fonts/PublicSans-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("../fonts/PublicSans-LightItalic.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("../fonts/PublicSans-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("../fonts/PublicSans-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("../fonts/PublicSans-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("../fonts/PublicSans-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+
 /* Notiz-Layout – Mannewitz Design System. Eine Lesespalte (720px), Tabellen und Kennzahlen dürfen breiter laufen. */
 :root, :root[data-theme="light"], :root[data-theme="dark"] {
   --surface: #000000; --surface-muted: #1c1c1e; --ink: #f5f5f7; --ink-muted: #a1a1a6;
@@ -36,7 +47,7 @@
   color-scheme: dark;
 }
 :root {
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
   --radius-md: 12px; --radius-lg: 20px; --radius-pill: 980px;
 }
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
