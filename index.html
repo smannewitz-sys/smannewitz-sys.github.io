@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add('js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stephan Mannewitz · Head of Supply Chain, Raum Leipzig</title>
 <meta name="description" content="Stephan Mannewitz, Head of Supply Chain bei IONTO Health &amp; Beauty im Raum Leipzig: Einkauf, Produktion, Lieferantenmanagement und Logistik.">
@@ -26,7 +27,18 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1d1f'/%3E%3Cpath d='M28.9 26.4 C27.9 24.3 25.8 23.2 22.9 23.2 C19.4 23.2 17 24.9 17 27.6 C17 30.4 19.4 31.4 23 32.2 C26.8 33 29.3 34.4 29.3 37.4 C29.3 40.3 26.8 42.1 23 42.1 C19.8 42.1 17.3 40.8 16.4 38.4' fill='none' stroke='%23f5f5f7' stroke-width='5.8'/%3E%3Cpath d='M28.6 45 V20.6 L40 41.2 L51.4 20.6 V45' fill='none' stroke='%230a84ff' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PublicSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Schrift: Public Sans (SIL Open Font License), selbst gehostet – keine Verbindung zu Google */
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSans-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSans-LightItalic.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSans-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSans-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSans-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSans-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+
 /* Layout: eine ruhige Spalte (max 1080px), Abschnitte durch Abstand und Haarlinien getrennt.
    Tokens aus dem Mannewitz Design System, bewusst immer im dunklen Theme. */
 :root, :root[data-theme="light"], :root[data-theme="dark"] {
@@ -42,7 +54,7 @@
 }
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 :root {
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
   --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-pill: 980px;
   --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 24px; --space-5: 40px; --space-6: 64px; --space-7: 96px;
 }
@@ -91,7 +103,7 @@ nav.main a:not(.lang) { padding-block: 8px; }
 @media (min-width: 820px) { .hero-grid { grid-template-columns: minmax(0, 1fr) 260px; } }
 .hero h1 { margin-top: 16px; font-size: clamp(40px, 7vw, 64px); line-height: 1.06; font-weight: 700; letter-spacing: -0.03em; max-width: 20ch; }
 .hero .tagline { margin-top: var(--space-3); font-size: clamp(24px, 3.4vw, 32px); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
-.hero .tagline em { font-style: normal; color: var(--accent); }
+.hero .tagline em { font-style: italic; font-weight: 400; color: var(--accent); margin-left: .12em; }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .hero .lede { margin-top: var(--space-4); font-size: 21px; line-height: 31px; color: var(--ink-muted); max-width: 34em; }
 .hero .ctas { margin-top: var(--space-5); display: flex; flex-wrap: wrap; gap: var(--space-3); }
@@ -107,7 +119,7 @@ nav.main a:not(.lang) { padding-block: 8px; }
 .stats { margin-top: var(--space-5); padding-block: var(--space-4); border-block: 1px solid var(--hairline); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 @media (min-width: 720px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .stat { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.stat b { font-size: 28px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em; }
+.stat b { font-size: 32px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: proportional-nums lining-nums; }
 .stat span { font-size: 14px; line-height: 20px; color: var(--ink-muted); }
 
 /* Sections */
@@ -146,7 +158,6 @@ section.block { padding-block: var(--space-7) 0; }
 @media (min-width: 560px) { .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 900px) { .topics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .topic { border: 1px solid var(--hairline); border-radius: var(--radius-lg); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); min-height: 180px; transition: background .2s ease; }
-a.topic:hover { background: var(--surface-muted); }
 .topic h3 { font-size: 19px; line-height: 26px; font-weight: 600; }
 .topic p { font-size: 15px; line-height: 22px; color: var(--ink-muted); flex: 1; }
 .topic .open { font-size: 14px; color: var(--accent); font-weight: 500; }
@@ -176,6 +187,56 @@ footer { margin-top: var(--space-7); border-top: 1px solid var(--hairline); padd
 .skip { position: absolute; left: 16px; top: -48px; z-index: 20; padding: 8px 14px; border-radius: 8px; background: #0071e3; color: #fff; font-size: 14px; font-weight: 600; } .skip:focus { top: 12px; text-decoration: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 html { scroll-padding-top: 76px; }
+
+/* Kursiv-Akzent: zweiter Teil einer Überschrift, normales Gewicht, kursiv */
+h2 em, .sec-head h2 em { font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+
+/* Bewegung: Einblenden beim Scrollen, Kacheln nacheinander, Anheben beim Überfahren.
+   Greift nur mit JavaScript (Klasse .js) und nicht bei "Bewegung reduzieren". */
+:root { --ease-out: cubic-bezier(.2, .7, .2, 1); }
+@keyframes fade-up { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-grid > div > *, .js .hero .portrait-img { animation: fade-up .9s var(--ease-out) both; }
+  .js .hero-grid > div > :nth-child(2) { animation-delay: .08s; }
+  .js .hero-grid > div > :nth-child(3) { animation-delay: .16s; }
+  .js .hero-grid > div > :nth-child(4) { animation-delay: .24s; }
+  .js .hero-grid > div > :nth-child(5) { animation-delay: .32s; }
+  .js .hero .portrait-img { animation-delay: .2s; }
+  .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); }
+  .js .reveal.visible { opacity: 1; transform: none; }
+  .js .reveal-stagger > * { opacity: 0; transform: translateY(20px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+  .js .reveal-stagger.visible > * { opacity: 1; transform: none; }
+  .js .reveal-stagger.visible > :nth-child(2) { transition-delay: 70ms; }
+  .js .reveal-stagger.visible > :nth-child(3) { transition-delay: 140ms; }
+  .js .reveal-stagger.visible > :nth-child(4) { transition-delay: 210ms; }
+  .js .reveal-stagger.visible > :nth-child(5) { transition-delay: 280ms; }
+  .js .reveal-stagger.visible > :nth-child(6) { transition-delay: 350ms; }
+  .js .reveal-stagger.visible > :nth-child(7) { transition-delay: 420ms; }
+  .js .reveal-stagger.visible > :nth-child(8) { transition-delay: 490ms; }
+  .js .reveal-stagger.visible > :nth-child(9) { transition-delay: 560ms; }
+  .js .reveal-stagger.visible > :nth-child(n+10) { transition-delay: 630ms; }
+}
+
+/* Kacheln: größere Rundung, Tiefe, feiner Lichtrand */
+.topic {
+  --mx: 50%; --my: -40%;
+  position: relative; isolation: isolate;
+  border-radius: 24px;
+  border-color: rgba(255,255,255,.09);
+  background:
+    radial-gradient(260px circle at var(--mx) var(--my), rgba(10,132,255,.16), transparent 70%),
+    linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.015) 45%, rgba(255,255,255,0)),
+    var(--surface-muted);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -8px rgba(0,0,0,.6);
+}
+
+.stat { padding: 4px 0; }
+.contact { border-radius: 24px; background: radial-gradient(120% 140% at 0% 0%, rgba(10,132,255,.16), rgba(10,132,255,0) 55%), var(--surface-muted); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 20px 48px -16px rgba(0,0,0,.7); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .topic, .notes a { transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out), border-color .35s var(--ease-out), background-color .2s ease; }
+  .topic:hover { transform: translateY(-4px); border-color: rgba(10,132,255,.55); box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 2px 4px rgba(0,0,0,.4), 0 24px 48px -12px rgba(0,0,0,.75), 0 0 0 1px rgba(10,132,255,.25), 0 10px 40px -10px rgba(10,132,255,.35); }
+  .notes a:hover { transform: translateX(4px); }
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://smannewitz-sys.github.io/#person","name":"Stephan Mannewitz","jobTitle":"Head of Supply Chain","worksFor":{"@type":"Organization","name":"IONTO Health & Beauty GmbH"},"address":{"@type":"PostalAddress","addressRegion":"Sachsen","addressCountry":"DE"},"url":"https://smannewitz-sys.github.io/","image":"https://smannewitz-sys.github.io/foto.jpg","sameAs":["https://www.linkedin.com/in/stephan-mannewitz/"],"knowsLanguage":["de","en"]}</script>
 </head>
@@ -230,7 +291,7 @@ html { scroll-padding-top: 76px; }
       </div>
     </section>
 
-    <div class="stats" role="group" aria-label="Kurz in Zahlen">
+    <div class="stats reveal-stagger" role="group" aria-label="Kurz in Zahlen">
       <div class="stat"><b class="num">23</b><span>Jahre im selben Unternehmen</span></div>
       <div class="stat"><b class="num">5</b><span>Rollen, vom Elektroinstallateur bis zum Head of Supply Chain</span></div>
       <div class="stat"><b class="num">15</b><span>Jahre Verantwortung für die Produktion</span></div>
@@ -238,19 +299,19 @@ html { scroll-padding-top: 76px; }
     </div>
 
     <section class="block" id="ueber-mich" aria-labelledby="about-h">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <div>
           <span class="label">Über mich</span>
-          <h2 id="about-h">Vom Schaltschrank zur Lieferkette.</h2>
+          <h2 id="about-h">Vom Schaltschrank <em>zur Lieferkette.</em></h2>
         </div>
       </div>
       <div class="about">
-        <div class="text">
+        <div class="text reveal">
           <p>IONTO Health &amp; Beauty ist der Hersteller hinter SÜDA, IONTO-COMED und CARE MORE. Nach der Assistenz der Geschäftsleitung habe ich 2011 die Produktion übernommen, und sie ist bis heute meine Aufgabe. Dazu sind Einkauf, Supply Chain und ein internationales Lieferantennetz gekommen, seit 2022 auch unser Logistikzentrum mit Wareneingang, Postversand und Retouren. Das Ziel bleibt dasselbe: stabile Lieferketten und schlanke Prozesse. Berufsbegleitend habe ich mich zum Technischen Betriebswirt weitergebildet.</p>
           <p>Weil ich die Fertigung von der Werkbank aus kenne, denke ich Einkauf und Planung von der Produktion her: Was nützt der beste Preis, wenn das Material zu spät an der Linie steht?</p>
           <p>Privat lese ich Geschäftsberichte und beschäftige mich damit, wie Unternehmen, Märkte und Staat zusammenhängen.</p>
         </div>
-        <ol class="timeline" aria-label="Stationen">
+        <ol class="timeline reveal-stagger" aria-label="Stationen">
           <li><span class="yr num">seit 2022</span><div><b>Head of Supply Chain</b><span>Einkauf, Produktion, Produktionsplanung, Logistikzentrum und Versand</span></div></li>
           <li><span class="yr num">2025</span><div><b>KI-Readiness und situative Führung</b><span>Drei Zertifikate, troodi</span></div></li>
           <li><span class="yr num">2020–2022</span><div><b>Leiter Produktion und Einkauf</b><span>Strategischer Einkauf, kontinuierliche Verbesserung</span></div></li>
@@ -268,13 +329,13 @@ html { scroll-padding-top: 76px; }
     </section>
 
     <section class="block" id="schwerpunkte" aria-labelledby="schwerpunkte-h">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <div>
           <span class="label">Schwerpunkte</span>
-          <h2 id="schwerpunkte-h">Worum ich mich kümmere</h2>
+          <h2 id="schwerpunkte-h">Worum ich mich <em>kümmere.</em></h2>
         </div>
       </div>
-      <div class="topics">
+      <div class="topics reveal-stagger">
         <div class="topic"><span class="label">Einkauf</span><h3>Lieferanten &amp; Beschaffung</h3><p>Ein internationales Lieferantennetz aufbauen und pflegen, Konditionen verhandeln und Risiken früh erkennen, damit die Versorgung stabil bleibt.</p></div>
         <div class="topic"><span class="label">Produktion &amp; Logistik</span><h3>Fertigung &amp; Versand</h3><p>Eine Fertigung und eine Planung, die zusammenpassen, und eine Logistik, die vom Wareneingang über den Postversand bis zu den Retouren zuverlässig läuft. Schlanke Abläufe und kontinuierliche Verbesserung statt großer Umwälzungen.</p></div>
         <a class="topic" href="notiz-ki-arbeitsalltag.html"><span class="label">Werkzeuge</span><h3>KI im Arbeitsalltag</h3><p>Pragmatisch ausprobieren, wo KI im Einkauf und in der Planung wirklich Zeit spart, und eigene kleine Werkzeuge bauen.</p><span class="open">Notiz dazu lesen →</span></a>
@@ -282,13 +343,13 @@ html { scroll-padding-top: 76px; }
     </section>
 
     <section class="block" id="notizen" aria-labelledby="notizen-h">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <div>
           <span class="label">Notizen</span>
-          <h2 id="notizen-h">Nebenbei aufgeschrieben</h2>
+          <h2 id="notizen-h">Nebenbei <em>aufgeschrieben.</em></h2>
         </div>
       </div>
-      <ul class="notes">
+      <ul class="notes reveal-stagger">
         <li><a href="notiz-ki-arbeitsalltag.html">
           <span class="cat">KI im Arbeitsalltag</span>
           <div><h3>KI im Arbeitsalltag: zwischen Tempo und Erschöpfung</h3><p>Warum KI meine Arbeit schneller und zugleich anstrengender macht, was Studien dazu sagen und was im Alltag hilft.</p></div>
@@ -310,12 +371,12 @@ html { scroll-padding-top: 76px; }
           <span class="meta num"><time datetime="2026-10-18">18. Okt. 2026</time> · 4 Min.</span><span class="arr" aria-hidden="true">→</span>
         </a></li>
       </ul>
-      <p class="notes-hint">Gedanken zu Arbeit, Unternehmen und Gesellschaft. Keine Anlageberatung.</p>
+      <p class="notes-hint reveal">Gedanken zu Arbeit, Unternehmen und Gesellschaft. Keine Anlageberatung.</p>
     </section>
 
-    <section class="contact" id="kontakt" aria-labelledby="kontakt-h">
+    <section class="contact reveal" id="kontakt" aria-labelledby="kontakt-h">
       <div>
-        <h2 id="kontakt-h">Schreib mir.</h2>
+        <h2 id="kontakt-h">Schreib <em>mir.</em></h2>
         <p>Sprich mich gern an, wenn du dich über Einkauf, Lieferketten, Produktion und Logistik im Mittelstand austauschen willst, über KI im Arbeitsalltag oder zu einer meiner Notizen.</p>
       </div>
       <div class="mail">
@@ -352,6 +413,28 @@ document.getElementById('copy-mail').addEventListener('click', function () {
   function fallback() { var r = document.createRange(); r.selectNodeContents(document.getElementById('mail')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done(false); }
   try { navigator.clipboard.writeText(txt).then(function () { done(true); }, fallback); } catch (e) { fallback(); }
 });
+</script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal, .reveal-stagger');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('visible'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+(function () {
+  if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll('.topic').forEach(function (t) {
+    t.addEventListener('pointermove', function (e) {
+      var r = t.getBoundingClientRect();
+      t.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      t.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+    t.addEventListener('pointerleave', function () { t.style.removeProperty('--mx'); t.style.removeProperty('--my'); });
+  });
+})();
+
 </script>
 <script data-goatcounter="https://smannewitz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
