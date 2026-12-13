@@ -91,6 +91,7 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 .brand svg { width: 38px; height: 38px; flex: none; }
 nav.main { display: flex; align-items: center; gap: var(--space-4); font-size: 14px; color: var(--ink-muted); }
 nav.main a:hover { color: var(--ink); }
+@media (max-width: 760px) { nav.main { gap: var(--space-3); } }
 @media (max-width: 560px) { nav.main { gap: var(--space-3); } nav.main .opt { display: none; } }
 nav.main a, .brand { white-space: nowrap; }
 nav.main a:not(.lang) { padding-block: 8px; }
@@ -183,6 +184,34 @@ footer { margin-top: var(--space-7); border-top: 1px solid var(--hairline); padd
 .foot ul a:hover { color: var(--ink); }
 .copy { margin-top: var(--space-5); font-size: 13px; color: var(--ink-muted); }
 
+/* Projekte: eine breite Kachel pro eigenem Projekt (App-Icon, Text, Merkmale, Links) */
+.project {
+  position: relative; isolation: isolate; border: 1px solid rgba(255,255,255,.09); border-radius: 24px;
+  padding: var(--space-4); display: grid; grid-template-columns: 1fr; gap: var(--space-5);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(10,132,255,.14), rgba(10,132,255,0) 55%),
+    linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.015) 45%, rgba(255,255,255,0)),
+    var(--surface-muted);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -8px rgba(0,0,0,.6);
+}
+@media (min-width: 720px) { .project { padding: var(--space-5); } }
+@media (min-width: 900px) { .project { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-6); padding: var(--space-6); } }
+.project-id { display: flex; align-items: center; gap: var(--space-3); }
+.project-icon { width: 88px; height: 88px; flex: none; filter: drop-shadow(0 10px 22px rgba(10,132,255,.28)); }
+.project-id h3 { font-size: clamp(28px, 4vw, 36px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; margin-top: 4px; }
+.project-tag { margin-top: var(--space-4); font-size: 21px; line-height: 29px; font-weight: 600; letter-spacing: -0.01em; }
+.project-tag em { font-style: italic; font-weight: 400; color: var(--accent); }
+.project-text p.desc { margin-top: var(--space-2); color: var(--ink-muted); max-width: 34em; }
+.project-story { margin-top: var(--space-4); padding-left: var(--space-3); border-left: 2px solid var(--accent); font-size: 15px; line-height: 23px; color: var(--ink-muted); max-width: 34em; }
+.project .ctas { margin-top: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
+.chips { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.chips li { font-size: 13px; line-height: 18px; padding: 5px 12px; border-radius: var(--radius-pill); border: 1px solid var(--hairline); color: var(--ink-muted); }
+.features { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hairline); align-self: start; }
+.features li { padding-block: var(--space-3); border-bottom: 1px solid var(--hairline); }
+.features b { display: block; font-weight: 600; font-size: 16px; line-height: 24px; }
+.features span { display: block; font-size: 14px; line-height: 20px; color: var(--ink-muted); margin-top: 2px; }
+kbd { font-family: var(--sans); font-size: .92em; font-weight: 600; color: var(--ink); }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .skip { position: absolute; left: 16px; top: -48px; z-index: 20; padding: 8px 14px; border-radius: 8px; background: #0071e3; color: #fff; font-size: 14px; font-weight: 600; } .skip:focus { top: 12px; text-decoration: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -264,6 +293,7 @@ h2 em, .sec-head h2 em { font-style: italic; font-weight: 400; letter-spacing: -
     <nav class="main" aria-label="Hauptnavigation">
       <a href="#ueber-mich">Über mich</a>
       <a href="#schwerpunkte" class="opt">Schwerpunkte</a>
+      <a href="#projekte" class="opt">Projekte</a>
       <a href="#notizen">Notizen</a>
       <a href="#kontakt">Kontakt</a>
       <a href="en/" lang="en" hreflang="en" class="lang">EN<span class="sr-only"> – English version</span></a>
@@ -342,6 +372,43 @@ h2 em, .sec-head h2 em { font-style: italic; font-weight: 400; letter-spacing: -
       </div>
     </section>
 
+    <section class="block" id="projekte" aria-labelledby="projekte-h">
+      <div class="sec-head reveal">
+        <div>
+          <span class="label">Projekte</span>
+          <h2 id="projekte-h">Nebenbei <em>gebaut.</em></h2>
+        </div>
+      </div>
+      <article class="project reveal" aria-labelledby="tenclip-h">
+        <div class="project-text">
+          <div class="project-id">
+            <img class="project-icon" src="tenclip-icon.png" width="88" height="88" alt="App-Icon von TenClip: ein blauer Kartenstapel mit der Zahl 10">
+            <div>
+              <span class="label">macOS-App · Open Source</span>
+              <h3 id="tenclip-h">TenClip</h3>
+            </div>
+          </div>
+          <p class="project-tag">Deine letzten zehn Kopien. <em>Eine Taste entfernt.</em></p>
+          <p class="desc">Eine kleine Menüleisten-App für den Mac. Sie merkt sich die letzten 10 Dinge, die du kopiert hast, ob Text, Bild oder Datei, und fügt sie mit zwei Tastendrücken wieder ein.</p>
+          <p class="project-story">Auf der Arbeit nutze ich Windows, und den Zwischenablage-Verlauf per Windows-Taste + V habe ich am Mac immer vermisst. Also habe ich TenClip selbst gebaut, zusammen mit Claude Code. Noch am selben Tag lief die erste Version auf meinem Mac.</p>
+          <ul class="chips" aria-label="Eckdaten">
+            <li>Kostenlos</li><li>Open Source (MIT)</li><li>macOS 26 oder neuer</li>
+          </ul>
+          <div class="ctas">
+            <a class="btn btn-primary" href="https://smannewitz-sys.github.io/mac-zwischenablage/">Zur TenClip-Seite →</a>
+            <a class="btn btn-ghost" href="https://github.com/smannewitz-sys/mac-zwischenablage" target="_blank" rel="noopener">Quellcode auf GitHub ↗<span class="sr-only"> (öffnet in neuem Fenster)</span></a>
+          </div>
+        </div>
+        <ul class="features reveal-stagger" aria-label="Funktionen von TenClip">
+          <li><b>Die letzten 10</b><span>Texte, Bilder und Dateien. Neues kommt oben dazu, das Älteste fällt unten raus.</span></li>
+          <li><b>Anpinnen</b><span>Bis zu 5 Einträge bleiben fest in der Liste, etwa Adressen oder Textbausteine.</span></li>
+          <li><b><kbd>⌥⌘V</kbd> und eine Zahl</b><span>Öffnet die Liste in jeder App und fügt den Eintrag direkt an der Cursorstelle ein.</span></li>
+          <li><b>Passwörter bleiben geheim</b><span>Sie erscheinen nur maskiert und werden nie gespeichert.</span></li>
+          <li><b>Alles bleibt auf deinem Mac</b><span>Keine Cloud, kein Konto, kein Tracking.</span></li>
+        </ul>
+      </article>
+    </section>
+
     <section class="block" id="notizen" aria-labelledby="notizen-h">
       <div class="sec-head reveal">
         <div>
@@ -398,7 +465,7 @@ h2 em, .sec-head h2 em { font-style: italic; font-weight: 400; letter-spacing: -
         <a class="brand" href="#start"><svg aria-hidden="true"><use href="#logo-sm"/></svg>Stephan Mannewitz</a>
         <p>Head of Supply Chain bei IONTO Health &amp; Beauty, Raum Leipzig.</p>
       </div>
-      <div><h2 class="label">Seite</h2><ul><li><a href="#schwerpunkte">Schwerpunkte</a></li><li><a href="#notizen">Notizen</a></li><li><a href="en/" lang="en" hreflang="en">English version</a></li></ul></div>
+      <div><h2 class="label">Seite</h2><ul><li><a href="#schwerpunkte">Schwerpunkte</a></li><li><a href="#projekte">Projekte</a></li><li><a href="#notizen">Notizen</a></li><li><a href="en/" lang="en" hreflang="en">English version</a></li></ul></div>
       <div><h2 class="label">Person</h2><ul><li><a href="#ueber-mich">Über mich</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="https://www.linkedin.com/in/stephan-mannewitz/" target="_blank" rel="noopener">LinkedIn ↗<span class="sr-only"> (öffnet in neuem Fenster)</span></a></li></ul></div>
       <div><h2 class="label">Rechtliches</h2><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div>
     </div>
