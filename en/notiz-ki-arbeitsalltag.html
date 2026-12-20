@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');
+/* Hell/Dunkel: gespeicherte Wahl, sonst Geräteeinstellung */
+try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI at work: between speed and exhaustion · Stephan Mannewitz</title>
 <meta name="description" content="How AI makes a supply chain manager’s work faster and more tiring at the same time, what researchers call “AI brain fry” and what helps day to day.">
@@ -22,7 +24,8 @@
 <meta property="og:image:alt" content="Note: AI at work – between speed and exhaustion">
 <meta property="article:published_time" content="2026-11-28">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
@@ -41,11 +44,33 @@
 @font-face { font-family: "Public Sans"; src: url("../fonts/PublicSans-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
 
 /* Notiz-Layout – Mannewitz Design System. Eine Lesespalte (720px), Tabellen und Kennzahlen dürfen breiter laufen. */
-:root, :root[data-theme="light"], :root[data-theme="dark"] {
+:root {
   --surface: #000000; --surface-muted: #1c1c1e; --ink: #f5f5f7; --ink-muted: #a1a1a6;
   --hairline: #38383c; --accent: #0a84ff; --accent-ink: #ffffff;
   --positive: #30d158; --critical: #ff453a;
+  --card: var(--surface-muted); --card-border: rgba(255,255,255,.09);
+  --card-sheen: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.015) 45%, rgba(255,255,255,0)); --glow: rgba(10,132,255,.16);
+  --shadow-tile: inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -8px rgba(0,0,0,.6);
+  --shadow-panel: inset 0 1px 0 rgba(255,255,255,.07), 0 20px 48px -16px rgba(0,0,0,.7); --panel-border: rgba(255,255,255,.09);
+  --hover-border: rgba(10,132,255,.55); --logo-stroke: #5a5a5e;
   color-scheme: dark;
+}
+/* Helles Theme (warm getönt): folgt der Geräteeinstellung oder der Wahl über den Schalter (data-theme) */
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --surface: #f7f5f0; --surface-muted: #efece5; --card: #ffffff; --ink: #1d1d1f; --ink-muted: #66645f;
+  --hairline: #dedad1; --accent: #0066cc; --positive: #157a3f; --critical: #c9252d;
+  --card-border: rgba(0,0,0,.06); --card-sheen: linear-gradient(transparent, transparent); --glow: rgba(0,113,227,.10);
+  --shadow-tile: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px -12px rgba(0,0,0,.12); --shadow-panel: none; --panel-border: rgba(0,0,0,.05);
+  --hover-border: rgba(0,113,227,.45); --logo-stroke: #1d1d1f;
+  color-scheme: light;
+} }
+:root[data-theme="light"] {
+  --surface: #f7f5f0; --surface-muted: #efece5; --card: #ffffff; --ink: #1d1d1f; --ink-muted: #66645f;
+  --hairline: #dedad1; --accent: #0066cc; --positive: #157a3f; --critical: #c9252d;
+  --card-border: rgba(0,0,0,.06); --card-sheen: linear-gradient(transparent, transparent); --glow: rgba(0,113,227,.10);
+  --shadow-tile: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px -12px rgba(0,0,0,.12); --shadow-panel: none; --panel-border: rgba(0,0,0,.05);
+  --hover-border: rgba(0,113,227,.45); --logo-stroke: #1d1d1f;
+  color-scheme: light;
 }
 :root {
   --sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
@@ -128,9 +153,9 @@ html { scroll-padding-top: 76px; }
 h1 em { font-style: italic; font-weight: 400; letter-spacing: -0.015em; }
 
 /* Tiefe (Design System, Abschnitt Website): Kurzfazit als Fläche mit Schimmer, Kennzahlen als Kacheln */
-.verdict { border-radius: 24px; border: 1px solid rgba(255,255,255,.09); background: radial-gradient(120% 140% at 0% 0%, rgba(10,132,255,.16), rgba(10,132,255,0) 55%), var(--surface-muted); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 20px 48px -16px rgba(0,0,0,.7); }
+.verdict { border-radius: 24px; border: 1px solid var(--panel-border); background: radial-gradient(120% 140% at 0% 0%, var(--glow), transparent 55%), var(--surface-muted); box-shadow: var(--shadow-panel); }
 .figures { gap: 12px; background: none; border: 0; border-radius: 0; overflow: visible; }
-.figures div { border-radius: 16px; border: 1px solid rgba(255,255,255,.09); background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.015) 45%, rgba(255,255,255,0)), var(--surface-muted); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -8px rgba(0,0,0,.6); }
+.figures div { border-radius: 16px; border: 1px solid var(--card-border); background: var(--card-sheen), var(--card); box-shadow: var(--shadow-tile); }
 .figures b { font-variant-numeric: proportional-nums lining-nums; }
 
 /* Bewegung: nur mit JavaScript und ohne "Bewegung reduzieren" */
@@ -152,16 +177,22 @@ h1 em { font-style: italic; font-weight: 400; letter-spacing: -0.015em; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .next .btn { transition: transform .35s var(--ease-out), border-color .35s var(--ease-out), background-color .2s ease; }
-  .next .btn:hover { transform: translateY(-2px); border-color: rgba(10,132,255,.55); }
+  .next .btn:hover { transform: translateY(-2px); border-color: var(--hover-border); }
 }
+.theme-toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -10px -10px; padding: 0; border: 0; background: none; color: var(--ink-muted); cursor: pointer; border-radius: 980px; }
+.theme-toggle:hover { color: var(--ink); }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: block; } :root[data-theme="dark"] .theme-toggle .moon { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-toggle .sun { display: block; } :root:not([data-theme="light"]) .theme-toggle .moon { display: none; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true"><rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="#1d1d1f" stroke="#5a5a5e" stroke-width="1.5"/><path d="M28.9 26.4 C27.9 24.3 25.8 23.2 22.9 23.2 C19.4 23.2 17 24.9 17 27.6 C17 30.4 19.4 31.4 23 32.2 C26.8 33 29.3 34.4 29.3 37.4 C29.3 40.3 26.8 42.1 23 42.1 C19.8 42.1 17.3 40.8 16.4 38.4" fill="none" stroke="#f5f5f7" stroke-width="5.8"/><path d="M28.6 45 V20.6 L40 41.2 L51.4 20.6 V45" fill="none" stroke="#0a84ff" stroke-opacity=".92" stroke-width="2.6" stroke-linejoin="round"/></svg><span class="brand-name">Stephan Mannewitz</span></a>
-    <span class="hdr-right"><a class="back" href="./#notes">← All notes</a><a class="lang" href="../notiz-ki-arbeitsalltag.html" lang="de" hreflang="de">DE<span class="sr-only"> – Deutsche Version</span></a></span>
+    <a class="brand" href="./"><svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true"><rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="#1d1d1f" style="stroke: var(--logo-stroke)" stroke-width="1.5"/><path d="M28.9 26.4 C27.9 24.3 25.8 23.2 22.9 23.2 C19.4 23.2 17 24.9 17 27.6 C17 30.4 19.4 31.4 23 32.2 C26.8 33 29.3 34.4 29.3 37.4 C29.3 40.3 26.8 42.1 23 42.1 C19.8 42.1 17.3 40.8 16.4 38.4" fill="none" stroke="#f5f5f7" stroke-width="5.8"/><path d="M28.6 45 V20.6 L40 41.2 L51.4 20.6 V45" fill="none" stroke="#0a84ff" stroke-opacity=".92" stroke-width="2.6" stroke-linejoin="round"/></svg><span class="brand-name">Stephan Mannewitz</span></a>
+    <span class="hdr-right"><a class="back" href="./#notes">← All notes</a><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark design"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><a class="lang" href="../notiz-ki-arbeitsalltag.html" lang="de" hreflang="de">DE<span class="sr-only"> – Deutsche Version</span></a></span>
   </div>
 </header>
 
@@ -304,6 +335,23 @@ h1 em { font-style: italic; font-weight: 400; letter-spacing: -0.015em; }
     entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
   }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
   els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme-toggle');
+  var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  function current() { return root.getAttribute('data-theme') || (mq && !mq.matches ? 'light' : 'dark'); }
+  function label() { btn.setAttribute('aria-label', current() === 'dark' ? 'Switch to light design' : 'Switch to dark design'); }
+  btn.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', next === 'dark' ? '#000000' : '#f7f5f0'); });
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener('change', label);
+  label();
 })();
 </script>
 <script data-goatcounter="https://smannewitz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
