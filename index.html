@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Stephan Mannewitz – Head of Supply Chain, Raum Leipzig">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f7f5f0">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
@@ -40,18 +40,19 @@
 @font-face { font-family: "Public Sans"; src: url("fonts/PublicSans-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
 
 /* Layout: eine ruhige Spalte (max 1080px), Abschnitte durch Abstand und Haarlinien getrennt.
-   Tokens aus dem Mannewitz Design System, ENTWURF: helles Theme (Werte aus tokens.json, Theme "light"). */
+   Tokens aus dem Mannewitz Design System, ENTWURF: helles Theme, warm getönt statt reinweiß.
+   Blau (Text) und Bernstein leicht abgedunkelt, damit sie auf dem getönten Grund mind. 4,5:1 Kontrast halten. */
 :root, :root[data-theme="light"], :root[data-theme="dark"] {
-  --surface: #ffffff;
-  --surface-muted: #f5f5f7;
+  --surface: #f7f5f0;
+  --surface-muted: #efece5;
   --card: #ffffff;
   --ink: #1d1d1f;
-  --ink-muted: #6e6e73;
-  --hairline: #d2d2d7;
-  --accent: #0071e3;
+  --ink-muted: #66645f;
+  --hairline: #dedad1;
+  --accent: #0066cc;
   --accent-ink: #ffffff;
   --accent-fill: #0071e3;
-  --spark: #a06200; /* dritte Farbe (Bernstein, dunkler für hellen Grund), nur für Kennzahlen und Notiz-Labels */
+  --spark: #965c00; /* dritte Farbe (Bernstein, dunkler für hellen Grund), nur für Kennzahlen und Notiz-Labels */
   color-scheme: light;
 }
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -172,7 +173,7 @@ section.block { padding-block: var(--space-7) 0; }
 .contact h2 { font-size: clamp(26px, 3.4vw, 32px); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
 .contact p { color: var(--ink-muted); margin-top: var(--space-2); }
 .mail { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
-.mail code { font-family: var(--sans); font-size: 17px; font-weight: 500; padding: 10px 16px; border-radius: var(--radius-pill); background: var(--surface); border: 1px solid var(--hairline); user-select: all; }
+.mail code { font-family: var(--sans); font-size: 17px; font-weight: 500; padding: 10px 16px; border-radius: var(--radius-pill); background: var(--card); border: 1px solid var(--hairline); user-select: all; }
 
 
 /* Footer */
