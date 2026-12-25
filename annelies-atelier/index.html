@@ -25,13 +25,14 @@ button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
 .main-btn:hover{background:#dcb765}.main-btn:focus-visible{outline:0;background:var(--gold-hi)}
 .quiet{color:var(--soft)}.quiet:hover{color:var(--text)}
 /* Karte */
-#map{display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:6px}
+#map{display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;gap:6px}
 #map header{padding-top:clamp(16px,4vh,44px);display:flex;align-items:center;justify-content:center;gap:.3em;font-size:clamp(30px,min(7vh,8.5vw),68px)}
 #map .logo svg{display:block;width:auto;height:.98em}
 h1{font:500 1em/1.05 Futura,"Century Gothic","Avenir Next",sans-serif;letter-spacing:-.01em;color:var(--gold)}
-#map svg{width:100%;height:100%;min-height:0;display:block}
+#stair{width:100%;height:100%;min-height:0;overflow:hidden auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask:linear-gradient(transparent,#000 90px,#000 calc(100% - 26px),transparent);mask:linear-gradient(transparent,#000 90px,#000 calc(100% - 26px),transparent)}#stair::-webkit-scrollbar{display:none}
+#comb{width:100%;display:block}
 #map footer{padding:4px 0 clamp(12px,3vh,32px);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
-.cell{cursor:pointer;outline:none}.cell text{font:500 17px Futura,"Century Gothic","Avenir Next",sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--text)}
+.cell{cursor:pointer;outline:none}.cell text{font:500 23px Futura,"Century Gothic","Avenir Next",sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--text)}
 .cell.off{cursor:default}.cell.off text{fill:#6d665d}
 .cell:not(.off):hover .f{filter:brightness(1.25)}.cell:focus-visible .f{stroke:var(--gold-hi);stroke-width:2.5}
 .rise{animation:rise .9s cubic-bezier(.2,1.3,.4,1) both .15s}@keyframes rise{from{transform:translateY(16px);opacity:.2}to{transform:none;opacity:1}}
@@ -68,10 +69,10 @@ label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}in
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="au" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0" stop-color="#f6e2a8"/><stop offset=".45" stop-color="#d3aa55"/><stop offset="1" stop-color="#94692a"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="au" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0" stop-color="#f6e2a8"/><stop offset=".45" stop-color="#d3aa55"/><stop offset="1" stop-color="#94692a"/></linearGradient><linearGradient id="ro" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0" stop-color="#f7d3c2"/><stop offset=".45" stop-color="#cf8f78"/><stop offset="1" stop-color="#8c5242"/></linearGradient><linearGradient id="we" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0" stop-color="#fbf8f1"/><stop offset=".45" stop-color="#c3bfb6"/><stop offset="1" stop-color="#7d7a74"/></linearGradient></defs></svg>
 <main id="map" class="view">
   <header><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="180 226 634 572"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="220" y1="230" x2="800" y2="780"><stop offset="0" stop-color="#e8cd8c"/><stop offset="1" stop-color="#bd9142"/></linearGradient><clipPath id="k"><rect x="0" y="236" width="1024" height="552"/></clipPath></defs><g fill="none" stroke="url(#g)" stroke-width="50" clip-path="url(#k)"><path d="M190 830L526 215"/><path d="M510 200V830"/><path d="M326 581H640"/><path d="M510 261H638a160 160 0 0 1 0 320"/><path d="M612 575L826 860"/></g></svg></span><h1>Annelies Atelier</h1></header>
-  <svg id="comb" viewBox="-192 -44 384 352" role="group" aria-label="Level"></svg>
+  <div id="stair"><svg id="comb" role="group" aria-label="Deine Sammlung"></svg></div>
   <footer><button class="main-btn" id="go"></button><button class="quiet" data-open="help">Spielregeln und Einstellungen</button></footer>
 </main>
 <section id="game" class="view" hidden>
@@ -98,7 +99,7 @@ label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}in
   <label><input type="checkbox" id="snd"> Töne</label>
   <label><input type="checkbox" id="snw"> Schnee</label>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 6</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 7</span></div>
   <button class="quiet reset" id="reset">Fortschritt zurücksetzen</button>
 </dialog>
 <dialog id="sure"><h2>Alles zurücksetzen?</h2><p id="sureP"></p><div class="row"><button class="main-btn" id="sureNo" autofocus>Behalten</button><button class="warn" id="sureYes">Ja, alles löschen</button></div></dialog>
@@ -114,10 +115,11 @@ const CORE = (() => {
   const geoCache = new Map();
   // Spielfeld aus Spalten: o frei, . Lücke, L Schloss, P Startstapel, F Startstapel mit Spange.
   // Steine sind Farbnummern 0 bis 5. Steine der Startstapel tragen zusätzlich MARK (Goldrand) und müssen alle weg.
-  function geometry(cols) {
-    const key = cols.join('|'); if (geoCache.has(key)) return geoCache.get(key);
+  // flip spiegelt nur die Lage auf dem Bildschirm (1 links/rechts, 2 oben/unten), die Nachbarschaften bleiben gleich.
+  function geometry(cols, flip = 0) {
+    const key = cols.join('|') + flip; if (geoCache.has(key)) return geoCache.get(key);
     const cells = [], S = Math.sqrt(3);
-    cols.forEach((c, i) => [...c].forEach((ch, j) => { if (ch !== '.') cells.push({ x: (i - (cols.length - 1) / 2) * 1.5, y: (j - (c.length - 1) / 2) * S, ch }); }));
+    cols.forEach((c, i) => [...c].forEach((ch, j) => { if (ch !== '.') cells.push({ x: (i - (cols.length - 1) / 2) * (flip & 1 ? -1.5 : 1.5), y: (j - (c.length - 1) / 2) * (flip & 2 ? -S : S), ch }); }));
     const nb = cells.map(a => cells.map((b, k) => Math.abs(Math.hypot(a.x - b.x, a.y - b.y) - S) < 0.01 ? k : -1).filter(k => k >= 0));
     const g = { cells, nb }; geoCache.set(key, g); return g;
   }
@@ -127,7 +129,7 @@ const CORE = (() => {
     const pool = Array.from({ length: L.colors }, (_, i) => i), cs = [];
     while (cs.length < k) cs.push(pool.splice(Math.floor(r() * pool.length), 1)[0]);
     const n = cs.map(() => 1); for (let i = k; i < h; i++) n[Math.floor(r() * k)]++;
-    return cs.flatMap((c, i) => Array(n[i]).fill(c));
+    return cs.flatMap((c, i) => Array(n[i]).fill(L.pal ? L.pal[c] : c)); // pal tauscht Farben, am Spielverlauf ändert das nichts
   }
   const streams = new WeakMap();
   function streamAt(L, i) {
@@ -139,7 +141,7 @@ const CORE = (() => {
     const g = geometry(L.cols), r = rng(L.seed + 7777), locks = [...(L.locks || [])];
     const st = { cells: g.cells.map(() => []), frozen: g.cells.map(c => c.ch === 'F'), lock: g.cells.map(c => c.ch === 'L' ? locks.shift() : 0), pos: 3, tray: [0, 1, 2], total: 0, moves: 0, pts: 0, sup: L.supply, marks: 0 };
     g.cells.forEach((c, i) => { if (c.ch === 'P' || c.ch === 'F') {
-      let s, n = 0; do s = makeStack(r, { colors: L.colors, mix: L.pmix, h: L.ph }).map(c => c + MARK); while (n++ < 40 && g.nb[i].some(k => st.cells[k].length && top(st.cells[k]) === top(s)));
+      let s, n = 0; do s = makeStack(r, { colors: L.colors, mix: L.pmix, h: L.ph, pal: L.pal }).map(c => c + MARK); while (n++ < 40 && g.nb[i].some(k => st.cells[k].length && top(st.cells[k]) === top(s)));
       st.cells[i] = s; st.marks += s.length; } });
     return st;
   }
@@ -261,6 +263,304 @@ const LEVELS = [
 ];
 if (typeof module !== "undefined") module.exports = LEVELS;
 
+const VORRAT = [
+[".oo/PoPo/P.L/PoPo/.oo",4,0,1,3,5,10,6,100067,8,13,[20]],
+[".PPo/ooo/.o.P/ooo/.PPo",5,0,1,4,6,9,7,101039,10,16],
+["oooP/o.P/.Po./o.P/oooP",4,0,1,3,5,21,19,102070,10,29],
+[".o./oPoP/ooo/oPoP/.o.",5,1,1,3,5,16,14,103044,10,20],
+["ooPP/o.o/LP/o.o/ooPP",4,0,1,3,5,24,22,104016,10,37,[20]],
+["ooP./Foo/LP/Foo/ooP.",4,1,1,4,6,10,8,105007,10,19,[20]],
+["Poo./oPo/P.o./oPo/Poo.",4,0,1,3,5,11,7,106040,8,14],
+["oL/PFooo/o.Po/PFooo/oL",4,0,1,3,5,20,18,107025,10,31,[20,40]],
+["ooo/ooP./.FoF./.Poo/ooo",4,0,1,3,5,10,8,108013,10,14],
+["Fo/Poo/oooo/Poo/Fo",5,0,1,3,5,14,12,109040,10,23],
+[".oPo/P.o/ooPo/P.o/.oPo",4,0,1,4,6,20,18,110003,10,28],
+[".oP/PoFo/.oPo./oFoP/Po.",5,0,1,4,6,8,6,111066,10,17],
+["oo/Poo/ooPP/Poo/oo",4,0,1,3,5,10,6,112011,8,10],
+["oP/ooo/PP/ooo/oP",4,0,1,4,6,9,7,113052,10,12],
+["Po/oPo/oPoo/oPo/Po",4,1,1,4,6,11,9,114016,10,19],
+["o.o/FoPo/P.o/FoPo/o.o",4,0,1,3,5,20,18,115069,10,38],
+[".o./oPoo/PLP/oPoo/.o.",4,0,1,4,6,8,6,116049,10,13,[20]],
+["oFL/ooPo/.o./oPoo/LFo",5,0,2,4,6,13,11,117020,10,22,[20,40]],
+["o../ooFo/oPPPo/oFoo/..o",4,0,1,3,5,10,6,118033,8,14],
+["PoP/oooo/P../oooo/PoP",4,0,1,3,5,10,8,119077,10,19],
+[".PP/oo.o/ooo/o.oo/PP.",4,0,1,3,5,18,16,120035,10,26],
+["oPo/Po/oPo/oP/oPo",4,0,1,3,5,11,9,121056,10,16],
+["o.o/PPFo/ooP/PPFo/o.o",5,0,1,3,5,15,13,122001,10,23],
+["PoP/oooo/LPL/oooo/PoP",5,1,1,4,6,18,16,123053,10,27,[20,40]],
+["oF./o.oo/LoPPo/o.oo/oF.",4,0,1,3,5,15,11,124022,8,19,[20]],
+["oP/ooP/ooo./ooP/oP",4,1,1,3,5,10,8,125066,10,17],
+["Po/ooP/oPoo/ooP/Po",4,0,2,3,5,8,6,126040,10,13],
+[".ooP/.Po/oooo/oP./Poo.",5,0,2,3,5,21,19,127035,10,30],
+["oo/oFP/oo/oFP/oo",5,1,1,3,5,16,14,128060,10,22],
+[".FoP/oPo/ooP./oPo/.FoP",5,1,1,4,6,14,12,129025,10,31],
+["Fo/.LPoo/.ooo/.LPoo/Fo",4,0,1,3,5,15,11,130018,8,22,[20,40]],
+["..oo/oPP/Pooo/oPP/..oo",5,0,1,3,5,7,5,131033,10,13],
+["oPP/oo/.oo/oo/oPP",4,1,1,3,5,21,19,132080,10,31],
+[".oo/Pooo/.Po.P/Pooo/.oo",4,1,1,4,6,19,17,133012,10,28],
+["ooo/ooFP/.L./PFoo/ooo",5,1,1,4,6,22,20,134050,10,34,[20]],
+["oo/oPP/ooFF/oPP/oo",5,1,2,3,5,18,16,135017,10,29],
+[".Lo/Pooo/PoP/oooP/oL.",4,0,1,3,5,13,9,136005,8,16,[20,40]],
+["Fo/oPo/Poo./oPo/Fo",5,0,1,3,5,19,17,137044,10,30],
+["o./.oPoP/oooo/.oPoP/o.",5,1,1,3,5,14,12,138079,10,23],
+["oPo/Fo/.o.o./oF/oPo",4,0,1,3,5,19,17,139007,10,31],
+["P.o/Fooo/.oo/Fooo/P.o",4,0,1,3,5,23,21,140010,10,37],
+["oP/oPo/Po/L.P/Po/oPo/oP",4,1,1,3,5,17,15,141007,10,31,[20]],
+["ooP/oo/..PP./oo/ooP",4,0,1,3,5,11,7,142010,8,14],
+["PPoo/o.o/o./o.o/PPoo",4,0,1,3,5,12,10,143009,10,17],
+["Po/.ooo./PP/.ooo./Po",4,0,1,3,5,8,6,144001,10,10],
+["oL/PooPo/PooP/oPooP/Lo",5,1,1,3,5,19,17,145001,10,29,[20,40]],
+["o.o/oPoP/FFPo./oPoP/o.o",4,0,1,3,5,11,9,146014,10,20],
+["oF/PooP./oP.o/PooP./oF",4,1,1,3,5,22,20,147040,10,40],
+["Poo/oP/o.o/oP/Poo",4,0,1,4,6,10,6,148041,8,14],
+["oP/ooo/PoPP/ooo/oP",4,0,1,3,5,11,9,149075,10,15],
+["../oooPo/oPLP/oooPo/..",4,0,1,3,5,7,5,150041,10,8,[20]],
+["ooo/oP.P/P.o/oP.P/ooo",4,0,1,3,5,16,14,151015,10,25],
+["Po./oooP/oPP/oooP/Po.",4,1,1,3,5,19,17,152013,10,31],
+["oooP/oPP/.P/oPP/oooP",4,1,1,3,5,12,10,153006,10,19],
+["oF./oooo/PPP/oooo/oF.",4,0,1,3,5,11,7,154032,8,14],
+["oo/Poo/PP/Poo/oo",4,0,1,3,5,12,10,155066,10,14],
+["ooP/oPo./o.o/.oPo/Poo",4,1,1,3,5,24,22,156045,10,32],
+["Poo/oPoP/..o/oPoP/Poo",4,1,1,3,5,19,17,157014,10,31],
+["oPL/.Poo/oP.Po/ooP./LPo",4,1,1,3,5,24,22,158009,10,40,[20,40]],
+["oo./PooP/oPP/PooP/oo.",4,1,2,3,5,16,14,159011,10,23],
+[".oPo/Poo/oP/Poo/.oPo",4,0,1,3,5,11,7,160039,8,13],
+["oooP/Poo/PL/Poo/oooP",4,1,1,3,5,20,18,161063,10,31,[20]],
+["ooP/ooP./Poo/ooP./ooP",4,0,1,3,5,8,6,162005,10,8],
+["oLoo/PoP/PoP./PoP/oLoo",4,0,1,3,5,5,3,163006,10,10,[20,40]],
+["..oo/FoP/oo/PoP/oo/FoP/..oo",5,0,1,4,6,12,10,164035,10,20],
+["o.P/ooPo/ooLPP/ooPo/o.P",5,0,1,4,6,7,5,165006,10,14,[20]],
+["ooF/oP/oo./oP/ooF",4,0,1,4,6,18,14,166035,8,34],
+["oo/oPo/FFP./oPo/oo",4,0,1,3,5,13,11,167029,10,23],
+["L.P/Pooo/.oPoo/Pooo/L.P",5,1,2,3,5,22,20,168088,10,30,[20,40]],
+["ooo/PoPo/.PPP./oPoP/ooo",5,1,1,4,6,11,9,169060,10,22],
+["oPoL./oFoo/.P.Po/oFoo/oPoL.",4,1,1,3,5,26,24,170036,10,40,[20,40]],
+["ooP/oooP/PPP/oooP/ooP",4,1,1,3,5,14,12,171007,10,23],
+["o./.PPoo/oooo/.PPoo/o.",4,0,1,3,5,9,5,172011,8,9],
+[".Poo/Foo/Po/Foo/.Poo",4,1,1,3,5,14,12,173034,10,22],
+["../ooPLo/PoPo/ooPLo/..",4,0,1,3,5,8,6,174001,10,11,[20,40]],
+["ooo/PoP./PPP/.PoP/ooo",6,0,1,3,5,17,15,175045,10,28],
+["oPoo/LPP/Poo./LPP/oPoo",5,1,1,3,5,20,18,176028,10,32,[20,40]],
+["oP./PoPo/ooo/oPoP/.Po",5,1,2,4,6,21,19,177005,10,37],
+["Poo/Po.o/PLo/Po.o/Poo",4,0,1,3,5,14,10,178040,8,17,[20]],
+["../oFooo/PooP/oooFo/..",4,0,1,3,5,16,14,179038,10,25],
+["ooo/oP/.FoF./Po/ooo",5,0,1,4,6,11,9,180020,10,16],
+["o.o/PLPo/oPoPo/oPLP/o.o",4,0,1,3,5,9,7,181018,10,17,[20,40]],
+["Poo/ooPo/P.P/ooPo/Poo",5,1,1,4,6,23,21,182002,10,37],
+["ooP./PPo/oo/PPo/ooP.",4,1,1,3,5,8,6,183036,10,13],
+["Poo/P..o/oLPoo/P..o/Poo",4,0,1,3,5,9,5,184056,8,13,[20]],
+[".P./Pooo/ooooo/oooP/.P.",4,0,1,3,5,11,9,185050,10,16],
+[".oP/ooo./PoP/.ooo/Po.",5,0,1,3,5,11,9,186046,10,16],
+["oP/oooPo/PP.L/oooPo/oP",4,0,1,3,5,5,3,187003,10,11,[20]],
+[".ooo/PPF/oo/PPF/.ooo",4,1,1,3,5,13,11,188025,10,21],
+["oPo/PPoo/ooP/PPoo/oPo",4,1,1,3,5,17,15,189044,10,22],
+["oo/ooo/PPPP/ooo/oo",4,0,1,3,5,12,8,190040,8,14],
+["oo/oFP/oooo/oFP/oo",4,1,1,4,6,14,12,191086,10,21],
+["PPPo/ooo/.P/ooo/PPPo",4,0,1,3,5,13,11,192041,10,23],
+["oooP/PoF/Po/PoF/oooP",5,1,1,3,5,15,13,193022,10,28],
+[".Poo/Poo/PP/ooP/ooP.",5,1,2,3,5,19,17,194015,10,33],
+[".ooP/Poo/PP/ooP/Poo.",5,0,1,3,5,16,14,195015,10,24],
+["Po./ooo./PoPoP/.ooo/.oP",4,0,1,3,5,15,11,196054,8,19],
+["ooP/LoPo/.o./oPoL/Poo",4,1,2,3,5,14,12,197044,10,19,[20,40]],
+["Fo/oPPo./ooL./oPPo./Fo",4,0,1,3,5,12,10,198038,10,28,[20]],
+["oo./Po/PPo/.P/PPo/Po/oo.",5,0,1,3,5,9,7,199015,10,15],
+["PoP./oFo/Pooo/oFo/PoP.",4,1,1,3,5,18,16,200026,10,25],
+["oPo/PoPo/oo./PoPo/oPo",5,1,2,3,5,21,19,201069,10,36],
+["oP./Pooo/.oL/Pooo/oP.",4,0,1,3,5,11,7,202001,8,16,[20]],
+[".Po/Pooo/ooo../Pooo/.Po",5,1,1,3,5,19,17,203021,10,29],
+["oPoo/PLo/.P/PLo/oPoo",5,0,1,3,5,21,19,204030,10,32,[20,40]],
+["Poo/oFPo/o.o/oFPo/Poo",5,1,1,3,5,23,21,205037,10,40],
+["oPF./oPo/o..o/oPo/.FPo",4,0,2,3,5,18,16,206023,10,35],
+["oo/oPoP./oFoF/oPoP./oo",4,1,1,3,5,7,5,207006,10,17],
+["ooo/P.o./oPoPo/.o.P/ooo",4,0,1,3,5,10,6,208087,8,13],
+["oo/oPP/o.oo/oPP/oo",5,0,1,3,5,13,11,209055,10,16],
+[".oP/oo.P/oooLo/oo.P/.oP",4,0,1,4,6,12,10,210072,10,17,[20]],
+["oP/ooP/oPoP/ooP/oP",4,1,1,3,5,8,6,211006,10,17],
+["oPPo/oFo/Po/oFo/oPPo",5,1,1,4,6,23,21,212013,10,38],
+["PoPo/oPo/o./oPo/PoPo",5,1,1,3,5,19,18,213060,10,28],
+["o./ooo/PP/oPo/PP/ooo/o.",4,0,1,3,5,9,5,214030,8,9],
+[".Foo/oPo/LooP/oPo/.Foo",6,0,1,3,5,22,20,215053,10,40,[20]],
+["Po/oooP./oP.P/oooP./Po",4,1,2,3,5,21,19,216017,10,31],
+["oP/oPF/oooo/oPF/oP",4,1,1,3,5,10,8,217023,10,17],
+[".P/.ooPo/PoPo/.ooPo/.P",5,0,1,3,5,18,16,218002,10,28],
+["PP./oooo/P.P/oooo/.PP",4,1,2,3,5,19,18,219007,10,34],
+["Po/ooP/oooo/Poo/oP",5,0,1,3,5,20,16,220005,8,28],
+["P./ooPoo/Po.o/ooPoo/P.",4,0,1,3,5,5,3,221027,10,8],
+["oP/oPP/oo/ooP/oo/oPP/oP",5,1,1,3,5,24,22,222048,10,40],
+["ooPP/ooP/o..o/ooP/ooPP",5,0,1,4,6,15,13,223052,10,25],
+["Poo/.oPP/Poo/.oPP/Poo",6,1,1,3,5,24,22,224009,10,40],
+["ooP/.PoP/oPoPo/PoP./Poo",5,1,1,3,5,18,17,225040,10,29],
+["Poo/Po/Poo/Po/Poo",4,0,1,3,5,11,7,226028,8,16],
+["Po/Poo/oo/ooP/oP",4,0,1,3,5,13,11,227014,10,19],
+["Po./PPoo/LooPo/PPoo/Po.",5,1,1,3,5,12,10,228012,10,22,[20]],
+["oo./PoPo/PPo/PoPo/oo.",4,0,1,3,5,6,4,229017,10,13],
+["o.o/PooP/.FFoP/PooP/o.o",6,0,2,3,5,21,19,230027,10,37],
+["PPooL/oo.P/PoPoP/P.oo/LooPP",4,1,1,4,6,19,18,231059,10,31,[20,40]],
+["oo/PP./oooo/.PP/oo",4,0,1,3,5,10,6,232003,8,11],
+["ooo/PP.P/ooo/PP.P/ooo",5,0,1,4,6,23,21,233012,10,36],
+["o.P/oooP/oPP/oooP/o.P",6,0,1,3,5,12,10,234031,10,19],
+["Pooo/Poo/PP/Poo/Pooo",5,1,1,4,6,11,9,235027,10,19],
+[".ooo/o.o/PP/LFF/PP/o.o/.ooo",5,0,1,4,6,20,18,236003,10,28,[20]],
+["ooPF/.oPPo/.P.o/.oPPo/ooPF",4,1,2,4,6,14,13,237034,10,31],
+["ooP/ooP./oPo/ooP./ooP",4,0,1,3,5,9,5,238038,8,11],
+["FPLo/ooo/Po/ooo/FPLo",6,0,1,4,6,21,19,239007,10,34,[20,40]],
+[".o/PPooP/oooo/PooPP/o.",4,1,1,3,5,11,9,240056,10,16],
+["oPo/oPoP/.o./oPoP/oPo",4,1,2,3,5,17,15,241007,10,25],
+["oP./ooPo/ooPPP/ooPo/oP.",6,0,2,3,5,25,24,242028,10,40],
+["oP/PooPo/oP.P/PooPo/oP",6,0,1,4,6,12,11,243011,10,29],
+["oo/PoPo./o..o/.oPoP/oo",5,0,1,3,5,27,23,244041,8,38],
+["ooP./oPo/oP/oPo/ooP.",4,0,1,3,5,8,6,245013,10,13],
+[".Poo/oPo/PoPo/oPo/.Poo",5,0,1,3,5,14,12,246047,10,21],
+[".Fo/PooP/o.oPo/PooP/.Fo",5,0,1,3,5,21,19,247005,10,35],
+["LoP/Pooo/Po.oP/oooP/PoL",4,1,1,3,5,15,14,248021,10,27,[20,40]],
+["ooP/oPPo/oPo/oPPo/ooP",6,1,1,3,5,24,23,249044,10,40],
+[".Po/.Poo/ooPoo/ooP./oP.",4,0,1,3,5,8,4,250076,8,8],
+[".PoP/ooo/.Poo/ooo/.PoP",4,0,1,3,5,8,6,251009,10,13],
+["Poo/PoPo/Po./PoPo/Poo",5,1,1,3,5,18,16,252031,10,31],
+["ooFo/LPP/Pooo/LPP/ooFo",4,0,1,3,5,9,7,253017,10,19,[20,40]],
+["LoFo/PPo/oo/PPo/LoFo",5,1,1,3,5,22,21,254014,10,40,[20,40]],
+["oo./ooFP/PPL/ooFP/oo.",5,1,1,3,5,12,11,255004,10,22,[20]],
+[".P/.oooP/LPoo/.oooP/.P",4,1,1,4,6,21,17,256005,8,29,[20]],
+["FP/LoPoo/ooPo/LoPoo/FP",4,0,2,4,6,13,11,257034,10,25,[20,40]],
+["oFo/oooP/PLP/Pooo/oFo",4,0,1,3,5,7,5,258034,10,16,[20]],
+["PoF/ooo./PoLoP/.ooo/FoP",5,1,1,4,6,15,13,259025,10,31,[20]],
+["o.o/oFoP/PPP/oFoP/o.o",5,0,1,4,6,16,15,260007,10,30],
+["PPoo/PPo/oo/oPP/ooPP",5,1,1,4,6,19,18,261022,10,40],
+["oF./oPo./ooo/.oPo/.Fo",4,0,1,3,5,13,9,262004,8,18],
+["Po./oP/ooF/o.o./ooF/oP/Po.",5,1,1,3,5,21,19,263050,10,37],
+["oP./o.PP/ooooo/PP.o/.Po",4,1,1,3,5,8,6,264027,10,16],
+["oooo/oPP/PLPP/oPP/oooo",4,1,1,3,5,13,11,265003,10,22,[20]],
+["PPLP/ooo/.Poo/ooo/PPLP",5,0,2,3,5,17,16,266014,10,32,[20,40]],
+["ooP/PPoP/.o.oP/PPoP/ooP",5,0,1,3,5,10,9,267024,10,25],
+[".oo/PoPo/P../PoPo/.oo",4,0,1,3,5,20,16,268031,8,26],
+["Poo/Pooo/FPF/oooP/ooP",4,0,1,4,6,9,7,269042,10,14],
+["PooFo/Po.o/LL./Po.o/PooFo",5,0,1,3,5,19,17,270035,10,28,[20,40]],
+["ooPo/PFo/Po/PFo/ooPo",4,1,1,4,6,7,5,271057,10,17],
+["oo/FPPoo/PooP/ooPPF/oo",5,1,1,3,5,21,20,272049,10,37],
+["ooPo/.PPPo/.oo./.PPPo/ooPo",5,1,2,3,5,20,19,273056,10,31],
+["oo/P.o/oF.L/ooP/oF.L/P.o/oo",4,0,1,3,5,11,7,274027,8,16,[20,40]],
+["PPo/.oPo/ooPoo/oPo./oPP",4,1,1,3,5,9,7,275050,10,16],
+[".oPP/ooP/oo/ooP/.oPP",4,1,1,3,5,9,7,276022,10,16],
+["Pooo/oLo/FPPF/oLo/oooP",4,0,2,4,6,14,12,277031,10,28,[20,40]],
+[".oo./oPLoF/oPPo/oPLoF/.oo.",4,1,1,4,6,11,10,278054,10,20,[20,40]],
+["Pooo/PoP/LPLP/PoP/Pooo",5,1,1,3,5,24,23,279009,10,40,[20,40]],
+["oPo/oo/PPP/oo/oPo",4,0,1,3,5,11,7,280047,8,17],
+["oo/PPo/PooP/PPo/oo",4,0,2,3,5,13,11,281023,10,18],
+["Poo/o.oP/oPPo./o.oP/Poo",4,1,1,4,6,14,12,282009,10,28],
+["..o/PPoo/oPoPo/ooPP/o..",5,1,2,3,5,23,22,283015,10,38],
+["ooo/oPPF/..P/oPPF/ooo",4,1,1,3,5,18,17,284035,10,37],
+["PPo/oFoP/ooo/oFoP/PPo",6,1,1,4,6,13,12,285043,10,31],
+["oo/PoP/.ooo/PoP/oo",4,0,1,3,5,7,3,286060,8,10],
+["oo/oPo/Po/FLF/oP/oPo/oo",4,0,1,4,6,10,8,287011,10,19,[20]],
+["ooLP/oPo/PP/oPo/ooLP",5,1,1,3,5,17,15,288005,10,27,[20,40]],
+["Poo/ooPP/.LP/ooPP/Poo",5,0,2,4,6,15,14,289013,10,31,[20]],
+["Pooo/oPP/o./oPP/Pooo",5,1,1,4,6,18,17,290014,10,38],
+["Poo./PPFoo/PL.o/PPFoo/Poo.",4,1,1,3,5,11,10,291003,10,26,[20]],
+["ooo/oPoP/..P.L/oPoP/ooo",5,0,1,3,5,24,20,292023,8,28,[20]],
+["P.o/PoPo/oLo.L/PoPo/P.o",4,1,1,4,6,14,12,293015,10,21,[20,40]],
+["Po/ooo/PPPP/ooo/oP",5,1,1,3,5,12,10,294004,10,19],
+["FoP/oooo/PPP/oooo/FoP",6,0,1,3,5,15,14,295045,10,28],
+["Po/oooP./oFPF/oooP./Po",6,1,2,4,6,21,20,296017,10,40],
+["Po/oPP/Po/ooo/Po/oPP/Po",6,1,2,3,5,20,19,297016,10,33],
+[".oP/oooo/F.L.F/oooo/Po.",4,0,1,3,5,28,24,298025,8,40,[20]],
+["PPo/oooL/FoF/oooL/PPo",4,0,1,4,6,6,4,299016,10,12,[20,40]],
+["oPoo/oFP/.LLP/oFP/oPoo",4,1,2,3,5,13,11,300052,10,26,[20,40]],
+["oP/oooP./ooFF/oooP./oP",5,1,1,4,6,17,16,301020,10,34],
+[".FP/oPoo/PPoPo/oPoo/.FP",5,1,1,4,6,21,20,302051,10,40],
+["oPPo/.oPoP/oo.P/.oPoP/oPPo",5,1,1,4,6,14,13,303061,10,28],
+["ooo/PP/ooo/PP/ooo",4,0,1,3,5,9,5,304030,8,9],
+["oo./PooP/FLF/PooP/oo.",4,1,1,3,5,12,10,305050,10,25,[20]],
+["oo./Po/oPP/.o.o/oPP/Po/oo.",6,0,1,3,5,17,15,306010,10,30],
+["PPPo/ooFo./o..o/ooFo./PPPo",5,1,1,4,6,17,16,307015,10,31],
+["oooP/Poo/PFPF/Poo/oooP",6,0,1,4,6,16,15,308029,10,40],
+["ooP/.oLo/PoP/FF/PoP/.oLo/ooP",5,1,1,4,6,20,19,309046,10,38,[20,40]],
+[".oo/.oFo/PoP/oFo./oo.",4,0,1,3,5,9,5,310092,8,11],
+["o.P/oPoo/PoPoP/oPoo/o.P",5,0,1,4,6,17,15,311006,10,28],
+["oPoP/ooF/oo/ooF/oPoP",5,0,2,4,6,12,10,312037,10,26],
+["oPo/ooPP/P.P/ooPP/oPo",5,0,1,4,6,13,12,313009,10,26],
+["oFoP/ooP/PPP./ooP/oFoP",5,1,1,3,5,18,17,314072,10,33],
+["Pooo/PoP/oPoP/PoP/Pooo",5,1,2,3,5,22,21,315001,10,39],
+["oo/PPo/oooP/PPo/oo",4,0,1,3,5,13,9,316053,8,16],
+["FP/.Pooo/.ooo/.Pooo/FP",4,0,1,3,5,10,8,317006,10,19],
+["oooP./Poo./PoP/Poo./oooP.",5,0,1,3,5,20,18,318023,10,32],
+["oPo/ooPo/P.PPP/ooPo/oPo",5,1,1,4,6,13,12,319006,10,25],
+["oPP/ooPP/ooo/PPoo/PPo",6,0,1,4,6,18,17,320029,10,34],
+["oPPo/ooP/FF/ooP/oPPo",5,1,2,3,5,18,17,321006,10,37],
+["PPo/oooo/L.P/oooo/PPo",4,1,1,3,5,20,16,322074,8,31,[20]],
+["oo/PPP/oooo/PPP/oo",6,1,1,4,6,19,17,323005,10,34],
+["ooPP/ooF/oo/ooF/ooPP",5,1,1,4,6,21,19,324014,10,40],
+["PPo/Pooo/PP./Pooo/PPo",6,1,1,4,6,19,18,325037,10,34],
+["oo/ooPoP/PPPP/PoPoo/oo",6,1,1,4,6,12,11,326015,10,31],
+["o.P/ooFP/o.PPo/ooFP/o.P",5,1,2,4,6,25,24,327015,10,40],
+["PP/ooo/.Poo/ooo/PP",4,0,1,3,5,8,4,328074,8,8],
+["ooP/PPoo/oLo/ooPP/Poo",5,1,1,4,6,20,18,329044,10,38,[20]],
+[".Poo/oPo/PL.P/oPo/.Poo",4,0,1,3,5,12,10,330002,10,19,[20]],
+["Poo/Lo/FoP/oo/PoF/oL/ooP",5,1,1,4,6,20,19,331007,10,30,[20,40]],
+["oPPP/ooo/LPPo/ooo/oPPP",6,1,1,4,6,11,10,332067,10,25,[20]],
+["PPP/oooo/PP./oooo/PPP",5,1,2,3,5,15,14,333042,10,34],
+["oP/ooP/ooPo/ooP/oP",4,1,2,4,6,10,6,334083,8,16],
+["oP/oFP/..oo/ooo/oo../PFo/Po",4,1,2,4,6,16,14,335053,10,25],
+["Po/.Poo./Po/oPo/Po/.Poo./Po",6,1,1,3,5,12,10,336007,10,20],
+["ooo/.oPP/.PPPP/.oPP/ooo",5,0,2,4,6,8,7,337049,10,19],
+["Lo/PPP/ooPo/oPo/oPoo/PPP/oL",5,1,1,4,6,21,20,338007,10,37,[20,40]],
+["oo/PoP/PP/ooo/PP/PoP/oo",6,1,1,4,6,20,19,339042,10,34],
+[".o/oPP/oo/oo./oo/oPP/.o",4,1,1,3,5,17,13,340058,8,18],
+["ooo./.LPoo/PPPP/ooPL./.ooo",4,1,1,4,6,11,9,341003,10,22,[20,40]],
+["ooPo/FPo/.PoL/FPo/ooPo",5,0,2,4,6,13,11,342015,10,28,[20]],
+["Po/Foo/ooPP/Foo/Po",5,1,1,3,5,19,18,343005,10,40],
+["oPoLo/PFoo/PPP/PFoo/oPoLo",6,1,1,4,6,21,20,344077,10,40,[20,40]],
+["oPo/oFPo/PPP/oFPo/oPo",6,1,1,3,5,24,23,345026,10,40],
+[".oo/oPoP/o.oP./oPoP/.oo",4,0,1,3,5,8,4,346001,8,11],
+[".Po/PPoo/oo..o/PPoo/.Po",5,1,1,4,6,9,7,347057,10,19],
+["P.o/oPPo/PoooL/oPPo/P.o",6,0,2,4,6,21,19,348075,10,37,[20]],
+["PFo/PPoo/oo./PPoo/PFo",5,1,1,3,5,19,18,349004,10,35],
+["oo/LoPPP/PPoo/LoPPP/oo",5,1,2,4,6,8,7,350001,10,20,[20,40]],
+["oPoo/PPo/PPP./PPo/oPoo",5,1,2,4,6,14,13,351013,10,28],
+[".Po/Pooo/PL./Pooo/.Po",4,0,1,3,5,8,4,352026,8,13,[20]],
+["oooo/oPPP./LP/oPPP./oooo",4,1,1,3,5,14,12,353010,10,25,[20]],
+[".Po/oPoP/ooLo./oPoP/.Po",6,1,1,3,5,15,13,354002,10,28,[20]],
+["oP./oo/oPP/oo/PPo/oo/.Po",5,1,1,3,5,18,17,355052,10,28],
+["ooPPo/PoFo/PL./PoFo/ooPPo",5,1,2,4,6,17,16,356071,10,36,[20]],
+["Po/Foo/Po/PP./Po/Foo/Po",6,1,1,4,6,17,16,357065,10,37],
+["Poo/Pooo/o..../Pooo/Poo",4,0,2,3,5,11,7,358036,8,13],
+["oooo/PPF/oo/PPF/oooo",4,0,1,4,6,12,10,359028,10,19],
+["PoL/Pooo/PoPPP/Pooo/PoL",4,1,2,3,5,10,9,360005,10,25,[20,40]],
+["PL/ooPoo/PPFF/ooPoo/PL",6,0,1,4,6,18,17,361060,10,34,[20,40]],
+["FoPo/PoPo./Poo./PoPo./FoPo",6,1,1,4,6,19,18,362008,10,37],
+["ooo/PPoF/.PPP./FoPP/ooo",6,1,2,4,6,17,16,363018,10,35],
+["Poo/oP/Poo/oP/Poo",4,0,1,3,5,9,5,364040,8,13],
+["PPoo/ooP/ooL./ooP/PPoo",5,0,1,4,6,14,12,365001,10,25,[20]],
+["Poo/PLoP/oPo/PLoP/Poo",6,0,1,4,6,18,17,366027,10,32,[20,40]],
+["PooP/PPo/ooPL/PPo/PooP",5,1,1,4,6,16,15,367053,10,37,[20]],
+["oo/ooPPo/PPPP/ooPPo/oo",6,1,2,4,6,14,13,368002,10,27],
+["L./oPo/.oPo/PPoPP/oPo./oPo/.L",6,1,1,4,6,16,15,369011,10,32,[20,40]]
+];
+if (typeof module !== "undefined") module.exports = VORRAT;
+
+// Endlose Level. 1 bis 30 stehen in levels.js, danach folgt ein geprüfter Vorrat (vorrat.js, von gen_endlos.js).
+// Ist auch der durchgespielt, kommen seine schwereren Level mit neuen Farben, gespiegelt und mit knapperem Vorrat wieder.
+// Farbtausch und Spiegelung ändern den Spielverlauf nicht, darum bleibt jedes Level lösbar und nichts muss auf dem iPad gerechnet werden.
+const ENDLOS = (LEVELS, VORRAT, CORE) => {
+  const MIX = [[.45, .55, 0], [.25, .55, .2], [.15, .5, .35]], PMIX = [[.6, .4, 0], [.1, .7, .2], [0, .5, .5]], WELLE = 6, SCHWER = 90; // ab hier wiederholen spätere Runden
+  const base = LEVELS.length, cache = new Map();
+  function unpack([cols, colors, m, pm, lo, hi, supply, need, seed, joker, par, locks]) { const L = { cols: cols.split('/'), colors, h: [3, 5], mix: MIX[m], pmix: PMIX[pm], ph: [lo, hi], supply, need, seed, joker, par }; if (locks) L.locks = locks; return L; }
+  // Welcher Eintrag des Vorrats gehört zu Level n?
+  function source(n) {
+    const i = n - base - 1; if (i < VORRAT.length) return i;
+    const span = VORRAT.length - SCHWER, waves = span / WELLE, k = i - VORRAT.length, round = Math.floor(k / span), wave = Math.floor(k % span / WELLE);
+    return SCHWER + ((wave * 7 + round * 11 + 3) % waves) * WELLE + k % WELLE;
+  }
+  function level(n) {
+    if (n <= base) return LEVELS[n - 1]; if (cache.has(n)) return cache.get(n);
+    const i = source(n), L = unpack(VORRAT[i]), r = CORE.rng(n * 7919), pal = [0, 1, 2, 3, 4, 5];
+    for (let k = 5; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [pal[k], pal[j]] = [pal[j], pal[k]]; } L.pal = pal; L.flip = Math.floor(r() * 4);
+    if (n - base > VORRAT.length && i % WELLE) L.supply = Math.max(L.need, L.supply - 1); // das erste Level jeder Welle bleibt zum Durchatmen
+    if (cache.size > 40) cache.clear(); cache.set(n, L); return L;
+  }
+  return { level, source, unpack, MIX, PMIX, WELLE };
+};
+if (typeof module !== 'undefined') module.exports = ENDLOS;
+
 // Annelies Schmucksammlung: je Level ein gezeichnetes Schmuckstück (SVG, Kasten 100 x 100).
 const SCHMUCK = (() => {
   const GEM = ['#cf5a4a', '#23958b', '#4365cd', '#9a72cf', '#8fab3f', '#e6dbc9'], NAME = ['Koralle', 'Türkis', 'Saphir', 'Amethyst', 'Peridot', 'Perle'];
@@ -279,7 +579,7 @@ const SCHMUCK = (() => {
   const circ = (x, y, r, w) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${u}" stroke-width="${w}"/>`;
   const T = {
     ring: (a, b, v) => circ(50, 62, 27, 7) + (v ? gem(32, 33, 8, b) + gem(68, 33, 8, b) : '') + gem(50, 26, v ? 13 : 15, a),
-    stecker: (a, b) => gem(29, 50, 16, a) + gem(71, 50, 16, a),
+    stecker: (a, b, v) => v ? [29, 71].map(x => gem(x, 36, 13, a) + dot(x, 56, 3) + gem(x, 71, 8, b)).join('') : gem(29, 50, 16, a) + gem(71, 50, 16, a),
     haenger: (a, b, v) => [29, 71].map(x => path(`M${x} 27v-6a6 6 0 1 1 7-6`, 4) + (v ? gem(x, 38, 8, b) + gem(x, 66, 14, a) + dot(x, 88, 4) : dot(x, 33, 5) + gem(x, 58, 15, a))).join(''),
     anhaenger: (a, b, v) => path('M12 8Q50 58 88 8', 3.5) + (v ? gem(50, 41, 8, b) + gem(50, 70, 17, a) : dot(50, 36, 5) + gem(50, 60, 19, a)),
     reif: (a, b, v) => `<ellipse cx="50" cy="52" rx="38" ry="30" fill="none" stroke="${u}" stroke-width="8"/>` + (v ? gem(26, 74, 8, b) + gem(74, 74, 8, b) : '') + gem(50, 80, 12, a),
@@ -287,6 +587,10 @@ const SCHMUCK = (() => {
     blume: (a, b, v) => { let s = ''; const k = v ? 8 : 6; for (let i = 0; i < k; i++) { const [x, y] = P(50, 50, 30, i, k, -Math.PI / 2); s += gem(+x, +y, v ? 8 : 11, v && i % 2 ? b : a); } return s + gem(50, 50, v ? 14 : 13, b); },
     kamm: (a, b) => { let s = ''; for (let i = 0; i < 7; i++) s += path(`M${20 + i * 10} 48V${88 - Math.abs(i - 3) * 3}`, 4); return s + path('M14 48Q50 26 86 48', 8) + gem(24, 36, 8, b) + gem(76, 36, 8, b) + gem(50, 27, 13, a); },
     diadem: (a, b, v) => path('M10 76Q50 92 90 76', 6) + path('M10 76L18 48L32 68L50 26L68 68L82 48L90 76', 4.5) + gem(50, 25, 11, a) + gem(18, 47, 7, b) + gem(82, 47, 7, b) + (v ? gem(50, 70, 9, a) : ''),
+    stern: (a, b) => { let s = ''; for (let i = 0; i < 6; i++) { const [x, y] = P(50, 50, 38, i, 6, Math.PI / 6); s += path(`M50 50L${x} ${y}`, 6) + gem(+x, +y, 6, b); } return s + gem(50, 50, 17, a); },
+    falter: (a, b) => path('M50 28Q42 14 34 12M50 28Q58 14 66 12', 3) + gem(28, 38, 17, a) + gem(72, 38, 17, a) + gem(33, 68, 11, b) + gem(67, 68, 11, b) + path('M50 30V80', 7),
+    schluessel: (a, b) => circ(50, 28, 17, 6) + gem(50, 28, 10, a) + path('M50 48V90M50 88H66M50 76H62', 6) + gem(50, 56, 6, b),
+    mond: (a, b) => `<path d="M62 12A40 40 0 1 0 88 66A32 32 0 1 1 62 12Z" fill="${u}"/>` + gem(66, 44, 12, a) + gem(26, 40, 6, b) + gem(30, 64, 6, b) + gem(48, 80, 6, b),
     krone: () => `<path d="M14 82L9 36L30 54L50 20L70 54L91 36L86 82Z" fill="${u}" stroke="${u}" stroke-width="5" stroke-linejoin="round"/>` + gem(50, 17, 8, 5) + gem(10, 34, 6, 0) + gem(90, 34, 6, 2) + gem(28, 70, 7, 3) + gem(72, 70, 7, 4) + gem(50, 62, 12, 1),
   };
   const L = [['stecker', 'Ohrstecker', 0], ['ring', 'Ring', 1], ['anhaenger', 'Anhänger', 2], ['haenger', 'Ohrhänger', 3], ['reif', 'Armreif', 1], ['blume', 'Blütenbrosche', 0, 5],
@@ -294,10 +598,16 @@ const SCHMUCK = (() => {
     ['kamm', 'Haarkamm', 4, 5], ['ring', 'Ring', 2, 5, 1], ['blume', 'Blütenbrosche', 3, 4], ['kette', 'Halskette', 0, 5, 1], ['diadem', 'Diadem', 1, 5], ['anhaenger', 'Anhänger', 3, 2, 1],
     ['stecker', 'Ohrstecker', 2], ['reif', 'Armreif', 4, 1, 1], ['blume', 'Blütenbrosche', 5, 2, 1], ['haenger', 'Ohrhänger', 0, 3, 1], ['kamm', 'Haarkamm', 2, 3], ['ring', 'Ring', 3, 1, 1],
     ['kette', 'Halskette', 1, 2, 1], ['blume', 'Blütenbrosche', 0, 3, 1], ['anhaenger', 'Anhänger', 5, 4, 1], ['kette', 'Halskette', 3, 5, 1], ['diadem', 'Diadem', 2, 0, 1], ['krone', 'Krone', 0]];
-  const art = n => { const [t, , a, b = 5, v = 0] = L[n - 1]; return T[t](a, b, v); };
-  const name = n => { const [t, w, a, b] = L[n - 1]; return t === 'krone' ? 'Krone mit allen Steinen' : `${w} mit ${NAME[a]}` + (b !== undefined ? ` und ${NAME[b]}` : ''); };
+  // Ab Level 31 entsteht die Sammlung aus Form, Steinpaar und Metall. 13 Formen, 30 Paare, 3 Metalle: 1170 verschiedene Stücke.
+  const FORM = [['stern', 'Sternbrosche'], ['ring', 'Ring'], ['falter', 'Schmetterling'], ['kette', 'Halskette'], ['stecker', 'Ohrstecker'], ['schluessel', 'Schlüsselanhänger'], ['reif', 'Armreif'], ['blume', 'Blütenbrosche'], ['mond', 'Mondbrosche'], ['haenger', 'Ohrhänger'], ['diadem', 'Diadem'], ['anhaenger', 'Anhänger'], ['kamm', 'Haarkamm']];
+  const PAIR = []; for (let a = 0; a < 6; a++) for (let b = 0; b < 6; b++) if (a !== b) PAIR.push([a, b]);
+  const METAL = [['au', 'Gold'], ['ro', 'Roségold'], ['we', 'Weißgold']];
+  function piece(n) { if (n <= L.length) return { l: L[n - 1], m: METAL[0] }; const i = n - L.length - 1, f = i % 13, q = (Math.floor(i / 13) * 37 + f * 47) % 90, [a, b] = PAIR[q % 30]; return { l: [...FORM[f], a, b, 1], m: METAL[Math.floor(q / 30)], neu: true }; }
+  const art = n => { const { l: [t, , a, b = 5, v = 0], m } = piece(n), s = T[t](a, b, v); return m[0] === 'au' ? s : s.replaceAll('url(#au)', `url(#${m[0]})`); };
+  const name = n => { const { l: [t, w, a, b], m, neu } = piece(n); return t === 'krone' ? 'Krone mit allen Steinen' : `${w}${neu ? ' aus ' + m[1] : ''} mit ${NAME[a]}` + (b !== undefined ? ` und ${NAME[b]}` : ''); };
   return { art, name, NAME };
 })();
+if (typeof module !== 'undefined') module.exports = SCHMUCK;
 
 // Leiser Schneefall auf eigener Ebene. Bleibt auf Stapeln liegen und rutscht ab, sobald sich ein Stapel bewegt.
 // Die Ebene läuft getrennt vom Spielfeld mit halber Bildrate, damit Tippen und Legen nicht warten müssen.
@@ -358,6 +668,7 @@ const SPRUECHE = [
 'use strict';
 const $ = s => document.querySelector(s), C = CORE;
 const COL = ['#cf5a4a', '#23958b', '#4365cd', '#9a72cf', '#8fab3f', '#e6dbc9'];
+const LEVEL = ENDLOS(LEVELS, VORRAT, CORE).level; // Level n, ohne Ende
 const NAMES = SCHMUCK.NAME, GOLD = '#d3aa55';
 const TIPS = { 1: 'Die Steine mit Goldrand müssen alle weg. Zieh einen Stapel von unten daneben, gleiche Farben wandern zusammen.', 2: 'Ab zehn gleichen Steinen wird ein Stapel zu Gold und füllt deinen Vorrat auf.', 3: 'Der Stapel mit weniger Farben nimmt die Steine auf. Damit kannst du planen.', 4: 'Unter der obersten Farbe liegt oft schon die nächste. Leg sie so frei, dass sie gleich weiterwandert.', 5: 'Werden in einem Zug mehrere Stapel zu Gold, gibt es mehr Nachschub.', 7: 'Gesperrte Felder öffnen sich, sobald genug Steine zu Gold geworden sind.', 13: 'Stapel mit goldener Spange lösen sich, wenn daneben ein Stapel zu Gold wird.' };
 const UNDOS = 3, HINTS = 2;
@@ -367,8 +678,10 @@ try { save = Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}'));
 if (save.game && save.game.v !== 5) save.game = null; // Level sind neu, die Sammlung bleibt
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isOpen = n => { let m = 0; for (const k in save.done) m = Math.max(m, +k); return n <= m + 2 || save.done[n]; };
-const nextLevel = () => { if (save.game) return save.game.n; for (let i = 1; i <= LEVELS.length; i++) if (!save.done[i]) return i; return LEVELS.length; };
+const last = () => { let m = 0; for (const k in save.done) m = Math.max(m, +k); return m; };
+const isOpen = n => n <= last() + 2; // das aktuelle und eins danach, falls eines gerade nicht gelingen will
+const after = n => { do n++; while (save.done[n]); return n; };
+const nextLevel = () => save.game ? save.game.n : after(0);
 // ---------- Töne ----------
 let ac; const SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28];
 function note(i, vol = .1, len = .5, delay = 0) { if (!save.sound) return; try {
@@ -377,25 +690,41 @@ function note(i, vol = .1, len = .5, delay = 0) { if (!save.sound) return; try {
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + len);
   [[1, 'sine', 1], [2.01, 'sine', .25]].forEach(([m, type, v]) => { const o = ac.createOscillator(), q = ac.createGain(); o.type = type; o.frequency.value = f * m; q.gain.value = v; o.connect(q).connect(g); o.start(t); o.stop(t + len); });
 } catch (e) {} }
-// ---------- Karte: Waben in Form eines A, Level 30 ist die Spitze ----------
-const ROWS = [[-4, 4], [-3.5, -2.5, 2.5, 3.5], [-3, -2, 2, 3], [-2.5, -1.5, -.5, .5, 1.5, 2.5], [-2, -1, 1, 2], [-1.5, -.5, .5, 1.5], [-1, 0, 1], [-.5, .5], [0]];
+// ---------- Karte: eine Wendeltreppe aus Sockeln, die mit jedem Level weiterwächst ----------
 let fresh = 0; // zuletzt geschafftes Level steigt auf der Karte empor
-function drawMap() {
-  const w = 42, r = 19.5; let n = 0, h = '';
-  const cur = nextLevel();
-  // Jede Wabe ist ein Sockel. Fertige stehen höher, tragen eine Goldkante und das Schmuckstück.
-  const rows = ROWS.map((row, ri) => row.map(x => { n++; const X = x * w, Y = (8 - ri) * 34, on = isOpen(n), done = save.done[n], next = n === cur && !done, z = done ? 15 : next ? 11 : on ? 8 : 5, y = Y - z;
-    const at = (q, i, yy) => { const a = Math.PI / 3 * i + Math.PI / 6; return (X + q * Math.cos(a)).toFixed(1) + ',' + (yy + q * .84 * Math.sin(a)).toFixed(1); }, hex = (q, yy) => [0, 1, 2, 3, 4, 5].map(i => at(q, i, yy)).join(' ');
-    const [L1, R1, top, rim] = done ? ['#8f6c2d', '#5c431a', '#1a1816', '#d3aa55'] : next ? ['#3a342c', '#211d19', '#332e29', '#d3aa55'] : on ? ['#312d29', '#1d1a18', '#2e2a27', '#453f39'] : ['#201e1c', '#131211', '#1e1c1b', '#282523'], b = Y + 7;
-    let h = `<polygon points="${hex(r + 1, b + 4)}" fill="#0b0a0a" opacity=".75"/><polygon points="${at(r, 2, y)} ${at(r, 1, y)} ${at(r, 1, b)} ${at(r, 2, b)}" fill="${L1}"/><polygon points="${at(r, 1, y)} ${at(r, 0, y)} ${at(r, 0, b)} ${at(r, 1, b)}" fill="${R1}"/>`;
-    h += `<polygon points="${hex(r, y)}" fill="${rim}"/><polygon class="f" points="${hex(r - (done ? 2.2 : 1.3), y + .3)}" fill="${top}"/>`;
-    h += done ? `<ellipse cx="${X + 2}" cy="${y + 8}" rx="12" ry="4.5" fill="#000" opacity=".55"/><g transform="translate(${X - 15.5} ${y - 21}) scale(.31)">${SCHMUCK.art(n)}</g>` : `<text x="${X}" y="${y + .5}">${n}</text>`;
-    return `<g class="cell ${done ? 'done' : ''} ${on ? '' : 'off'}" data-n="${n}" ${on ? 'tabindex="0"' : 'aria-disabled="true"'} role="button" aria-label="Level ${n}${done ? ', ' + SCHMUCK.name(n) : on ? '' : ', noch gesperrt'}"><g class="${n === fresh ? 'rise' : ''}">${h}</g></g>`; }).join(''));
-  h = rows.reverse().join(''); fresh = 0;
-  $('#comb').innerHTML = h; $('#go').textContent = save.game && save.game.m.length ? `Level ${cur} fortsetzen` : `Level ${cur} spielen`;
+const TURN = Math.PI / 5, RISE = 52, TW = 430, stair = $('#stair'), comb = $('#comb'); let mapK = '', mapH = 0, mapS = 1, mapTop = 0;
+// Lage der Stufe i: vorn groß und hell, hinten klein und dunkel
+const stairAt = i => { const a = (i - 1) * TURN - .9, d = (1 + Math.cos(a)) / 2; return { x: Math.sin(a) * 164, y: -(i - 1) * RISE + Math.cos(a) * 17, d, s: .8 + d * .32 }; };
+function stepSvg(i, cur, end) {
+  const { x, y: Y, d, s } = stairAt(i), r = 31, ghost = i > end, done = save.done[i], next = i === cur && !done, on = !ghost, z = done ? 20 : next ? 15 : on ? 10 : 5, y = -z;
+  const at = (q, k, yy) => { const a = Math.PI / 3 * k + Math.PI / 6; return (q * Math.cos(a)).toFixed(1) + ',' + (yy + q * .84 * Math.sin(a)).toFixed(1); }, hex = (q, yy) => [0, 1, 2, 3, 4, 5].map(k => at(q, k, yy)).join(' ');
+  const [L1, R1, top, rim] = done ? ['#8f6c2d', '#5c431a', '#1a1816', '#d3aa55'] : next ? ['#3a342c', '#211d19', '#332e29', '#d3aa55'] : on ? ['#312d29', '#1d1a18', '#2e2a27', '#453f39'] : ['#201e1c', '#131211', '#1e1c1b', '#282523'], b = 10;
+  let h = `<polygon points="${hex(r + 1, b + 5)}" fill="#0b0a0a" opacity=".75"/><polygon points="${at(r, 2, y)} ${at(r, 1, y)} ${at(r, 1, b)} ${at(r, 2, b)}" fill="${L1}"/><polygon points="${at(r, 1, y)} ${at(r, 0, y)} ${at(r, 0, b)} ${at(r, 1, b)}" fill="${R1}"/>`;
+  h += `<polygon points="${hex(r, y)}" fill="${rim}"/><polygon class="f" points="${hex(r - (done ? 3 : 1.8), y + .4)}" fill="${top}"/>`;
+  h += done ? `<ellipse cx="3" cy="${y + 11}" rx="17" ry="6" fill="#000" opacity=".55"/><g transform="translate(-24.5 ${y - 33}) scale(.49)">${SCHMUCK.art(i)}</g>` : on ? `<text y="${y + .5}">${i}</text>` : '';
+  const shade = d < .8 && on && !next ? ` style="filter:brightness(${(.62 + d * .47).toFixed(2)})"` : '', pos = `transform="translate(${x.toFixed(1)} ${Y.toFixed(1)}) scale(${s.toFixed(3)})"`;
+  if (ghost) return `<g ${pos} opacity="${i === end + 1 ? .5 : .2}" aria-hidden="true">${h}</g>`;
+  return `<g class="cell ${done ? 'done' : ''}" data-n="${i}" tabindex="0" role="button" aria-label="Level ${i}${done ? ', ' + SCHMUCK.name(i) : ''}" ${pos}${shade}><g class="${i === fresh ? 'rise' : ''}">${h}</g></g>`;
 }
-$('#comb').addEventListener('click', e => { const g = e.target.closest('.cell'); if (g && !g.classList.contains('off')) pick(+g.dataset.n); });
-$('#comb').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const g = e.target.closest('.cell'); if (g) pick(+g.dataset.n); } });
+// Gezeichnet wird nur, was gerade zu sehen ist. So bleibt die Treppe auch mit Hunderten Stücken flott.
+function drawSteps() {
+  const end = Math.max(last() + 1, 1) + 1, cur = nextLevel(), lo = Math.max(1, Math.floor((mapH - stair.scrollTop - stair.clientHeight) / mapS / RISE) - 3), hi = Math.min(end + 2, Math.ceil((mapH - stair.scrollTop) / mapS / RISE) + 1), k = [lo, hi, cur, end, fresh].join();
+  if (k === mapK) return; mapK = k; const l = []; for (let i = lo; i <= hi; i++) l.push(i);
+  // Das goldene Band verbindet die Stufen und verliert sich nach oben im Dunkeln.
+  const band = (a, b) => { const p = []; for (let i = a; i <= b; i += .125) { const q = stairAt(i); p.push(q.x.toFixed(1) + ',' + (q.y + 8).toFixed(1)); } return p.join(' '); }, done = Math.min(hi, last());
+  const rail = `<polyline points="${band(lo, hi)}" fill="none" stroke="#2b2724" stroke-width="3" opacity=".6"/>` + (done > lo ? `<polyline points="${band(lo, done)}" fill="none" stroke="#7a5a22" stroke-width="3"/>` : '');
+  comb.innerHTML = rail + l.sort((a, b) => stairAt(a).y - stairAt(b).y).map(i => stepSvg(i, cur, end)).join('');
+}
+function drawMap() {
+  const cur = nextLevel(), end = Math.max(last() + 1, 1) + 1, vh = stair.clientHeight, vw = stair.clientWidth; if (!vh) return;
+  mapS = Math.min(vw / TW, 1.5, vh / 500); mapTop = 95; const need = (end + 1) * RISE + mapTop + 78; mapH = Math.max(need * mapS, vh); const h = mapH / mapS, w = vw / mapS;
+  comb.setAttribute('viewBox', `${-w / 2} ${78 - h} ${w} ${h}`); comb.style.height = mapH + 'px'; mapK = '';
+  stair.scrollTop = mapH - (78 + (cur - 1) * RISE) * mapS - vh * .5; drawSteps(); fresh = 0;
+  $('#go').textContent = save.game && save.game.m.length ? `Level ${cur} fortsetzen` : `Level ${cur} spielen`;
+}
+stair.addEventListener('scroll', drawSteps, { passive: true });
+comb.addEventListener('click', e => { const g = e.target.closest('.cell'); if (g) pick(+g.dataset.n); });
+comb.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const g = e.target.closest('.cell'); if (g) pick(+g.dataset.n); } });
 function pick(k) { if (!save.done[k]) return openLevel(k); $('#pieceA').innerHTML = SCHMUCK.art(k); $('#pieceT').textContent = SCHMUCK.name(k); $('#pieceP').textContent = `Aus Level ${k}, mit ${save.done[k]} Stapeln geschafft.`; $('#pieceGo').onclick = () => { $('#piece').close(); openLevel(k); }; $('#piece').showModal(); }
 // ---------- Spielzustand ----------
 const cv = $('#c'), ctx = cv.getContext('2d');
@@ -404,7 +733,7 @@ function openLevel(k) { const g = save.game && save.game.n === k ? save.game : {
 const keep = () => { save.game = { v: 5, n, m: moves, u: undos, h: hints }; };
 function begin(k, replay = [], u = UNDOS, h = HINTS) {
   undos = u; hints = h;
-  token++; n = k; L = LEVELS[k - 1]; G = C.geometry(L.cols); st = C.start(L); moves = []; hist = [];
+  token++; n = k; L = LEVEL(k); G = C.geometry(L.cols, L.flip); st = C.start(L); moves = []; hist = [];
   for (const [t, i] of replay) { if (!st || st.tray[t] < 0 || !C.canPlace(st, i)) break; hist.push(st); st = C.place(L, st, t, i); moves.push([t, i]); }
   if (C.won(L, st)) { st = C.start(L); moves = []; hist = []; }
   token0++; lay = st.cells.map(s => s.length ? .15 + Math.random() * .4 : 0); layT = [0, 0, 0]; keep(); store(); calmDown(); resize(); hud(); if (C.stuck(L, st)) lost();
@@ -567,7 +896,7 @@ $('#cheer').addEventListener('click', () => { if (endCheer && performance.now() 
 addEventListener('keydown', e => { if (endCheer) { e.preventDefault(); e.stopPropagation(); endCheer(); } }, true);
 function won() { fresh = n; const m = st.moves; $('#winT').textContent = SCHMUCK.name(n); $('#winA').innerHTML = SCHMUCK.art(n);
   $('#winS').textContent = praise; $('#winP').textContent = `Fertig für deine Sammlung, mit ${st.pts} Punkten. ` + (m === 1 ? 'Du hast 1 Stapel gebraucht. ' : `Du hast ${m} Stapel gebraucht. `) + (m < L.par ? `Der Computer brauchte ${L.par}. Du warst besser.` : m === L.par ? 'Genau so viele wie der Computer.' : `Der Computer brauchte ${L.par}.`);
-  $('#next').textContent = n < LEVELS.length ? `Level ${n + 1} spielen` : 'Zur Sammlung'; $('#win').showModal(); }
+  $('#next').textContent = `Level ${after(n)} spielen`; $('#win').showModal(); }
 function lost() { const full = !st.cells.some((_, i) => C.canPlace(st, i)); $('#loseT').textContent = full ? 'Alle Felder sind belegt' : 'Dein Vorrat ist leer';
   $('#loseP').textContent = `Es fehlen noch ${st.marks} ${st.marks === 1 ? 'Stein' : 'Steine'} mit Goldrand. ` + (undos ? `Du kannst noch ${undos === 1 ? 'einen Zug' : undos + ' Züge'} zurücknehmen oder neu beginnen.` : 'Beginn neu und plan anders. Die Stapel kommen in derselben Reihenfolge.'); $('#loseUndo').hidden = !undos; $('#loseNew').className = undos ? 'quiet' : 'main-btn'; $('#lose').showModal(); }
 function hint() { if (over() || !hints) return; $('#hint').disabled = true; $('#say').textContent = 'Ich überlege …'; const my = token; setTimeout(() => { $('#hint').disabled = !hints; if (my !== token) return;
@@ -589,7 +918,7 @@ cv.addEventListener('keydown', e => { const k = e.key; if ('123'.includes(k) && 
 // ---------- Knöpfe ----------
 const toMap = () => { token++; if (st && L) calmDown(); $('#game').hidden = true; $('#map').hidden = false; drawMap(); };
 $('#go').onclick = () => openLevel(nextLevel()); $('#back').onclick = toMap; $('#undo').onclick = undo; $('#hint').onclick = hint; $('#again').onclick = () => begin(n);
-$('#next').onclick = () => { $('#win').close(); n < LEVELS.length ? begin(n + 1) : toMap(); }; $('#winMap').onclick = () => { $('#win').close(); toMap(); };
+$('#next').onclick = () => { $('#win').close(); begin(after(n)); }; $('#winMap').onclick = () => { $('#win').close(); toMap(); };
 $('#loseUndo').onclick = () => { $('#lose').close(); undo(); }; $('#loseNew').onclick = () => { $('#lose').close(); begin(n); };
 $('#win').addEventListener('cancel', e => { e.preventDefault(); $('#win').close(); toMap(); }); $('#lose').addEventListener('cancel', e => { e.preventDefault(); $('#lose').close(); undos ? undo() : begin(n); });
 document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => $('#' + b.dataset.open).showModal()); document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
@@ -598,7 +927,7 @@ $('#sureNo').onclick = () => $('#sure').close(); $('#sureYes').onclick = () => {
 $('#snd').checked = save.sound; $('#sym').checked = save.sym; $('#snd').onchange = e => { save.sound = e.target.checked; store(); note(5); }; $('#snw').checked = snowOn(); $('#snw').onchange = e => { save.snow = e.target.checked; store(); SCHNEE.set(save.snow); dirty(); };
 $('#sym').onchange = e => { save.sym = e.target.checked; store(); dirty(); };
 SCHNEE.set(snowOn());
-addEventListener('resize', () => { if (!$('#game').hidden) resize(); });
+addEventListener('resize', () => { if (!$('#game').hidden) resize(); else drawMap(); });
 drawMap();
 </script>
 <script>
