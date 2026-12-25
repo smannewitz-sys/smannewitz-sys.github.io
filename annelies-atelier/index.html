@@ -33,11 +33,22 @@ h1{font:500 1em/1.05 Futura,"Century Gothic","Avenir Next",sans-serif;letter-spa
 #map footer{padding:4px 0 clamp(12px,3vh,32px);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 .cell{cursor:pointer;outline:none}.cell text{font:500 17px Futura,"Century Gothic","Avenir Next",sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--text)}
 .cell.off{cursor:default}.cell.off text{fill:#6d665d}
-.cell .f{fill:#262422;stroke:#262422;stroke-width:5;stroke-linejoin:round}.cell.off .f{fill:#1d1b1a;stroke:#1d1b1a}
-.cell.done .f{fill:#0f0e0d;stroke:#a8843f;stroke-width:2}.cell.next .f{stroke:var(--gold);stroke-width:2.5}
-.cell:not(.off):hover .f{filter:brightness(1.2)}.cell:focus-visible .f{stroke:var(--gold-hi);stroke-width:4}
-.piece{display:block;width:190px;height:190px;margin:0 auto 14px}
+.cell:not(.off):hover .f{filter:brightness(1.25)}.cell:focus-visible .f{stroke:var(--gold-hi);stroke-width:2.5}
+.rise{animation:rise .9s cubic-bezier(.2,1.3,.4,1) both .15s}@keyframes rise{from{transform:translateY(16px);opacity:.2}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}}
+.piece{display:block;width:190px;height:190px;margin:0 auto 14px;filter:drop-shadow(0 10px 8px rgba(0,0,0,.55))}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.praise{color:var(--gold-hi)}.reset{padding:0;margin-top:14px;text-decoration:underline;text-underline-offset:4px}.warn{color:#ff8a72}
+/* Lob nach dem Level */
+#cheer{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;cursor:pointer;touch-action:manipulation;background:rgba(10,9,9,.6);animation:dim .2s both}
+#cheer>*{grid-area:1/1}#cheer .badge{filter:drop-shadow(0 13px 0 #7a5a22) drop-shadow(0 26px 16px rgba(0,0,0,.6))}
+#cheer .rim{background:linear-gradient(135deg,#f6e2a8,#d3aa55 45%,#94692a);padding:5px;clip-path:polygon(34px 0,calc(100% - 34px) 0,100% 50%,calc(100% - 34px) 100%,34px 100%,0 50%)}
+#cheer p{display:grid;place-items:center;width:min(560px,88vw);min-height:168px;padding:26px 54px;text-align:center;text-wrap:balance;font:500 clamp(25px,5.4vw,40px)/1.18 Futura,"Century Gothic","Avenir Next",sans-serif;color:var(--gold-hi);background:linear-gradient(#2b2723,#191715);clip-path:polygon(32px 0,calc(100% - 32px) 0,100% 50%,calc(100% - 32px) 100%,32px 100%,0 50%)}
+#cheer i{width:var(--s);height:calc(var(--s)*.87);background:var(--c);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);animation:shard .95s cubic-bezier(.1,.7,.3,1) both .12s}
+.in0{animation:in0 .42s cubic-bezier(.2,1.5,.4,1) both}.in1{animation:in1 .55s cubic-bezier(.2,1.4,.4,1) both}.in2{animation:in2 .5s cubic-bezier(.2,1.3,.4,1) both}.in3{animation:in3 .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes dim{from{opacity:0}}@keyframes in0{from{transform:scale(2.6);opacity:0}}@keyframes in1{from{transform:perspective(900px) rotateX(-110deg);opacity:0}}@keyframes in2{from{transform:translateX(-90vw) rotate(-24deg)}}@keyframes in3{from{transform:scale(.1) rotate(-200deg);opacity:0}}
+@keyframes shard{from{transform:none;opacity:1}60%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--a)) scale(.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){#cheer,#cheer .badge{animation:none}}
 /* Spiel */
 #game canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #top{position:absolute;left:0;right:0;top:env(safe-area-inset-top);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 8px;pointer-events:none}
@@ -60,7 +71,7 @@ label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}in
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="au" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0" stop-color="#f6e2a8"/><stop offset=".45" stop-color="#d3aa55"/><stop offset="1" stop-color="#94692a"/></linearGradient></defs></svg>
 <main id="map" class="view">
   <header><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="180 226 634 572"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="220" y1="230" x2="800" y2="780"><stop offset="0" stop-color="#e8cd8c"/><stop offset="1" stop-color="#bd9142"/></linearGradient><clipPath id="k"><rect x="0" y="236" width="1024" height="552"/></clipPath></defs><g fill="none" stroke="url(#g)" stroke-width="50" clip-path="url(#k)"><path d="M190 830L526 215"/><path d="M510 200V830"/><path d="M326 581H640"/><path d="M510 261H638a160 160 0 0 1 0 320"/><path d="M612 575L826 860"/></g></svg></span><h1>Annelies Atelier</h1></header>
-  <svg id="comb" viewBox="-190 -26 380 392" role="group" aria-label="Level"></svg>
+  <svg id="comb" viewBox="-192 -44 384 352" role="group" aria-label="Level"></svg>
   <footer><button class="main-btn" id="go"></button><button class="quiet" data-open="help">Spielregeln und Einstellungen</button></footer>
 </main>
 <section id="game" class="view" hidden>
@@ -71,6 +82,7 @@ label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}in
   <div id="bar"><button id="undo">Zug zurück</button><button id="hint">Tipp</button><button id="again" class="quiet">Neu beginnen</button></div>
 </section>
 <canvas id="snow" aria-hidden="true"></canvas>
+<div id="cheer" aria-hidden="true" hidden></div>
 <dialog id="help">
   <h2>So geht’s</h2>
   <ul>
@@ -86,10 +98,12 @@ label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}in
   <label><input type="checkbox" id="snd"> Töne</label>
   <label><input type="checkbox" id="snw"> Schnee</label>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 5</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 6</span></div>
+  <button class="quiet reset" id="reset">Fortschritt zurücksetzen</button>
 </dialog>
+<dialog id="sure"><h2>Alles zurücksetzen?</h2><p id="sureP"></p><div class="row"><button class="main-btn" id="sureNo" autofocus>Behalten</button><button class="warn" id="sureYes">Ja, alles löschen</button></div></dialog>
 <dialog id="piece"><svg class="piece" id="pieceA" viewBox="0 0 100 100" aria-hidden="true"></svg><h2 id="pieceT"></h2><p id="pieceP"></p><div class="row"><button class="main-btn" data-close>Zurück zur Sammlung</button><button class="quiet" id="pieceGo">Noch einmal spielen</button></div></dialog>
-<dialog id="win"><svg class="piece" id="winA" viewBox="0 0 100 100" aria-hidden="true"></svg><h2 id="winT"></h2><p id="winP"></p><div class="row"><button class="main-btn" id="next"></button><button class="quiet" id="winMap">Sammlung</button></div></dialog>
+<dialog id="win"><svg class="piece" id="winA" viewBox="0 0 100 100" aria-hidden="true"></svg><h2 id="winT"></h2><p id="winS" class="praise"></p><p id="winP"></p><div class="row"><button class="main-btn" id="next"></button><button class="quiet" id="winMap">Sammlung</button></div></dialog>
 <dialog id="lose"><h2 id="loseT"></h2><p id="loseP"></p><div class="row"><button class="main-btn" id="loseUndo">Zug zurück</button><button class="quiet" id="loseNew">Neu beginnen</button></div></dialog>
 <script>
 // Spielregeln ohne Darstellung. Läuft im Browser und in Node (Levelprüfung).
@@ -249,7 +263,7 @@ if (typeof module !== "undefined") module.exports = LEVELS;
 
 // Annelies Schmucksammlung: je Level ein gezeichnetes Schmuckstück (SVG, Kasten 100 x 100).
 const SCHMUCK = (() => {
-  const GEM = ['#f0634d', '#1fb3a6', '#4a72ee', '#b78cf2', '#a5cc48', '#f2e8da'], NAME = ['Koralle', 'Türkis', 'Saphir', 'Amethyst', 'Peridot', 'Perle'];
+  const GEM = ['#cf5a4a', '#23958b', '#4365cd', '#9a72cf', '#8fab3f', '#e6dbc9'], NAME = ['Koralle', 'Türkis', 'Saphir', 'Amethyst', 'Peridot', 'Perle'];
   const mix = (hex, f) => { const v = parseInt(hex.slice(1), 16); return 'rgb(' + [v >> 16, v >> 8 & 255, v & 255].map(c => Math.round(f < 0 ? c * (1 + f) : c + (255 - c) * f)) + ')'; };
   const P = (cx, cy, r, i, k = 6, o = 0) => { const a = Math.PI * 2 * i / k + o; return [(cx + r * Math.cos(a)).toFixed(2), (cy + r * Math.sin(a)).toFixed(2)]; };
   const u = 'url(#au)', path = (d, w = 5) => `<path d="${d}" fill="none" stroke="${u}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -319,11 +333,31 @@ const SCHNEE = (() => {
   return { set, shed, caps, forget, hooks, get on() { return on; }, get count() { return flakes.length; } };
 })();
 
+// Lob nach jedem geschafften Level. Neue Sprüche einfach hinten anhängen, Reihenfolge nicht ändern.
+const SPRUECHE = [
+  'Annelie, das hast du toll gemacht!', 'Annelie, du bist spitze!', 'Wahnsinn, wie du das machst!', 'Annelie, das war ganz großes Schmuckkino!',
+  'Goldrichtig, Annelie!', 'Dafür müsste man den Goldpreis anheben.', 'Annelie, du hast ein Händchen dafür!', 'Hochkarätig!',
+  'Das Atelier verneigt sich, Annelie.', 'So sieht Meisterklasse aus!', 'Annelie, du glänzt heute!', 'Mit links. Oder war es rechts?',
+  'Die Steine tun genau, was du willst!', 'Annelie, das war feinste Handarbeit!', 'Glanzleistung!', 'Annelie, wie machst du das nur?',
+  'Das nächste Level wird schon nervös.', 'Eiskalt kombiniert, Annelie!', 'Ein Zug schöner als der andere!', 'Annelie, Königin der Steine!',
+  'Da funkelt sogar der Vorrat vor Freude.', 'Kopf aus Gold, Annelie!', 'Sauber geschliffen!', 'Annelie, das war filmreif!',
+  'Die Kronjuwelen fragen, ob du Zeit hast.', 'Annelie, du hast den Dreh raus!', 'Chapeau!', 'Annelie 1, Steine 0.',
+  'Das war kein Glück. Das war Können!', 'Annelie, deine Sammlung wird langsam unverschämt schön.', 'Einfach brillant!', 'Bitte einmal verbeugen, Annelie!',
+  'Jeder Stein genau da, wo er hingehört.', 'Annelie, du bist nicht zu bremsen!', 'Läuft wie flüssiges Gold!', 'Annelie, das war Präzision mit Stil.',
+  'Andere puzzeln. Du veredelst!', 'Respekt, Annelie!', 'Selbst der Amboss ist beeindruckt.', 'Annelie, dein Plan ist aufgegangen!',
+  'Ein echtes Meisterstück!', 'Annelie, bei dir wird alles zu Gold!', 'Midas hätte Fragen an dich.', 'Annelie, da wird ja der Diamant blass!',
+  'Bäm! Und schon glänzt es.', 'Annelie, das sitzt wie angegossen!', 'Gut gedacht, schön gemacht!', 'Annelie, du hast Nerven aus Gold!',
+  'Das gehört in die Vitrine!', 'Annelie, noch so eins und wir brauchen mehr Regale.', 'Knifflig? War da was?', 'Annelie, du bist in Höchstform!',
+  'Vierundzwanzig Karat, mindestens!', 'Annelie, das war ein Geniestreich!', 'Die Werkstatt tobt!', 'Annelie, du hast den Blick dafür!',
+  'So elegant wurde hier selten aufgeräumt.', 'Annelie, die Lupe findet keinen Fehler.', 'Stark! Weiter so!', 'Annelie, dir macht hier keiner was vor!',
+  'Und das sah auch noch leicht aus!', 'Annelie, heute hast du goldene Finger!', 'Das Gold hat sich gern überreden lassen.', 'Annelie, da ist sie wieder, die Meisterin!',
+];
+
 </script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s), C = CORE;
-const COL = ['#f0634d', '#1fb3a6', '#4a72ee', '#b78cf2', '#a5cc48', '#f2e8da'];
+const COL = ['#cf5a4a', '#23958b', '#4365cd', '#9a72cf', '#8fab3f', '#e6dbc9'];
 const NAMES = SCHMUCK.NAME, GOLD = '#d3aa55';
 const TIPS = { 1: 'Die Steine mit Goldrand müssen alle weg. Zieh einen Stapel von unten daneben, gleiche Farben wandern zusammen.', 2: 'Ab zehn gleichen Steinen wird ein Stapel zu Gold und füllt deinen Vorrat auf.', 3: 'Der Stapel mit weniger Farben nimmt die Steine auf. Damit kannst du planen.', 4: 'Unter der obersten Farbe liegt oft schon die nächste. Leg sie so frei, dass sie gleich weiterwandert.', 5: 'Werden in einem Zug mehrere Stapel zu Gold, gibt es mehr Nachschub.', 7: 'Gesperrte Felder öffnen sich, sobald genug Steine zu Gold geworden sind.', 13: 'Stapel mit goldener Spange lösen sich, wenn daneben ein Stapel zu Gold wird.' };
 const UNDOS = 3, HINTS = 2;
@@ -345,12 +379,19 @@ function note(i, vol = .1, len = .5, delay = 0) { if (!save.sound) return; try {
 } catch (e) {} }
 // ---------- Karte: Waben in Form eines A, Level 30 ist die Spitze ----------
 const ROWS = [[-4, 4], [-3.5, -2.5, 2.5, 3.5], [-3, -2, 2, 3], [-2.5, -1.5, -.5, .5, 1.5, 2.5], [-2, -1, 1, 2], [-1.5, -.5, .5, 1.5], [-1, 0, 1], [-.5, .5], [0]];
+let fresh = 0; // zuletzt geschafftes Level steigt auf der Karte empor
 function drawMap() {
   const w = 42, r = 19.5; let n = 0, h = '';
   const cur = nextLevel();
-  ROWS.forEach((row, ri) => row.forEach(x => { n++; const cx = x * w, cy = (8 - ri) * w * .866 * 1.13, on = isOpen(n), done = save.done[n];
-    const pts = [...Array(6)].map((_, i) => { const a = Math.PI / 3 * i + Math.PI / 6; return (cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1); }).join(' ');
-    h += `<g class="cell ${done ? 'done' : ''} ${on ? '' : 'off'} ${n === cur && !done ? 'next' : ''}" data-n="${n}" ${on ? 'tabindex="0"' : 'aria-disabled="true"'} role="button" aria-label="Level ${n}${done ? ', ' + SCHMUCK.name(n) : on ? '' : ', noch gesperrt'}"><polygon class="f" points="${pts}"/>${done ? `<g transform="translate(${cx - 14} ${cy - 14}) scale(.28)">${SCHMUCK.art(n)}</g>` : `<text x="${cx}" y="${cy}">${n}</text>`}</g>`; }));
+  // Jede Wabe ist ein Sockel. Fertige stehen höher, tragen eine Goldkante und das Schmuckstück.
+  const rows = ROWS.map((row, ri) => row.map(x => { n++; const X = x * w, Y = (8 - ri) * 34, on = isOpen(n), done = save.done[n], next = n === cur && !done, z = done ? 15 : next ? 11 : on ? 8 : 5, y = Y - z;
+    const at = (q, i, yy) => { const a = Math.PI / 3 * i + Math.PI / 6; return (X + q * Math.cos(a)).toFixed(1) + ',' + (yy + q * .84 * Math.sin(a)).toFixed(1); }, hex = (q, yy) => [0, 1, 2, 3, 4, 5].map(i => at(q, i, yy)).join(' ');
+    const [L1, R1, top, rim] = done ? ['#8f6c2d', '#5c431a', '#1a1816', '#d3aa55'] : next ? ['#3a342c', '#211d19', '#332e29', '#d3aa55'] : on ? ['#312d29', '#1d1a18', '#2e2a27', '#453f39'] : ['#201e1c', '#131211', '#1e1c1b', '#282523'], b = Y + 7;
+    let h = `<polygon points="${hex(r + 1, b + 4)}" fill="#0b0a0a" opacity=".75"/><polygon points="${at(r, 2, y)} ${at(r, 1, y)} ${at(r, 1, b)} ${at(r, 2, b)}" fill="${L1}"/><polygon points="${at(r, 1, y)} ${at(r, 0, y)} ${at(r, 0, b)} ${at(r, 1, b)}" fill="${R1}"/>`;
+    h += `<polygon points="${hex(r, y)}" fill="${rim}"/><polygon class="f" points="${hex(r - (done ? 2.2 : 1.3), y + .3)}" fill="${top}"/>`;
+    h += done ? `<ellipse cx="${X + 2}" cy="${y + 8}" rx="12" ry="4.5" fill="#000" opacity=".55"/><g transform="translate(${X - 15.5} ${y - 21}) scale(.31)">${SCHMUCK.art(n)}</g>` : `<text x="${X}" y="${y + .5}">${n}</text>`;
+    return `<g class="cell ${done ? 'done' : ''} ${on ? '' : 'off'}" data-n="${n}" ${on ? 'tabindex="0"' : 'aria-disabled="true"'} role="button" aria-label="Level ${n}${done ? ', ' + SCHMUCK.name(n) : on ? '' : ', noch gesperrt'}"><g class="${n === fresh ? 'rise' : ''}">${h}</g></g>`; }).join(''));
+  h = rows.reverse().join(''); fresh = 0;
   $('#comb').innerHTML = h; $('#go').textContent = save.game && save.game.m.length ? `Level ${cur} fortsetzen` : `Level ${cur} spielen`;
 }
 $('#comb').addEventListener('click', e => { const g = e.target.closest('.cell'); if (g && !g.classList.contains('off')) pick(+g.dataset.n); });
@@ -395,32 +436,58 @@ function shade(hex, f) { const v = parseInt(hex.slice(1), 16), a = [v >> 16, v >
 const th = () => R * .17;
 function glyph(c, i, x, y, r) { c.save(); c.translate(x, y); c.scale(1, K); c.strokeStyle = 'rgba(20,16,12,.55)'; c.lineWidth = r * .16; c.lineCap = 'round'; c.beginPath(); // je Farbe ein Zeichen
   if (i === 0) c.arc(0, 0, r, 0, 7); else if (i === 1) { c.moveTo(-r, 0); c.lineTo(r, 0); } else if (i === 2) { c.moveTo(-r, 0); c.lineTo(r, 0); c.moveTo(0, -r); c.lineTo(0, r); } else if (i === 3) { c.moveTo(0, -r); c.lineTo(r, r * .8); c.lineTo(-r, r * .8); c.closePath(); } else if (i === 4) { c.moveTo(-r, -r * .5); c.lineTo(r, -r * .5); c.moveTo(-r, r * .5); c.lineTo(r, r * .5); } else c.rect(-r * .8, -r * .8, r * 1.6, r * 1.6); c.stroke(); c.restore(); }
-function sprites() { spr = {}; for (const mark of [false, true]) [...COL, '#f4eefc', GOLD].forEach((col, i) => { if (mark && i > 5) return; const c = document.createElement('canvas'), w = R * 2.1, h = R * 2.1; c.width = Math.ceil(w * D); c.height = Math.ceil(h * D); const g = c.getContext('2d'); g.scale(D, D); const x = w / 2, y = h / 2, r = R * .9, t = th();
-  const side = g.createLinearGradient(x - r, 0, x + r, 0); [[0, -.3], [.25, -.3], [.25, -.44], [.75, -.44], [.75, -.58], [1, -.58]].forEach(([p, f]) => side.addColorStop(p, shade(col, f))); g.fillStyle = side;
-  for (let k = t; k > 0; k -= .5) { hexPath(g, x, y + k, r); g.fill(); }
-  g.save(); hexPath(g, x, y, r); g.clip(); g.fillStyle = col; g.fillRect(0, 0, w, h);
-  if (i === 5) { const q = g.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r * 1.1); q.addColorStop(0, '#fffdf8'); q.addColorStop(.6, col); q.addColorStop(1, '#cdbfae'); g.fillStyle = q; g.fillRect(0, 0, w, h); } // Perle bleibt glatt
-  else { const v = (q, k) => [x + q * Math.cos(k * Math.PI / 3), y + q * K * Math.sin(k * Math.PI / 3)], f = [-.2, -.3, -.12, .16, .34, .06];
-    for (let k = 0; k < 6; k++) { g.beginPath(); [v(r * 1.02, k), v(r * 1.02, k + 1), v(r * .66, k + 1), v(r * .66, k)].forEach((p, j) => j ? g.lineTo(...p) : g.moveTo(...p)); g.closePath(); g.fillStyle = i === 6 ? shade(COL[[1, 4, 5, 0, 3, 2][k]], .08) : shade(col, f[k]); g.fill(); }
-    const m = g.createLinearGradient(x - r * .5, y - r * .5, x + r * .4, y + r * .5); m.addColorStop(0, shade(col, .3)); m.addColorStop(.5, shade(col, .05)); m.addColorStop(1, shade(col, -.06)); hexPath(g, x, y, r * .67, K, .04); g.fillStyle = m; g.fill(); }
-  g.restore(); g.strokeStyle = shade(col, .5); g.globalAlpha = .5; g.lineWidth = Math.max(1, R * .02); hexPath(g, x, y, r * .975); g.stroke(); g.globalAlpha = 1;
-  if (mark && i < 6) { g.lineJoin = 'round'; g.strokeStyle = '#7a5a20'; g.lineWidth = R * .105; hexPath(g, x, y, r * .945); g.stroke(); g.strokeStyle = '#f0cf80'; g.lineWidth = R * .07; g.stroke(); // Goldrand oben, Goldkante an der Seite
-    g.lineWidth = R * .035; g.strokeStyle = '#d9b25c'; g.beginPath(); [0, 1, 2, 3].forEach(k => { const a = k * Math.PI / 3, px = x + r * .985 * Math.cos(a), py = y + r * .985 * K * Math.sin(a) + t * .55; k ? g.lineTo(px, py) : g.moveTo(px, py); }); g.stroke(); }
-  spr[i + (mark ? C.MARK : 0)] = c; }); }
+// Oberseite eines Steins; k = 1 ergibt die ungekippte Fläche für das Umklappen
+function face(g, x, y, r, k0, col, i, mark) {
+  g.save(); hexPath(g, x, y, r, k0); g.clip(); g.fillStyle = col; g.fillRect(x - r * 1.2, y - r * 1.2, r * 2.4, r * 2.4);
+  if (i === 5) { const q = g.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r * 1.1); q.addColorStop(0, '#fbf6ec'); q.addColorStop(.6, col); q.addColorStop(1, '#b5a794'); g.fillStyle = q; g.fillRect(x - r * 1.2, y - r * 1.2, r * 2.4, r * 2.4); } // Perle bleibt glatt
+  else { const v = (q, k) => [x + q * Math.cos(k * Math.PI / 3), y + q * k0 * Math.sin(k * Math.PI / 3)], f = [-.24, -.34, -.16, .14, .3, .04];
+    for (let k = 0; k < 6; k++) { g.beginPath(); [v(r * 1.02, k), v(r * 1.02, k + 1), v(r * .72, k + 1), v(r * .72, k)].forEach((p, j) => j ? g.lineTo(...p) : g.moveTo(...p)); g.closePath(); g.fillStyle = i === 6 ? shade(COL[[1, 4, 5, 0, 3, 2][k]], .08) : shade(col, f[k]); g.fill(); }
+    const m = g.createLinearGradient(x - r * .5, y - r * .5, x + r * .4, y + r * .5); m.addColorStop(0, shade(col, .2)); m.addColorStop(.5, shade(col, .02)); m.addColorStop(1, shade(col, -.12)); hexPath(g, x, y, r * .73, k0, .06); g.fillStyle = m; g.fill(); }
+  g.restore(); g.strokeStyle = shade(col, .5); g.globalAlpha = .6; g.lineWidth = Math.max(1, R * .02); hexPath(g, x, y, r * .975, k0); g.stroke(); g.globalAlpha = 1;
+  if (mark && i < 6) { g.lineJoin = 'round'; g.strokeStyle = '#6b4e1b'; g.lineWidth = R * .1; hexPath(g, x, y, r * .945, k0); g.stroke(); g.strokeStyle = '#dcb866'; g.lineWidth = R * .065; g.stroke(); }
+}
+let faces = {}, backs = {}, shadowS;
+function sprites() { spr = {}; faces = {}; backs = {}; const sheet = (w, f) => { const c = document.createElement('canvas'); c.width = c.height = Math.ceil(w * D); const g = c.getContext('2d'); g.scale(D, D); f(g, w / 2); return c; };
+  shadowS = sheet(R * 3, (g, m) => { const q = g.createRadialGradient(m, m, R * .55, m, m, R * 1.32); q.addColorStop(0, 'rgba(0,0,0,.62)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, m * 2, m * 2); });
+  for (const mark of [false, true]) [...COL, '#efe8f7', GOLD].forEach((col, i) => { if (mark && i > 5) return; const id = i + (mark ? C.MARK : 0), r = R * .9, t = th();
+    spr[id] = sheet(R * 2.1, (g, x) => { const y = x, side = g.createLinearGradient(x - r, 0, x + r, 0); [[0, -.26], [.25, -.3], [.25, -.4], [.75, -.46], [.75, -.58], [1, -.66]].forEach(([p, f]) => side.addColorStop(p, shade(col, f)));
+      for (let k = t; k > 0; k -= .5) { g.fillStyle = side; hexPath(g, x, y + k, r * (k > t * .75 ? .985 : 1)); g.fill(); }
+      const edge = (dy, c, w, a) => { g.globalAlpha = a; g.strokeStyle = c; g.lineWidth = w; g.lineJoin = 'round'; g.beginPath(); [0, 1, 2, 3].forEach(k => { const q = k * Math.PI / 3, px = x + r * .985 * Math.cos(q), py = y + r * .985 * K * Math.sin(q) + dy; k ? g.lineTo(px, py) : g.moveTo(px, py); }); g.stroke(); g.globalAlpha = 1; };
+      edge(t * .93, '#0c0a09', R * .03, .6); // dunkle Fuge zwischen den Steinen
+      edge(t * .3, mark ? '#dcb866' : shade(col, .3), R * (mark ? .04 : .025), mark ? 1 : .55); // Lichtkante
+      face(g, x, y, r, K, col, i, mark); });
+    faces[id] = sheet(R * 2.1, (g, x) => face(g, x, x, r, 1, col, i, mark));
+    backs[id] = shade(col, -.42); }); }
 function tile(c, x, y, s = 1) { const w = R * 2.1 * s; ctx.drawImage(spr[c], x - w / 2, y - w / 2, w, w); }
-const step = len => R * .62 * (1 - Math.exp(-Math.max(1, len) / 4.5)) / Math.max(1, len);
+const step = len => R * .72 * (1 - Math.exp(-Math.max(1, len) / 4.5)) / Math.max(1, len);
 const lift = (k, len) => (k + 1) * step(len) + th() - step(len); // Höhe des k-ten Steins über dem Feld
 const topY = (y, len) => y - lift(len - 1, len);
 function stack(s, x, y, o = {}) { if (!s.length) return; const k = o.s || 1; s.forEach((c, i) => tile(c, x, y - lift(i, s.length) * k, k)); const ty = y - lift(s.length - 1, s.length) * k;
   if (save.sym) glyph(ctx, C.top(s), x, ty + R * .0 - R * .42 * k, R * .13 * k);
-  if (!o.plain) { ctx.fillStyle = 'rgba(24,18,12,.8)'; ctx.font = `600 ${R * .5 * k}px Futura,"Century Gothic","Avenir Next",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(C.run(s), x, ty + R * (save.sym ? .16 : .03) * k); } }
+  if (!o.plain) { const pale = C.top(s) >= 5; ctx.font = `600 ${R * .5 * k}px Futura,"Century Gothic","Avenir Next",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const ny = ty + R * (save.sym ? .16 : .03) * k; ctx.fillStyle = pale ? 'rgba(255,255,255,.7)' : 'rgba(0,0,0,.5)'; ctx.fillText(C.run(s), x, ny + R * .035 * k); ctx.fillStyle = pale ? '#3a3027' : '#fbf5e8'; ctx.fillText(C.run(s), x, ny); } }
 function clasp(x, y) { ctx.lineCap = 'butt'; for (const [dx, dy] of [[1, .5], [1, -.5]]) { const a = .74 * R; for (const [w, c] of [[.17, '#7d5c22'], [.12, GOLD], [.03, '#f3dc9c']]) { ctx.strokeStyle = c; ctx.lineWidth = R * w; ctx.beginPath(); ctx.moveTo(x - a * dx, y - a * dy * 1.0); ctx.lineTo(x + a * dx, y + a * dy * 1.0); ctx.stroke(); } } hexPath(ctx, x, y, R * .2); ctx.fillStyle = '#f0d692'; ctx.fill(); }
 function lockArt(x, y, v) { ctx.strokeStyle = GOLD; ctx.fillStyle = GOLD; ctx.lineWidth = R * .07; ctx.beginPath(); ctx.arc(x, y - R * .27, R * .13, Math.PI, 0); ctx.stroke(); ctx.fillRect(x - R * .2, y - R * .27, R * .4, R * .27); ctx.font = `500 ${R * .36}px Futura,"Century Gothic","Avenir Next",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(v, x, y + R * .3); }
+function hinge(f) {
+  const e = f.p * f.p * (3 - 2 * f.p), a = Math.PI * e, co = Math.cos(a), si = Math.sin(a), dx = f.x1 - f.x0, dy = f.y1 - f.y0, dg = f.g1 - f.g0, mx = (f.x0 + f.x1) / 2, my = f.y0 + dy * e - (f.g0 + dg * e) + (f.g0 + f.g1) / 2; // Kante, dazu Höhe von Quelle nach Ziel
+  const len = Math.hypot(dx, dg / K), ux = dx / len, uy = dg / K / len, d = len / 2, Z = .86, w = R * 2.1;
+  // Fläche: Achse u (Laufrichtung) kippt um a, Achse v bleibt auf dem Tisch
+  const ax = co * ux, ay = co * uy * K - si * Z, bx = -uy, by = ux * K, cx0 = mx - co * d * ux, cy0 = my - co * d * uy * K - si * d * Z, tx1 = si * ux * th(), ty1 = si * uy * K * th() + co * th() * .9;
+  const top = ax * by - ay * bx > 0 ? 0 : 1, y0 = cy0 + e * th() * .9; // welche Seite man gerade sieht
+  // Dicke des Steins: Hülle um beide Sechsecke
+  const P = []; for (let q = 0; q < 6; q++) { const x = R * .9 * Math.cos(q * Math.PI / 3), y = R * .9 * Math.sin(q * Math.PI / 3), u = x * ux + y * uy, v = y * ux - x * uy, X = cx0 + u * ax + v * bx, Y = y0 + u * ay + v * by; P.push([X, Y], [X + tx1, Y + ty1]); }
+  P.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const half = l => { const h = []; for (const p of l) { while (h.length > 1 && (h[h.length - 1][0] - h[h.length - 2][0]) * (p[1] - h[h.length - 2][1]) <= (h[h.length - 1][1] - h[h.length - 2][1]) * (p[0] - h[h.length - 2][0])) h.pop(); h.push(p); } h.pop(); return h; };
+  const mark = f.c & C.MARK; ctx.beginPath(); [...half(P), ...half(P.reverse())].forEach((p, q) => q ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.closePath(); ctx.fillStyle = mark ? '#8a6a2c' : backs[f.c]; ctx.fill(); ctx.strokeStyle = mark ? '#dcb866' : backs[f.c]; ctx.lineWidth = R * .035; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.save(); ctx.transform(ax, ay, bx, by, cx0 + tx1 * top, y0 + ty1 * top); ctx.rotate(-Math.atan2(uy, ux)); ctx.drawImage(faces[f.c], -w / 2, -w / 2, w, w); ctx.restore();
+}
 let need = false; const tick = new Set(); function dirty() { if (!need) { need = true; requestAnimationFrame(frame); } }
 function frame(now) { need = false; for (const f of [...tick]) f(now); if ($('#game').hidden || !L) return; draw(); if (tick.size || sparks.length || pops.length || hintAt) dirty(); }
 let boardC = $('#b') /* ruhende Ebene unter den Steinen */, boardK = '', orderC = [];
 function board(order) { const k = [n, W, H, D, view.lock.map(v => v ? 1 : 0).join('')].join(); if (k === boardK) return; boardK = k; boardC.width = cv.width; boardC.height = cv.height; const g = boardC.getContext('2d'); g.scale(D, D);
-  for (const i of order) { const x = cx(i), y = cy(i); hexPath(g, x, y + R * .07, R * .93); g.fillStyle = '#0d0c0c'; g.fill(); hexPath(g, x, y, R * .93); g.fillStyle = view.lock[i] ? '#1a1817' : '#282522'; g.fill(); } }
+  const r = R * .95, v = (k, x, y, q = r) => [x + q * Math.cos(k * Math.PI / 3), y + q * K * Math.sin(k * Math.PI / 3)];
+  for (const i of order) { const x = cx(i), y = cy(i), deep = R * 1.5, lock = view.lock[i];
+    [[3, 2, '#2c2825'], [2, 1, '#211e1c'], [1, 0, '#151312']].forEach(([a, b, c]) => { const A = v(a, x, y), B = v(b, x, y), q = g.createLinearGradient(0, y, 0, y + r + deep); q.addColorStop(.2, c); q.addColorStop(1, '#161514'); g.fillStyle = q; g.beginPath(); g.moveTo(...A); g.lineTo(...B); g.lineTo(B[0], B[1] + deep); g.lineTo(A[0], A[1] + deep); g.fill(); });
+    hexPath(g, x, y, r); g.fillStyle = '#3d3833'; g.fill(); hexPath(g, x, y + R * .025, r * .965); g.fillStyle = '#26231f'; g.fill(); // Kante
+    const q = g.createLinearGradient(0, y - r * K, 0, y + r * K); q.addColorStop(0, lock ? '#0e0d0c' : '#171513'); q.addColorStop(.45, lock ? '#171513' : '#25221f'); q.addColorStop(1, lock ? '#1b1917' : '#2d2926'); hexPath(g, x, y + R * .02, r * .87); g.fillStyle = q; g.fill(); } } // Mulde
 function draw() {
   const now = performance.now(); ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, H);
   const aim = drag && drag.cell >= 0 ? drag.cell : (sel >= 0 && cur >= 0 && C.canPlace(st, cur) ? cur : -1), held = drag ? drag.t : sel, hs = held >= 0 ? C.trayStack(L, st, held) : null;
@@ -432,12 +499,13 @@ function draw() {
     if (hintAt && hintAt.i === i) { ctx.strokeStyle = GOLD; ctx.lineWidth = 3; ctx.globalAlpha = calm ? 1 : .6 + .4 * Math.sin(now / 260); ctx.stroke(); ctx.globalAlpha = 1; }
     if (view.lock[i]) lockArt(x, y, Math.max(1, view.lock[i] - view.total)); }
   for (const i of order) { const s = view.cells[i], x = cx(i), y = cy(i) + (land && land.i === i ? land.dy : 0);
-    if (clearing && clearing.i === i) { s.slice(0, clearing.base).forEach((c, k) => tile(c, x, y - lift(k, clearing.len))); for (let k = 0; k < clearing.n; k++) { const p = clearing.p * (clearing.n + 5) - (clearing.n - 1 - k), q = Math.max(0, Math.min(1, p / 5)); if (q >= 1) continue; const tx0 = x + (W / 2 - x) * q * q, ty0 = y - lift(clearing.base + k, clearing.len); ctx.globalAlpha = 1 - q * q; tile(p > -4 ? 7 : clearing.tiles[k], tx0, ty0 + (36 - ty0) * q * q, 1 - .7 * q); ctx.globalAlpha = 1; } continue; }
-    if (s.length) { stack(s, x, y); cap(lay[i], x, topY(y, s.length)); if (view.frozen[i]) clasp(x, topY(y, s.length));
+    if (clearing && clearing.i === i) { s.slice(0, clearing.base).forEach((c, k) => tile(c, x, y - lift(k, clearing.len))); for (let k = 0; k < clearing.n; k++) { const p = clearing.p * (clearing.n + 5) - (clearing.n - 1 - k), q = Math.max(0, Math.min(1, p / 5)); if (q >= 1) continue; const tx0 = x + (W / 2 - x) * q * q + Math.sin(q * 7 + k * .9) * R * .55 * Math.sin(Math.PI * q), ty0 = y - lift(clearing.base + k, clearing.len); ctx.globalAlpha = 1 - q * q; tile(p > -4 ? 7 : clearing.tiles[k], tx0, ty0 + (36 - ty0) * q * q, 1 - .7 * q); ctx.globalAlpha = 1; } continue; }
+    if (s.length) { ctx.drawImage(shadowS, x - R * 1.4, y - R * 1.25, R * 3, R * 3 * K); stack(s, x, y); cap(lay[i], x, topY(y, s.length)); if (view.frozen[i]) clasp(x, topY(y, s.length));
       if (aim >= 0 && hs && G.nb[aim].includes(i) && !view.frozen[i] && C.top(s) === C.top(hs)) { hexPath(ctx, x, topY(y, s.length), R * .86); ctx.strokeStyle = '#fff6dc'; ctx.lineWidth = 3; ctx.stroke(); } } }
-  for (const f of fly) { const t = f.p; if (t <= 0 || t >= 1) continue; const x = f.x0 + (f.x1 - f.x0) * t, y = f.y0 + (f.y1 - f.y0) * t - Math.sin(Math.PI * t) * R * .75, a = Math.atan2(f.y1 - f.y0, f.x1 - f.x0); ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.scale(Math.max(.12, Math.abs(Math.cos(Math.PI * t))), 1); ctx.rotate(-a); tile(f.c, 0, 0); ctx.restore(); }
+  // Jeder Stein dreht sich um die Kante zwischen den Feldern. Hinten liegende zuerst zeichnen.
+  const up = fly.filter(f => f.p > 0 && f.p < 1); for (const f of [...up.filter(f => f.p < .5).reverse(), ...up.filter(f => f.p >= .5)]) hinge(f);
   // Ablage und Vorschau
-  for (let t = 0; t < 3; t++) { const x = tx(t); hexPath(ctx, x, TY, R * .93); ctx.strokeStyle = sel === t || hintAt && hintAt.t === t ? GOLD : '#35312d'; ctx.lineWidth = sel === t || drag && drag.t === t || hintAt && hintAt.t === t ? 3 : 1.5; ctx.stroke(); const s = C.trayStack(L, st, t); if (s && !(drag && drag.t === t && drag.moved)) { const q = TY - (sel === t || drag && drag.t === t ? R * .18 : 0); stack(s, x, q); cap(layT[t], x, topY(q, s.length)); } }
+  for (let t = 0; t < 3; t++) { const x = tx(t); hexPath(ctx, x, TY, R * .93); ctx.strokeStyle = sel === t || hintAt && hintAt.t === t ? GOLD : '#35312d'; ctx.lineWidth = sel === t || drag && drag.t === t || hintAt && hintAt.t === t ? 3 : 1.5; ctx.stroke(); const s = C.trayStack(L, st, t); if (s && !(drag && drag.t === t && drag.moved)) { ctx.drawImage(shadowS, x - R * 1.4, TY - R * 1.25, R * 3, R * 3 * K); const q = TY - (sel === t || drag && drag.t === t ? R * .18 : 0); stack(s, x, q); cap(layT[t], x, topY(q, s.length)); } }
   for (let t = 0; t < 3; t++) { const s = C.streamAt(L, st.pos + t), k = .46; ctx.globalAlpha = .85; if (st.pos + t < st.moves + st.sup) s.forEach((c, i) => tile(c, tx(t), TY + R * 1.68 - lift(i, s.length) * k * 1.3, k)); ctx.globalAlpha = 1; }
   if (drag && drag.moved) stack(C.trayStack(L, st, drag.t), drag.x, drag.y);
   sparks = sparks.filter(s => now - s.t0 < s.len); for (const s of sparks) { const t = (now - s.t0) / s.len; ctx.globalAlpha = (1 - t) * .9; ctx.fillStyle = s.c; ctx.save(); ctx.translate(s.x + s.vx * t, s.y + s.vy * t + 46 * t * t); ctx.rotate(s.a + t * 4); ctx.fillRect(-s.r, -s.r / 2, s.r * 2, s.r * Math.abs(Math.cos(t * 9 + s.a))); ctx.restore(); } ctx.globalAlpha = 1;
@@ -465,12 +533,12 @@ async function play(t, i, fromDrag) {
   const isWon = C.won(L, st); if (isWon) { save.done[n] = Math.min(save.done[n] || 1e9, st.moves); save.game = null; } store(); hud(view);
   note(0, .09, .35); await tween(70, p => { land = { i, dy: -R * .3 * (1 - p) * (1 - p) }; }); land = null;
   for (const e of ev) { if (e.k === 'move') await flip(e); else if (e.k === 'joker') await turn(e); else await gild(e); }
-  view = C.clone(st); busy = false; speed = 1; hud(); dirty(); if (isWon) { const my = token; setTimeout(() => { if (my === token && !$('#game').hidden) won(); }, calm ? 150 : 450); } else if (C.stuck(L, st)) lost();
+  view = C.clone(st); busy = false; speed = 1; hud(); dirty(); if (isWon) { const my = token; setTimeout(() => { if (my === token && !$('#game').hidden) cheer(my); }, calm ? 150 : 350); } else if (C.stuck(L, st)) lost();
 }
 async function flip(e) {
   shake(e.from); shake(e.to);
-  const A = view.cells[e.from], B = view.cells[e.to], stag = Math.min(22, 130 / e.n), dur = 150, total = dur + stag * (e.n - 1), played = new Set();
-  fly = [...Array(e.n)].map((_, k) => ({ c: e.tiles[k], p: 0, x0: cx(e.from), y0: cy(e.from) - lift(A.length - 1 - k, A.length), x1: cx(e.to), y1: cy(e.to) - lift(B.length + k, B.length + k + 1) }));
+  const A = view.cells[e.from], B = view.cells[e.to], stag = Math.min(48, 240 / e.n), dur = 270, total = dur + stag * (e.n - 1), played = new Set();
+  fly = [...Array(e.n)].map((_, k) => ({ c: e.tiles[k], p: 0, g0: cy(e.from), g1: cy(e.to), x0: cx(e.from), y0: cy(e.from) - lift(A.length - 1 - k, A.length), x1: cx(e.to), y1: cy(e.to) - lift(B.length + k, B.length + k + 1) }));
   await tween(total, p => { let gone = 0, here = 0; fly.forEach((f, k) => { f.p = (p * total - k * stag) / dur; if (f.p > 0) gone++; if (f.p >= .999) { here++; if (!played.has(k)) { played.add(k); note(Math.min(12, B.length + k - 1), .055, .3); } } });
     view.cells[e.from] = A.slice(0, A.length - gone); view.cells[e.to] = B.concat(e.tiles.slice(0, here)); }); fly = [];
 }
@@ -486,8 +554,19 @@ async function gild(e) {
   await tween(300, p => { clearing.p = p; }); clearing = null; view.cells[e.at] = s.slice(0, s.length - e.n); view.marks -= e.marks; view.pts += e.pts; view.sup += e.gain; view.total += e.n; e.thaw.forEach(k => view.frozen[k] = false); e.open.forEach(k => view.lock[k] = 0); hud(view);
 }
 function undo() { if (!hist.length || !undos) return; token++; undos--; st = hist.pop(); moves.pop(); st.cells.forEach((s, i) => { if (s !== view.cells[i]) shake(i); }); layT = [0, 0, 0]; keep(); store(); calmDown(); hud(); note(1, .05, .2); }
-function won() { [0, 2, 4, 5, 7, 9].forEach((k, i) => note(k, .08, 1.6, i * .1)); const m = st.moves; $('#winT').textContent = SCHMUCK.name(n); $('#winA').innerHTML = SCHMUCK.art(n);
-  $('#winP').textContent = `Fertig für deine Sammlung, mit ${st.pts} Punkten. ` + (m === 1 ? 'Du hast 1 Stapel gebraucht. ' : `Du hast ${m} Stapel gebraucht. `) + (m < L.par ? `Der Computer brauchte ${L.par}. Du warst besser.` : m === L.par ? 'Genau so viele wie der Computer.' : `Der Computer brauchte ${L.par}.`);
+// Sprüche wie aus einem gemischten Stapel: keiner kommt wieder, bevor alle dran waren, auch nach einem Neustart.
+let praise = '';
+function nextPraise() { let b = (save.say || []).filter(i => i < SPRUECHE.length); if (!b.length) { b = SPRUECHE.map((_, i) => i); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } if (b[b.length - 1] === save.said) b.unshift(b.pop()); }
+  save.said = b.pop(); save.say = b; store(); return SPRUECHE[save.said]; }
+let endCheer = null, cheerT = 0;
+function cheer(my) { cheerT = performance.now(); praise = nextPraise(); [0, 2, 4, 5, 7, 9].forEach((k, i) => note(k, .08, 1.6, i * .1)); const el = $('#cheer'); el.innerHTML = `<div class="badge in${Math.floor(Math.random() * 4)}"><div class="rim"><p></p></div></div>`; el.querySelector('p').textContent = praise;
+  if (!calm) for (let k = 0; k < 26; k++) { const s = document.createElement('i'), a = k / 26 * Math.PI * 2 + Math.random() * .2, v = 210 + Math.random() * 230; s.style.cssText = `--s:${12 + Math.random() * 20}px;--c:${k % 2 ? COL[k % 6] : k % 4 ? GOLD : '#f3dc9c'};--x:${Math.cos(a) * v * 1.25}px;--y:${Math.sin(a) * v}px;--a:${Math.random() * 500 - 250}deg`; el.prepend(s); }
+  el.hidden = false; const id = setTimeout(() => endCheer(), 1300 + praise.length * 18);
+  endCheer = () => { clearTimeout(id); endCheer = null; el.hidden = true; el.textContent = ''; if (my === token) won(); }; }
+$('#cheer').addEventListener('click', () => { if (endCheer && performance.now() - cheerT > 300) endCheer(); }); // ein Tipp, der noch dem Spielfeld galt, zählt nicht
+addEventListener('keydown', e => { if (endCheer) { e.preventDefault(); e.stopPropagation(); endCheer(); } }, true);
+function won() { fresh = n; const m = st.moves; $('#winT').textContent = SCHMUCK.name(n); $('#winA').innerHTML = SCHMUCK.art(n);
+  $('#winS').textContent = praise; $('#winP').textContent = `Fertig für deine Sammlung, mit ${st.pts} Punkten. ` + (m === 1 ? 'Du hast 1 Stapel gebraucht. ' : `Du hast ${m} Stapel gebraucht. `) + (m < L.par ? `Der Computer brauchte ${L.par}. Du warst besser.` : m === L.par ? 'Genau so viele wie der Computer.' : `Der Computer brauchte ${L.par}.`);
   $('#next').textContent = n < LEVELS.length ? `Level ${n + 1} spielen` : 'Zur Sammlung'; $('#win').showModal(); }
 function lost() { const full = !st.cells.some((_, i) => C.canPlace(st, i)); $('#loseT').textContent = full ? 'Alle Felder sind belegt' : 'Dein Vorrat ist leer';
   $('#loseP').textContent = `Es fehlen noch ${st.marks} ${st.marks === 1 ? 'Stein' : 'Steine'} mit Goldrand. ` + (undos ? `Du kannst noch ${undos === 1 ? 'einen Zug' : undos + ' Züge'} zurücknehmen oder neu beginnen.` : 'Beginn neu und plan anders. Die Stapel kommen in derselben Reihenfolge.'); $('#loseUndo').hidden = !undos; $('#loseNew').className = undos ? 'quiet' : 'main-btn'; $('#lose').showModal(); }
@@ -498,7 +577,7 @@ function hint() { if (over() || !hints) return; $('#hint').disabled = true; $('#
 // ---------- Eingabe ----------
 let kb = false; const pt = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
 const cellAt = (x, y, lim = 1) => { let b = -1, d = lim * R; G.cells.forEach((_, i) => { const q = Math.hypot(x - cx(i), (y - cy(i)) / K); if (q < d) { d = q; b = i; } }); return b; };
-cv.addEventListener('pointerdown', e => { kb = false; if (over()) return; const [x, y] = pt(e);
+cv.addEventListener('pointerdown', e => { kb = false; if (over()) return; if (busy) speed = 2.5; /* wer weiterspielt, wartet nicht */ const [x, y] = pt(e);
   for (let t = 0; t < 3; t++) if (st.tray[t] >= 0 && Math.abs(x - tx(t)) < R * 1.2 && y > TY - R * 2 && y < TY + R * 1.1) { drag = { t, sx: x, sy: y, dx: tx(t) - x, dy: TY - y - (e.pointerType === 'touch' ? R * .9 : 0), x: tx(t), y: TY, moved: false, cell: -1, was: sel === t }; shakeT(t); cv.setPointerCapture(e.pointerId); dirty(); return; }
   if (sel >= 0) { const i = cellAt(x, y); if (i >= 0 && C.canPlace(st, i)) play(sel, i); else { sel = -1; dirty(); } } });
 cv.addEventListener('pointermove', e => { const [x, y] = pt(e); if (!drag) { if (sel >= 0 && e.pointerType === 'mouse') { cur = cellAt(x, y); dirty(); } return; } if (Math.hypot(x - drag.sx, y - drag.sy) > 7) drag.moved = true; drag.x = x + drag.dx; drag.y = y + drag.dy; const i = cellAt(drag.x, drag.y, 1.15); drag.cell = drag.moved && i >= 0 && C.canPlace(st, i) ? i : -1; dirty(); });
@@ -514,6 +593,8 @@ $('#next').onclick = () => { $('#win').close(); n < LEVELS.length ? begin(n + 1)
 $('#loseUndo').onclick = () => { $('#lose').close(); undo(); }; $('#loseNew').onclick = () => { $('#lose').close(); begin(n); };
 $('#win').addEventListener('cancel', e => { e.preventDefault(); $('#win').close(); toMap(); }); $('#lose').addEventListener('cancel', e => { e.preventDefault(); $('#lose').close(); undos ? undo() : begin(n); });
 document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => $('#' + b.dataset.open).showModal()); document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+$('#reset').onclick = () => { const k = Object.keys(save.done).length; $('#sureP').textContent = (k ? `${k === 1 ? 'Dein Schmuckstück' : `Deine ${k} Schmuckstücke`} und das laufende Level werden gelöscht.` : 'Das laufende Level wird gelöscht.') + ' Du beginnst wieder bei Level 1. Das lässt sich nicht rückgängig machen.'; $('#sure').showModal(); };
+$('#sureNo').onclick = () => $('#sure').close(); $('#sureYes').onclick = () => { save.done = {}; save.game = null; store(); $('#sure').close(); $('#help').close(); toMap(); };
 $('#snd').checked = save.sound; $('#sym').checked = save.sym; $('#snd').onchange = e => { save.sound = e.target.checked; store(); note(5); }; $('#snw').checked = snowOn(); $('#snw').onchange = e => { save.snow = e.target.checked; store(); SCHNEE.set(save.snow); dirty(); };
 $('#sym').onchange = e => { save.sym = e.target.checked; store(); dirty(); };
 SCHNEE.set(snowOn());
