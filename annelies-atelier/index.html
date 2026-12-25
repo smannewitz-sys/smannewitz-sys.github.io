@@ -193,8 +193,8 @@ h1 {
 }
 .piece {
   display: block;
-  width: 190px;
-  height: 190px;
+  width: min(220px, 34vh);
+  height: min(220px, 34vh);
   margin: 0 auto 14px;
   filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.55));
 }
@@ -205,8 +205,33 @@ h1 {
   height: 100%;
   pointer-events: none;
 }
-.praise {
+/* Fenster nach dem Level: das Lob groß, darunter das Schmuckstück */
+#win {
+  width: min(500px, 90vw);
+  text-align: center;
+  animation: arrive 0.28s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+#win .praise {
+  margin-bottom: 14px;
+  text-wrap: balance;
+  font:
+    500 clamp(27px, 5vw, 34px)/1.18 Futura,
+    'Century Gothic',
+    'Avenir Next',
+    sans-serif;
   color: var(--gold-hi);
+}
+#win h2 {
+  font-size: 21px;
+}
+#win .row {
+  justify-content: center;
+}
+@keyframes arrive {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
 }
 .reset {
   padding: 0;
@@ -251,20 +276,14 @@ h1 {
       right/48px 100% no-repeat,
     linear-gradient(#000 0 0) center/calc(100% - 88px) 100% no-repeat;
 }
-#cheer p {
+#cheer .plate {
   display: grid;
-  place-items: center;
+  place-content: center;
+  justify-items: center;
+  gap: 20px;
   width: min(560px, 88vw);
-  min-height: 168px;
-  padding: 26px 54px;
-  text-align: center;
-  text-wrap: balance;
-  font:
-    500 clamp(25px, 5.4vw, 40px)/1.18 Futura,
-    'Century Gothic',
-    'Avenir Next',
-    sans-serif;
-  color: var(--gold-hi);
+  min-height: 210px;
+  padding: 30px 54px 26px;
   background: linear-gradient(#2b2723, #191715);
   -webkit-mask:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 180' preserveAspectRatio='none'%3E%3Cpath d='M27.98 11.31Q32 0 44.00 0.00L46 0L46 180L44.00 180.00Q32 180 27.98 168.69L4.02 101.31Q0 90.0 4.02 78.69Z'/%3E%3C/svg%3E")
@@ -278,6 +297,16 @@ h1 {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 180' preserveAspectRatio='none'%3E%3Cpath d='M2.00 0.00Q14 0 18.02 11.31L41.98 78.69Q46 90.0 41.98 101.31L18.02 168.69Q14 180 2.00 180.00L0 180L0 0Z'/%3E%3C/svg%3E")
       right/46px 100% no-repeat,
     linear-gradient(#000 0 0) center/calc(100% - 84px) 100% no-repeat;
+}
+#cheer p {
+  text-align: center;
+  text-wrap: balance;
+  font:
+    500 clamp(25px, 5.4vw, 40px)/1.18 Futura,
+    'Century Gothic',
+    'Avenir Next',
+    sans-serif;
+  color: var(--gold-hi);
 }
 #cheer i {
   width: var(--s);
@@ -341,6 +370,7 @@ h1 {
 }
 @media (prefers-reduced-motion: reduce) {
   #cheer,
+  #win,
   #cheer .badge {
     animation: none;
   }
@@ -438,14 +468,17 @@ h1 {
 }
 dialog {
   margin: auto;
-  border: 0;
+  border: 3px solid var(--gold);
   padding: 30px 32px 26px;
   width: min(430px, 90vw);
   max-height: 88%;
   overflow: auto;
   background: #24211f;
   color: var(--text);
-  border-radius: 4px;
+  border-radius: 28px;
+  box-shadow:
+    0 9px 0 #7a5a22,
+    0 26px 34px rgba(0, 0, 0, 0.6);
   text-align: left;
 }
 dialog::backdrop {
@@ -489,6 +522,56 @@ input {
 }
 h2:focus {
   outline: 0;
+}
+/* Telefon hoch: Knöpfe bleiben ohne Blättern sichtbar */
+@media (max-width: 559px) and (max-height: 760px) {
+  #win {
+    padding: 16px 20px 14px;
+    max-height: 94%;
+  }
+  #win .piece {
+    width: min(130px, 17vh);
+    height: min(130px, 17vh);
+    margin-bottom: 8px;
+  }
+  #win .praise {
+    margin-bottom: 8px;
+    font-size: 24px;
+  }
+  #win h2 {
+    font-size: 18px;
+  }
+  #win p {
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+  #win .row {
+    margin-top: 10px;
+    gap: 0;
+  }
+}
+/* Telefon quer: alles im Fenster ohne Blättern */
+@media (max-height: 500px) {
+  #win {
+    width: min(660px, 90vw);
+    max-height: 94%;
+    padding: 10px 24px;
+  }
+  #win .piece {
+    width: min(84px, 19vh);
+    height: min(84px, 19vh);
+    margin-bottom: 4px;
+  }
+  #win .praise {
+    margin-bottom: 6px;
+    font-size: 24px;
+  }
+  #win p {
+    margin-bottom: 4px;
+  }
+  #win .row {
+    margin-top: 8px;
+  }
 }
 /* schmale Fenster und Telefone */
 @media (max-width: 559px) {
@@ -535,7 +618,7 @@ h2:focus {
   <div id="bar"><button id="undo">Zug zurück</button><button id="hint">Tipp</button><button id="again" class="quiet">Neu beginnen</button></div>
 </section>
 <canvas id="snow" aria-hidden="true"></canvas>
-<div id="cheer" aria-hidden="true" hidden></div>
+<div id="cheer" role="dialog" aria-modal="true" aria-label="Geschafft" hidden></div>
 <dialog id="help">
   <h2 tabindex="-1" autofocus>So geht’s</h2>
   <ul>
@@ -552,12 +635,12 @@ h2:focus {
   <label><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 10</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 11</span></div>
   <button class="quiet reset" id="reset">Fortschritt zurücksetzen</button>
 </dialog>
 <dialog id="sure"><h2>Alles zurücksetzen?</h2><p id="sureP"></p><div class="row"><button class="main-btn" id="sureNo" autofocus>Behalten</button><button class="warn" id="sureYes">Ja, alles löschen</button></div></dialog>
 <dialog id="piece"><svg class="piece" id="pieceA" viewBox="0 0 100 100" aria-hidden="true"></svg><h2 id="pieceT"></h2><p id="pieceP"></p><div class="row"><button class="main-btn" data-close>Zurück zur Sammlung</button><button class="quiet" id="pieceGo">Noch einmal spielen</button></div></dialog>
-<dialog id="win"><svg class="piece" id="winA" viewBox="0 0 100 100" aria-hidden="true"></svg><h2 id="winT"></h2><p id="winS" class="praise"></p><p id="winP"></p><div class="row"><button class="main-btn" id="next"></button><button class="quiet" id="winMap">Sammlung</button></div></dialog>
+<dialog id="win"><svg class="piece" id="winA" viewBox="0 0 100 100" aria-hidden="true"></svg><p id="winS" class="praise"></p><h2 id="winT"></h2><p id="winP"></p><div class="row"><button class="main-btn" id="next"></button><button class="quiet" id="winMap">Sammlung</button></div></dialog>
 <dialog id="lose"><h2 id="loseT"></h2><p id="loseP"></p><div class="row"><button class="main-btn" id="loseUndo">Zug zurück</button><button class="quiet" id="loseNew">Neu beginnen</button></div></dialog>
 <script>
 // Spielregeln ohne Darstellung. Läuft im Browser und in Node (Levelprüfung).
@@ -1761,6 +1844,7 @@ const after = n => {
 };
 const nextLevel = () => (save.game ? save.game.n : after(0));
 const running = k => (save.game && save.game.n === k ? save.game : save.side[k]); // angefangener Stand von Level k
+const playLabel = k => `Level ${k} ${(running(k) || { m: [] }).m.length ? 'fortsetzen' : 'spielen'}`;
 // ---------- Töne ----------
 let ac;
 // Nach einem Anruf oder App-Wechsel hält iPadOS den Ton an, manchmal als "interrupted". Der nächste Tipp weckt ihn wieder.
@@ -1909,7 +1993,7 @@ function drawMap(follow = true) {
   stair.scrollTop = mapH - (follow ? 78 + (cur - 1) * RISE : mid) * mapS - vh / 2;
   drawSteps();
   fresh = 0;
-  $('#go').textContent = (running(cur) || { m: [] }).m.length ? `Level ${cur} fortsetzen` : `Level ${cur} spielen`;
+  $('#go').textContent = playLabel(cur);
 }
 stair.addEventListener('scroll', drawSteps, { passive: true });
 comb.addEventListener('click', e => {
@@ -2914,14 +2998,14 @@ function nextPraise() {
   store();
   return SPRUECHE[save.said];
 }
-let endCheer = null,
-  cheerT = 0;
+// Die Plakette bleibt stehen, bis sie weggetippt wird. Tipps, die noch dem letzten Zug galten, zählen kurz nicht.
+let endCheer = null;
 function cheer(my) {
-  cheerT = performance.now();
+  const el = $('#cheer'),
+    since = performance.now();
   praise = nextPraise();
   [0, 2, 4, 5, 7, 9].forEach((k, i) => note(k, 0.08, 1.6, i * 0.1));
-  const el = $('#cheer');
-  el.innerHTML = `<div class="badge in${Math.floor(Math.random() * 4)}"><div class="rim"><p></p></div></div>`;
+  el.innerHTML = `<div class="badge in${Math.floor(Math.random() * 4)}"><div class="rim"><div class="plate"><p></p><button class="main-btn">Weiter</button></div></div></div>`;
   el.querySelector('p').textContent = praise;
   if (!calm)
     for (let k = 0; k < 26; k++) {
@@ -2929,33 +3013,36 @@ function cheer(my) {
         a = (k / 26) * Math.PI * 2 + Math.random() * 0.2,
         v = 210 + Math.random() * 230;
       s.style.cssText = `--s:${12 + Math.random() * 20}px;--c:${k % 2 ? COL[k % 6] : k % 4 ? GOLD : '#f3dc9c'};--x:${Math.cos(a) * v * 1.25}px;--y:${Math.sin(a) * v}px;--a:${Math.random() * 500 - 250}deg`;
+      s.onanimationend = () => s.remove();
       el.prepend(s);
     }
   el.hidden = false;
-  const id = setTimeout(() => endCheer(), 1300 + praise.length * 18);
+  el.querySelector('button').focus({ preventScroll: true });
   endCheer = () => {
-    clearTimeout(id);
+    if (performance.now() - since < 700) return;
     endCheer = null;
     el.hidden = true;
     el.textContent = '';
     if (my === token) won();
   };
 }
-$('#cheer').addEventListener('click', () => {
-  if (endCheer && performance.now() - cheerT > 300) endCheer();
-}); // ein Tipp, der noch dem Spielfeld galt, zählt nicht
+$('#cheer').addEventListener('click', () => endCheer && endCheer());
 addEventListener(
   'keydown',
   e => {
-    if (endCheer) {
-      e.preventDefault();
-      e.stopPropagation();
-      endCheer();
+    if (!endCheer) {
+      if (e.repeat && $('#win').open && e.key !== 'Tab') e.preventDefault(); // gehaltene Taste überspringt das Fenster nicht
+      return;
     }
+    e.preventDefault();
+    e.stopPropagation();
+    if (!e.repeat && ['Enter', ' ', 'Escape'].includes(e.key)) endCheer();
   },
   true,
 );
+let wonAt = 0;
 function won() {
+  wonAt = performance.now();
   fresh = n;
   const m = st.moves;
   $('#winT').textContent = SCHMUCK.name(n);
@@ -2969,7 +3056,7 @@ function won() {
       : m === L.par
         ? 'Genau so viele wie der Computer.'
         : `Der Computer brauchte ${L.par}.`);
-  $('#next').textContent = `Level ${after(n)} spielen`;
+  $('#next').textContent = playLabel(after(n));
   openDialog($('#win'));
 }
 function lost() {
@@ -3152,9 +3239,17 @@ $('#again').onclick = () => {
   begin(n);
   cv.focus({ preventScroll: true });
 };
+// Ein Doppeltipp auf die Plakette soll nicht gleich das Fenster dahinter bedienen.
+$('#win').addEventListener(
+  'click',
+  e => {
+    if (performance.now() - wonAt < 350) e.stopPropagation();
+  },
+  true,
+);
 $('#next').onclick = () => {
   $('#win').close();
-  begin(after(n));
+  openLevel(after(n)); // samt angefangenem Stand
 };
 $('#winMap').onclick = () => {
   $('#win').close();
@@ -3170,6 +3265,7 @@ $('#loseNew').onclick = () => {
 };
 $('#win').addEventListener('cancel', e => {
   e.preventDefault();
+  if (performance.now() - wonAt < 350) return;
   $('#win').close();
   toMap();
 });
