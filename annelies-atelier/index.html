@@ -37,6 +37,7 @@ h1{font:500 1em/1.05 Futura,"Century Gothic","Avenir Next",sans-serif;letter-spa
 .cell.done .f{fill:#0f0e0d;stroke:#a8843f;stroke-width:2}.cell.next .f{stroke:var(--gold);stroke-width:2.5}
 .cell:not(.off):hover .f{filter:brightness(1.2)}.cell:focus-visible .f{stroke:var(--gold-hi);stroke-width:4}
 .piece{display:block;width:190px;height:190px;margin:0 auto 14px}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 /* Spiel */
 #game canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #top{position:absolute;left:0;right:0;top:env(safe-area-inset-top);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 8px;pointer-events:none}
@@ -69,6 +70,7 @@ label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}in
   <p id="say"></p>
   <div id="bar"><button id="undo">Zug zurück</button><button id="hint">Tipp</button><button id="again" class="quiet">Neu beginnen</button></div>
 </section>
+<canvas id="snow" aria-hidden="true"></canvas>
 <dialog id="help">
   <h2>So geht’s</h2>
   <ul>
@@ -76,13 +78,15 @@ label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}in
     <li>Zieh einen Stapel von unten auf ein freies Feld. Oder tippe erst den Stapel an, dann das Feld. Du musst nicht warten, bis alles fertig gewandert ist.</li>
     <li>Liegen oben gleiche Farben nebeneinander, wandern sie zusammen. Der Stapel mit weniger Farben nimmt auf. Bei Gleichstand ist es der, den du gerade gelegt hast.</li>
     <li>Ab zehn gleichen Steinen wird der Stapel zu Gold. Das macht das Feld frei und füllt deinen Vorrat um zwei Stapel auf. Jeder weitere Goldstapel im selben Zug bringt drei.</li>
+    <li>Der bunte Joker passt zu allem. Neben anderen Stapeln nimmt er die Farbe an, die am meisten bringt. Liegt er allein, wartet er.</li>
     <li>Jeder gelegte Stapel kostet einen aus dem Vorrat. Ist er leer oder das Feld voll, bevor alle Steine mit Goldrand weg sind, ist das Level verloren.</li>
     <li>Pro Versuch hast du drei Züge zurück und zwei Tipps. Zeitdruck gibt es keinen.</li>
     <li>Die kleinen Stapel ganz unten kommen als Nächstes.</li>
   </ul>
   <label><input type="checkbox" id="snd"> Töne</label>
+  <label><input type="checkbox" id="snw"> Schnee</label>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 4</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 5</span></div>
 </dialog>
 <dialog id="piece"><svg class="piece" id="pieceA" viewBox="0 0 100 100" aria-hidden="true"></svg><h2 id="pieceT"></h2><p id="pieceP"></p><div class="row"><button class="main-btn" data-close>Zurück zur Sammlung</button><button class="quiet" id="pieceGo">Noch einmal spielen</button></div></dialog>
 <dialog id="win"><svg class="piece" id="winA" viewBox="0 0 100 100" aria-hidden="true"></svg><h2 id="winT"></h2><p id="winP"></p><div class="row"><button class="main-btn" id="next"></button><button class="quiet" id="winMap">Sammlung</button></div></dialog>
@@ -90,6 +94,7 @@ label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}in
 <script>
 // Spielregeln ohne Darstellung. Läuft im Browser und in Node (Levelprüfung).
 const CORE = (() => {
+  const JOKER = 6; // bunter Stein, nimmt neben anderen Stapeln deren beste Farbe an
   const MARK = 8, CLEAR = 10; // so viele gleiche Steine oben verschwinden
   function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   const geoCache = new Map();
@@ -112,12 +117,13 @@ const CORE = (() => {
   }
   const streams = new WeakMap();
   function streamAt(L, i) {
-    let s = streams.get(L); if (!s) { s = { r: rng(L.seed), a: [] }; streams.set(L, s); }
-    while (s.a.length <= i) s.a.push(makeStack(s.r, L)); return s.a[i];
+    let s = streams.get(L); if (!s) { s = { r: rng(L.seed), a: [], j: rng(L.seed + 99) }; s.next = L.joker ? 3 + Math.floor(s.j() * 5) : Infinity; streams.set(L, s); }
+    while (s.a.length <= i) if (s.a.length === s.next) { s.a.push([JOKER, JOKER, JOKER]); s.next += L.joker + Math.floor(s.j() * 4); } else s.a.push(makeStack(s.r, L));
+    return s.a[i];
   }
   function start(L) {
     const g = geometry(L.cols), r = rng(L.seed + 7777), locks = [...(L.locks || [])];
-    const st = { cells: g.cells.map(() => []), frozen: g.cells.map(c => c.ch === 'F'), lock: g.cells.map(c => c.ch === 'L' ? locks.shift() : 0), pos: 3, tray: [0, 1, 2], total: 0, by: Array(L.colors).fill(0), moves: 0, pts: 0, sup: L.supply, marks: 0 };
+    const st = { cells: g.cells.map(() => []), frozen: g.cells.map(c => c.ch === 'F'), lock: g.cells.map(c => c.ch === 'L' ? locks.shift() : 0), pos: 3, tray: [0, 1, 2], total: 0, moves: 0, pts: 0, sup: L.supply, marks: 0 };
     g.cells.forEach((c, i) => { if (c.ch === 'P' || c.ch === 'F') {
       let s, n = 0; do s = makeStack(r, { colors: L.colors, mix: L.pmix, h: L.ph }).map(c => c + MARK); while (n++ < 40 && g.nb[i].some(k => st.cells[k].length && top(st.cells[k]) === top(s)));
       st.cells[i] = s; st.marks += s.length; } });
@@ -126,7 +132,7 @@ const CORE = (() => {
   const top = s => s[s.length - 1] & 7;
   function run(s) { let n = 0; const t = top(s); for (let i = s.length - 1; i >= 0 && (s[i] & 7) === t; i--) n++; return n; }
   function layers(s) { let n = 0; for (let i = 0; i < s.length; i++) if (i === 0 || (s[i] & 7) !== (s[i - 1] & 7)) n++; return n; }
-  const clone = st => ({ cells: st.cells.slice(), frozen: st.frozen.slice(), lock: st.lock.slice(), pos: st.pos, tray: st.tray.slice(), total: st.total, by: st.by.slice(), moves: st.moves, pts: st.pts, sup: st.sup, marks: st.marks });
+  const clone = st => ({ cells: st.cells.slice(), frozen: st.frozen.slice(), lock: st.lock.slice(), pos: st.pos, tray: st.tray.slice(), total: st.total, moves: st.moves, pts: st.pts, sup: st.sup, marks: st.marks });
   const canPlace = (st, i) => !st.cells[i].length && !st.lock[i];
   const trayStack = (L, st, t) => st.tray[t] < 0 ? null : streamAt(L, st.tray[t]);
   const won = (L, st) => st.marks === 0;
@@ -136,9 +142,19 @@ const CORE = (() => {
   // Legt einen Stapel und löst alles auf. ev sammelt die Schritte für die Animation.
   function place(L, st0, t, at, ev) {
     const g = geometry(L.cols), st = clone(st0);
-    st.cells[at] = streamAt(L, st.tray[t]); st.tray[t] = -1; st.moves++; st.sup--; let mult = 0;
+    st.cells[at] = streamAt(L, st.tray[t]); st.tray[t] = -1; st.moves++; st.sup--;
     if (st.tray.every(x => x < 0)) { st.tray = [st.pos, st.pos + 1, st.pos + 2]; st.pos += 3; }
-    let active = at;
+    return resolve(L, g, st, at, ev);
+  }
+  // Welche Farbe bringt dem Joker am meisten? Jede Nachbarfarbe wird einmal bis zum Ende durchgespielt.
+  function jokerColor(L, g, st, i) {
+    let best = -1, bv = -Infinity;
+    for (const c of new Set(g.nb[i].filter(k => st.cells[k].length && !st.frozen[k] && top(st.cells[k]) !== JOKER).map(k => top(st.cells[k])))) {
+      const t = clone(st); t.cells[i] = st.cells[i].map(() => c); const e = resolve(L, g, t, i), v = (st.marks - e.marks) * 1000 + value(L, e); if (v > bv) { bv = v; best = c; } }
+    return best;
+  }
+  function resolve(L, g, st, active, ev) {
+    let mult = 0;
     for (;;) {
       let best = null;
       for (let a = 0; a < st.cells.length; a++) {
@@ -156,8 +172,12 @@ const CORE = (() => {
         if (ev) ev.push({ k: 'move', from: best.from, to: best.to, n, c, tiles }); active = best.to; continue;
       }
       const i = st.cells.findIndex((s, k) => s.length >= CLEAR && !st.frozen[k] && run(s) >= CLEAR);
-      if (i < 0) break;
-      const s = st.cells[i], n = run(s), c = top(s); st.cells[i] = s.slice(0, s.length - n); st.total += n; st.by[c] += n; mult++; const marks = s.slice(s.length - n).filter(t => t & MARK).length; st.marks -= marks; const pts = points(n, mult), gain = mult > 1 ? 3 : 2; st.pts += pts; st.sup += gain; // Gold bringt Nachschub
+      if (i < 0) {
+        const j = st.cells.findIndex((s, k) => s.length && top(s) === JOKER && g.nb[k].some(q => st.cells[q].length && !st.frozen[q] && top(st.cells[q]) !== JOKER));
+        if (j < 0) break;
+        const c = jokerColor(L, g, st, j); st.cells[j] = st.cells[j].map(() => c); if (ev) ev.push({ k: 'joker', at: j, c }); active = j; continue;
+      }
+      const s = st.cells[i], n = run(s), c = top(s); st.cells[i] = s.slice(0, s.length - n); st.total += n; mult++; const marks = s.slice(s.length - n).filter(t => t & MARK).length; st.marks -= marks; const pts = points(n, mult), gain = mult > 1 ? 3 : 2; st.pts += pts; st.sup += gain; // Gold bringt Nachschub
       const thaw = g.nb[i].filter(k => st.frozen[k]); thaw.forEach(k => st.frozen[k] = false);
       const open = []; st.lock.forEach((v, k) => { if (v && st.total >= v) { st.lock[k] = 0; open.push(k); } });
       if (ev) ev.push({ k: 'clear', at: i, n, c, thaw, open, pts, mult, gain, marks }); active = i;
@@ -189,41 +209,41 @@ const CORE = (() => {
     }
     return { win: false, path: last.path };
   }
-  return { CLEAR, MARK, rng, geometry, streamAt, start, top, run, layers, clone, canPlace, trayStack, won, stuck, place, value, search };
+  return { CLEAR, MARK, JOKER, rng, geometry, streamAt, start, top, run, layers, clone, canPlace, trayStack, won, stuck, place, value, search };
 })();
 if (typeof module !== 'undefined') module.exports = CORE;
 
 const LEVELS = [
 {"cols":["ooo","oPPo","ooo"],"colors":3,"h":[3,5],"mix":[0.7,0.3,0],"pmix":[0.6,0.4,0],"ph":[4,5],"supply":12,"seed":1134,"par":10},
-{"cols":["oPo","oooo","PoP"],"colors":3,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.6,0.4,0],"ph":[3,5],"supply":10,"seed":2192,"par":10},
-{"cols":["oP","ooo","PooP","ooo","Po"],"colors":4,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.6,0.4,0],"ph":[3,5],"supply":9,"seed":3013,"par":13},
-{"cols":["oo","PoP","oooo","PoP","oo"],"colors":4,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":10,"seed":4189,"par":14},
-{"cols":["Po","ooo","P..P","ooo","oP"],"colors":4,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":15,"seed":5114,"par":19},
-{"cols":["oPo","oooo","Po.oP","oooo"],"colors":4,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":18,"seed":6067,"par":23},
-{"cols":["oP","oLo","PooP","oLo","Po"],"colors":4,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":15,"seed":7024,"locks":[20,40],"par":22},
-{"cols":["PoP","oooo","oPo","oooo","oo"],"colors":5,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":15,"seed":8084,"par":18},
-{"cols":["oLo","PooP","ooPoo","oooo","P.P"],"colors":4,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,6],"supply":13,"seed":9120,"locks":[20],"par":22},
-{"cols":["P.P","oooo","oPo","oooo","P.P"],"colors":5,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":15,"seed":10067,"par":23},
-{"cols":["LoP","oooo","PoL","oooo","PoL"],"colors":5,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":14,"seed":11002,"locks":[20,40,60],"par":20},
-{"cols":["Po","ooo","PooP","oPo","oo"],"colors":4,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0,0.5,0.5],"ph":[4,6],"supply":11,"seed":12017,"par":22},
-{"cols":["oo","PFo","oPoo","oFP","oo"],"colors":4,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":10,"seed":13022,"par":19},
-{"cols":["PoP","oooo","oo.oo","oFFo","ooo"],"colors":5,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":18,"seed":14062,"par":23},
-{"cols":["ooF","PooP","oLoLo","PooP","Foo"],"colors":5,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":15,"seed":15113,"locks":[20,50],"par":32},
-{"cols":["Foo","oPoo","oFo","ooPo","oo"],"colors":5,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":22,"seed":16020,"par":34},
-{"cols":["oPo","oF.o","PoooP","o.Fo","oPo"],"colors":5,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":19,"seed":17160,"par":31},
-{"cols":["oFo","PooP","oFo","PooP"],"colors":4,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0,0.5,0.5],"ph":[4,6],"supply":9,"seed":18019,"par":24},
-{"cols":["oPo","oooP","PoFoP","Pooo","oPo"],"colors":5,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":15,"seed":19030,"par":31},
-{"cols":["oP","o.o","PooP","oFo","PooP","o.o","Po"],"colors":5,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":16,"seed":20030,"par":27},
-{"cols":["LoL","PooP","oF.Fo","PooP","LoL"],"colors":5,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":23,"seed":21038,"locks":[20,40,60,80],"par":35},
-{"cols":["oPo","P..P","ooPoo","P..P","ooo"],"colors":5,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":20,"seed":22065,"par":34},
-{"cols":["PoP","oFFo","ooooo","oLLo","PoP"],"colors":5,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0,0.5,0.5],"ph":[4,6],"supply":11,"seed":23049,"locks":[30,60],"par":20},
-{"cols":["oPo","PooP","ooFoo","PooP","oPo"],"colors":6,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":15,"seed":24078,"par":31},
-{"cols":["oFo","PooP","oo.oo","PooP","oLo"],"colors":5,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0,0.5,0.5],"ph":[4,6],"supply":16,"seed":25046,"locks":[40],"par":36},
-{"cols":["PooP","oFo","oPPo","oFo","PooP"],"colors":6,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":18,"seed":26169,"par":33},
-{"cols":["Poo","PooP","oFLFo","PooP","ooP"],"colors":5,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[4,6],"supply":14,"seed":27056,"locks":[50],"par":32},
-{"cols":["oP","ooo","PF.o","oo.oo","o.FP","ooo","Po"],"colors":6,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":20,"seed":28001,"par":34},
-{"cols":["oLo","FooF","oPoPo","FooF","oLo"],"colors":6,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.1,0.7,0.2],"ph":[4,6],"supply":17,"seed":29074,"locks":[40,80],"par":29},
-{"cols":["PoF","PooP","oLoLo","PooP","FoP"],"colors":6,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[4,6],"supply":24,"seed":30095,"locks":[30,70],"par":44}
+{"cols":["oPo","oooo","PoP"],"colors":3,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.6,0.4,0],"ph":[3,5],"supply":10,"seed":2086,"joker":8,"par":9},
+{"cols":["oP","ooo","PooP","ooo","Po"],"colors":4,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.6,0.4,0],"ph":[3,5],"supply":14,"seed":3039,"joker":8,"par":19},
+{"cols":["oo","PoP","oooo","PoP","oo"],"colors":4,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":12,"seed":4076,"joker":8,"par":14},
+{"cols":["Po","ooo","P..P","ooo","oP"],"colors":4,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":12,"seed":5012,"joker":8,"par":14},
+{"cols":["oPo","oooo","Po.oP","oooo"],"colors":4,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":19,"seed":6194,"joker":8,"par":23},
+{"cols":["oP","oLo","PooP","oLo","Po"],"colors":4,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":15,"seed":7024,"joker":8,"locks":[20,40],"par":22},
+{"cols":["PoP","oooo","oPo","oooo","oo"],"colors":5,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":14,"seed":8204,"joker":8,"par":15},
+{"cols":["oLo","PooP","ooPoo","oooo","P.P"],"colors":4,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,6],"supply":14,"seed":9121,"joker":8,"locks":[20],"par":21},
+{"cols":["P.P","oooo","oPo","oooo","P.P"],"colors":5,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":19,"seed":10169,"joker":8,"par":28},
+{"cols":["LoP","oooo","PoL","oooo","PoL"],"colors":5,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":13,"seed":11013,"joker":8,"locks":[20,40,60],"par":19},
+{"cols":["Po","ooo","PooP","oPo","oo"],"colors":4,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0,0.5,0.5],"ph":[4,6],"supply":15,"seed":12004,"joker":10,"par":22},
+{"cols":["oo","PFo","oPoo","oFP","oo"],"colors":4,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":8,"seed":13013,"joker":10,"par":16},
+{"cols":["PoP","oooo","oo.oo","oFFo","ooo"],"colors":5,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":17,"seed":14139,"joker":10,"par":22},
+{"cols":["ooF","PooP","oLoLo","PooP","Foo"],"colors":5,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":17,"seed":15004,"joker":10,"locks":[20,50],"par":26},
+{"cols":["Foo","oPoo","oFo","ooPo","oo"],"colors":5,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":19,"seed":16043,"joker":10,"par":22},
+{"cols":["oPo","oF.o","PoooP","o.Fo","oPo"],"colors":5,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":17,"seed":17076,"joker":10,"par":31},
+{"cols":["oFo","PooP","oFo","PooP"],"colors":4,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0,0.5,0.5],"ph":[4,6],"supply":7,"seed":18024,"joker":10,"par":22},
+{"cols":["oPo","oooP","PoFoP","Pooo","oPo"],"colors":5,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":20,"seed":19041,"joker":10,"par":34},
+{"cols":["oP","o.o","PooP","oFo","PooP","o.o","Po"],"colors":5,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":15,"seed":20013,"joker":10,"par":31},
+{"cols":["LoL","PooP","oF.Fo","PooP","LoL"],"colors":5,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":17,"seed":21006,"joker":10,"locks":[20,40,60,80],"par":25},
+{"cols":["oPo","P..P","ooPoo","P..P","ooo"],"colors":5,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":18,"seed":22005,"joker":10,"par":29},
+{"cols":["PoP","oFFo","ooooo","oLLo","PoP"],"colors":5,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0,0.5,0.5],"ph":[4,6],"supply":15,"seed":23020,"joker":10,"locks":[30,60],"par":30},
+{"cols":["oPo","PooP","ooFoo","PooP","oPo"],"colors":6,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":17,"seed":24086,"joker":10,"par":28},
+{"cols":["oFo","PooP","oo.oo","PooP","oLo"],"colors":5,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0,0.5,0.5],"ph":[4,6],"supply":19,"seed":25051,"joker":10,"locks":[40],"par":32},
+{"cols":["PooP","oFo","oPPo","oFo","PooP"],"colors":6,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":12,"seed":26135,"joker":10,"par":26},
+{"cols":["Poo","PooP","oFLFo","PooP","ooP"],"colors":5,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[4,6],"supply":14,"seed":27033,"joker":10,"locks":[50],"par":31},
+{"cols":["oP","ooo","PF.o","oo.oo","o.FP","ooo","Po"],"colors":6,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[3,5],"supply":28,"seed":28047,"joker":10,"par":40},
+{"cols":["oLo","FooF","oPoPo","FooF","oLo"],"colors":6,"h":[3,5],"mix":[0.45,0.55,0],"pmix":[0.1,0.7,0.2],"ph":[4,6],"supply":13,"seed":29096,"joker":10,"locks":[40,80],"par":31},
+{"cols":["PoF","PooP","oLoLo","PooP","FoP"],"colors":6,"h":[3,5],"mix":[0.25,0.55,0.2],"pmix":[0.1,0.7,0.2],"ph":[4,6],"supply":21,"seed":30092,"joker":10,"locks":[30,70],"par":41}
 ];
 if (typeof module !== "undefined") module.exports = LEVELS;
 
@@ -265,6 +285,40 @@ const SCHMUCK = (() => {
   return { art, name, NAME };
 })();
 
+// Leiser Schneefall auf eigener Ebene. Bleibt auf Stapeln liegen und rutscht ab, sobald sich ein Stapel bewegt.
+// Die Ebene läuft getrennt vom Spielfeld mit halber Bildrate, damit Tippen und Legen nicht warten müssen.
+const SCHNEE = (() => {
+  const c = document.querySelector('#snow'), g = c.getContext('2d'); let W = 0, H = 0, on = false, flakes = [], bits = [], last = 0, drawn = 0, slow = 0, want = 46, raf = 0, spr = [], hooks = {};
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const r of [1.6, 2.4, 3.4]) { const k = document.createElement('canvas'); k.width = k.height = 16; const q = k.getContext('2d'), f = q.createRadialGradient(8, 8, 0, 8, 8, r * 1.7); f.addColorStop(0, '#fff'); f.addColorStop(.45, 'rgba(255,255,255,.85)'); f.addColorStop(1, 'rgba(255,255,255,0)'); q.fillStyle = f; q.fillRect(0, 0, 16, 16); spr.push(k); }
+  const size = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+  function make(top) { const z = Math.floor(Math.random() * 3); return { x: Math.random() * W, y: top ? -10 : Math.random() * H, z, v: 16 + z * 10 + Math.random() * 10, a: Math.random() * 7, w: 6 + Math.random() * 12, o: .35 + z * .2, to: null }; }
+  function aim(f) { const t = hooks.targets && Math.random() < .42 ? hooks.targets() : null; if (t) { f.to = t; f.x = t.x; } return f; }
+  function frame(now) {
+    raf = requestAnimationFrame(frame); const gap = now - last; last = now;
+    slow = slow * .97 + (gap > 26 && gap < 200 ? .03 : 0); if (slow > .5 && want > 16) { want -= 10; slow = 0; } // langsames Gerät: weniger Flocken
+    if (now - drawn < (hooks.busy && hooks.busy() ? 48 : 30)) return; // beim Ziehen und Wandern hat das Spielfeld Vorrang
+    const dt = Math.min(.06, (now - drawn) / 1000); drawn = now; g.clearRect(0, 0, W, H);
+    if (flakes.length < want && Math.random() < .5) flakes.push(aim(make(true)));
+    flakes = flakes.filter(f => { f.y += f.v * dt; f.a += dt * .8; const x = f.x + Math.sin(f.a) * f.w * (f.to ? Math.min(1, Math.max(0, f.to.y - f.y) / 120) : 1);
+      if (f.to && f.y >= f.to.y) { hooks.land(f.to); return false; } if (f.y > H + 8) return false;
+      g.globalAlpha = f.o; g.drawImage(spr[f.z], x - 8, f.y - 8); return true; });
+    bits = bits.filter(b => { b.t += dt; if (b.t > b.len) return false; b.vy += 520 * dt; b.x += b.vx * dt; b.y += b.vy * dt; g.globalAlpha = Math.min(1, 2.2 * (1 - b.t / b.len)); g.fillStyle = b.c; g.beginPath(); g.ellipse(b.x, b.y, b.r, b.r * .75, 0, 0, 7); g.fill(); return true; });
+    g.globalAlpha = 1;
+  }
+  // Schnee rutscht vom Stapel: Klümpchen über die Kante, dazu etwas Pulver
+  function shed(x, y, R, level) { if (!on) return; const k = Math.round(6 + level * 16); for (let i = 0; i < k; i++) { const a = Math.random() * Math.PI * 2, big = i < k * .45; bits.push({ x: x + Math.cos(a) * R * .75, y: y + Math.sin(a) * R * .5, vx: Math.cos(a) * R * (.5 + Math.random() * .9), vy: -R * (.1 + Math.random() * .7), r: big ? R * (.04 + Math.random() * .06) * (.6 + level * .6) : 1 + Math.random() * 1.2, c: Math.random() < .3 ? '#cfdcea' : '#fff', t: 0, len: .45 + Math.random() * .4 }); } }
+  function set(v) { v = v && !calm; if (v === on) return; on = v; cancelAnimationFrame(raf); if (on) { size(); flakes = [...Array(want)].map(() => make(false)); bits = []; last = drawn = performance.now(); raf = requestAnimationFrame(frame); } else { flakes = []; bits = []; g.clearRect(0, 0, W, H); } }
+  // Fallende Flocken, deren Stapel nicht mehr da ist, fallen einfach weiter
+  function forget() { flakes.forEach(f => f.to = null); }
+  // Schneehauben in sechs Höhen, einmal vorgezeichnet; die Mitte mit der Zahl bleibt frei
+  function caps(R, K, D) { const out = []; for (let l = 1; l <= 6; l++) { const k = document.createElement('canvas'), w = R * 2.2; k.width = k.height = Math.ceil(w * D); const q = k.getContext('2d'); q.scale(D, D); let s = 11; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647; const p = []; const edge = a => { const m = ((a % 60) + 60) % 60 - 30; return R * .9 * Math.cos(Math.PI / 6) / Math.cos(m * Math.PI / 180); };
+      for (let i = 0; i < 46; i++) { const back = i < 32, a = back ? 188 + i * 5.3 : 18 + (i - 32) * 10.4, big = (back ? .035 + l * .019 : l * .011) * (.7 + rnd() * .6), e = edge(a) * (.93 - rnd() * .02 * l); if (rnd() > (back ? .5 + l * .1 : l * .16)) continue; const t = a * Math.PI / 180; p.push([w / 2 + e * Math.cos(t), w / 2 + e * K * Math.sin(t), big * R]); }
+      for (const [c, dy] of [['#9db3c9', .035], ['#f7fbff', 0]]) { q.fillStyle = c; for (const [x, y, r] of p) { q.beginPath(); q.ellipse(x, y + R * dy, r * 1.35, r, 0, 0, 7); q.fill(); } } out.push(k); } return out; }
+  addEventListener('resize', () => { if (on) size(); });
+  return { set, shed, caps, forget, hooks, get on() { return on; }, get count() { return flakes.length; } };
+})();
+
 </script>
 <script>
 'use strict';
@@ -276,7 +330,7 @@ const UNDOS = 3, HINTS = 2;
 // ---------- Spielstand ----------
 const KEY = 'annelies-atelier-2'; let save = { done: {}, sound: true, sym: false, game: null };
 try { save = Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
-if (save.game && save.game.v !== 4) save.game = null; // Level sind neu, die Sammlung bleibt
+if (save.game && save.game.v !== 5) save.game = null; // Level sind neu, die Sammlung bleibt
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isOpen = n => { let m = 0; for (const k in save.done) m = Math.max(m, +k); return n <= m + 2 || save.done[n]; };
@@ -304,15 +358,15 @@ $('#comb').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key ===
 function pick(k) { if (!save.done[k]) return openLevel(k); $('#pieceA').innerHTML = SCHMUCK.art(k); $('#pieceT').textContent = SCHMUCK.name(k); $('#pieceP').textContent = `Aus Level ${k}, mit ${save.done[k]} Stapeln geschafft.`; $('#pieceGo').onclick = () => { $('#piece').close(); openLevel(k); }; $('#piece').showModal(); }
 // ---------- Spielzustand ----------
 const cv = $('#c'), ctx = cv.getContext('2d');
-let n = 0, L, G, st, moves = [], hist = [], view, busy = false, speed = 1, drag = null, sel = -1, cur = -1, hintAt = null, fly = [], sparks = [], pops = [], undos = UNDOS, hints = HINTS, clearing = null, land = null, token = 0;
+let n = 0, L, G, st, moves = [], hist = [], view, busy = false, speed = 1, drag = null, sel = -1, cur = -1, hintAt = null, fly = [], sparks = [], pops = [], undos = UNDOS, hints = HINTS, clearing = null, land = null, token = 0, token0 = 0;
 function openLevel(k) { const g = save.game && save.game.n === k ? save.game : { m: [] }; note(0, .0002, .05); $('#map').hidden = true; $('#game').hidden = false; begin(k, g.m, g.u, g.h); cv.focus({ preventScroll: true }); }
-const keep = () => { save.game = { v: 4, n, m: moves, u: undos, h: hints }; };
+const keep = () => { save.game = { v: 5, n, m: moves, u: undos, h: hints }; };
 function begin(k, replay = [], u = UNDOS, h = HINTS) {
   undos = u; hints = h;
   token++; n = k; L = LEVELS[k - 1]; G = C.geometry(L.cols); st = C.start(L); moves = []; hist = [];
   for (const [t, i] of replay) { if (!st || st.tray[t] < 0 || !C.canPlace(st, i)) break; hist.push(st); st = C.place(L, st, t, i); moves.push([t, i]); }
   if (C.won(L, st)) { st = C.start(L); moves = []; hist = []; }
-  keep(); store(); calmDown(); resize(); hud(); if (C.stuck(L, st)) lost();
+  token0++; lay = st.cells.map(s => s.length ? .15 + Math.random() * .4 : 0); layT = [0, 0, 0]; keep(); store(); calmDown(); resize(); hud(); if (C.stuck(L, st)) lost();
 }
 function calmDown() { busy = false; speed = 1; fly = []; sparks = []; pops = []; clearing = null; land = null; drag = null; sel = -1; hintAt = null; view = C.clone(st); view.cells = view.cells.slice(); dirty(); }
 function hud(v = st) {
@@ -320,6 +374,7 @@ function hud(v = st) {
   h += `<span class="goal sup ${v.sup <= 3 ? 'low' : ''}">Vorrat ${v.sup}</span><span class="goal pts">${v.pts} Punkte</span>`;
   $('#goals').innerHTML = h; $('#undo').disabled = !hist.length || !undos; $('#undo').textContent = `Zug zurück (${undos})`; $('#hint').disabled = !hints; $('#hint').textContent = `Tipp (${hints})`; $('#again').disabled = !hist.length;
   let s = TIPS[n] && st.moves < 4 ? TIPS[n] : ''; if (n === 1 && st.moves === 1) s = 'Leg gleiche Farben nebeneinander, dann wandern sie zusammen.'; if (n === 1 && st.moves > 1 && st.moves < 5) s = 'Ab zehn gleichen Steinen wird der Stapel zu Gold. Daraus entsteht dein Schmuck.';
+  if (!s && n <= 5 && st.tray.some(t => t >= 0 && C.top(C.streamAt(L, t)) === C.JOKER)) s = 'Der bunte Joker nimmt die Farbe an, die am meisten bringt.';
   $('#say').textContent = s;
 }
 // ---------- Maße und Zeichnen ----------
@@ -330,7 +385,7 @@ function resize() {
   // Höhe: Feld + Luft für hohe Stapel + Ablage + Vorschau
   R = Math.min((W - 28) / Math.max(bw, 7.6), (H - topY - bottom) / (bh + 1.0 + 3.7), 74); TR = R;
   const used = (bh + 4.7) * R, y0 = topY + Math.max(0, (H - topY - bottom - used) / 2);
-  OX = W / 2; OY = y0 + R * (1.0 + bh / 2); TY = y0 + R * (1.0 + bh + 1.75); orderC = G.cells.map((_, i) => i).sort((a, b) => cy(a) - cy(b)); boardK = ''; sprites(); dirty();
+  OX = W / 2; OY = y0 + R * (1.0 + bh / 2); TY = y0 + R * (1.0 + bh + 1.75); caps = SCHNEE.caps(R, K, D); SCHNEE.forget(); orderC = G.cells.map((_, i) => i).sort((a, b) => cy(a) - cy(b)); boardK = ''; sprites(); dirty();
 }
 const cx = i => OX + G.cells[i].x * R, cy = i => OY + G.cells[i].y * R * K;
 const tx = t => OX + (t - 1) * R * 2.5;
@@ -340,13 +395,13 @@ function shade(hex, f) { const v = parseInt(hex.slice(1), 16), a = [v >> 16, v >
 const th = () => R * .17;
 function glyph(c, i, x, y, r) { c.save(); c.translate(x, y); c.scale(1, K); c.strokeStyle = 'rgba(20,16,12,.55)'; c.lineWidth = r * .16; c.lineCap = 'round'; c.beginPath(); // je Farbe ein Zeichen
   if (i === 0) c.arc(0, 0, r, 0, 7); else if (i === 1) { c.moveTo(-r, 0); c.lineTo(r, 0); } else if (i === 2) { c.moveTo(-r, 0); c.lineTo(r, 0); c.moveTo(0, -r); c.lineTo(0, r); } else if (i === 3) { c.moveTo(0, -r); c.lineTo(r, r * .8); c.lineTo(-r, r * .8); c.closePath(); } else if (i === 4) { c.moveTo(-r, -r * .5); c.lineTo(r, -r * .5); c.moveTo(-r, r * .5); c.lineTo(r, r * .5); } else c.rect(-r * .8, -r * .8, r * 1.6, r * 1.6); c.stroke(); c.restore(); }
-function sprites() { spr = {}; for (const mark of [false, true]) [...COL, GOLD].forEach((col, i) => { const c = document.createElement('canvas'), w = R * 2.1, h = R * 2.1; c.width = Math.ceil(w * D); c.height = Math.ceil(h * D); const g = c.getContext('2d'); g.scale(D, D); const x = w / 2, y = h / 2, r = R * .9, t = th();
+function sprites() { spr = {}; for (const mark of [false, true]) [...COL, '#f4eefc', GOLD].forEach((col, i) => { if (mark && i > 5) return; const c = document.createElement('canvas'), w = R * 2.1, h = R * 2.1; c.width = Math.ceil(w * D); c.height = Math.ceil(h * D); const g = c.getContext('2d'); g.scale(D, D); const x = w / 2, y = h / 2, r = R * .9, t = th();
   const side = g.createLinearGradient(x - r, 0, x + r, 0); [[0, -.3], [.25, -.3], [.25, -.44], [.75, -.44], [.75, -.58], [1, -.58]].forEach(([p, f]) => side.addColorStop(p, shade(col, f))); g.fillStyle = side;
   for (let k = t; k > 0; k -= .5) { hexPath(g, x, y + k, r); g.fill(); }
   g.save(); hexPath(g, x, y, r); g.clip(); g.fillStyle = col; g.fillRect(0, 0, w, h);
   if (i === 5) { const q = g.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r * 1.1); q.addColorStop(0, '#fffdf8'); q.addColorStop(.6, col); q.addColorStop(1, '#cdbfae'); g.fillStyle = q; g.fillRect(0, 0, w, h); } // Perle bleibt glatt
   else { const v = (q, k) => [x + q * Math.cos(k * Math.PI / 3), y + q * K * Math.sin(k * Math.PI / 3)], f = [-.2, -.3, -.12, .16, .34, .06];
-    for (let k = 0; k < 6; k++) { g.beginPath(); [v(r * 1.02, k), v(r * 1.02, k + 1), v(r * .66, k + 1), v(r * .66, k)].forEach((p, j) => j ? g.lineTo(...p) : g.moveTo(...p)); g.closePath(); g.fillStyle = shade(col, f[k]); g.fill(); }
+    for (let k = 0; k < 6; k++) { g.beginPath(); [v(r * 1.02, k), v(r * 1.02, k + 1), v(r * .66, k + 1), v(r * .66, k)].forEach((p, j) => j ? g.lineTo(...p) : g.moveTo(...p)); g.closePath(); g.fillStyle = i === 6 ? shade(COL[[1, 4, 5, 0, 3, 2][k]], .08) : shade(col, f[k]); g.fill(); }
     const m = g.createLinearGradient(x - r * .5, y - r * .5, x + r * .4, y + r * .5); m.addColorStop(0, shade(col, .3)); m.addColorStop(.5, shade(col, .05)); m.addColorStop(1, shade(col, -.06)); hexPath(g, x, y, r * .67, K, .04); g.fillStyle = m; g.fill(); }
   g.restore(); g.strokeStyle = shade(col, .5); g.globalAlpha = .5; g.lineWidth = Math.max(1, R * .02); hexPath(g, x, y, r * .975); g.stroke(); g.globalAlpha = 1;
   if (mark && i < 6) { g.lineJoin = 'round'; g.strokeStyle = '#7a5a20'; g.lineWidth = R * .105; hexPath(g, x, y, r * .945); g.stroke(); g.strokeStyle = '#f0cf80'; g.lineWidth = R * .07; g.stroke(); // Goldrand oben, Goldkante an der Seite
@@ -377,45 +432,60 @@ function draw() {
     if (hintAt && hintAt.i === i) { ctx.strokeStyle = GOLD; ctx.lineWidth = 3; ctx.globalAlpha = calm ? 1 : .6 + .4 * Math.sin(now / 260); ctx.stroke(); ctx.globalAlpha = 1; }
     if (view.lock[i]) lockArt(x, y, Math.max(1, view.lock[i] - view.total)); }
   for (const i of order) { const s = view.cells[i], x = cx(i), y = cy(i) + (land && land.i === i ? land.dy : 0);
-    if (clearing && clearing.i === i) { s.slice(0, clearing.base).forEach((c, k) => tile(c, x, y - lift(k, clearing.len))); for (let k = 0; k < clearing.n; k++) { const p = clearing.p * (clearing.n + 5) - (clearing.n - 1 - k), q = Math.max(0, Math.min(1, p / 5)); if (q >= 1) continue; const tx0 = x + (W / 2 - x) * q * q, ty0 = y - lift(clearing.base + k, clearing.len); ctx.globalAlpha = 1 - q * q; tile(p > -4 ? 6 : clearing.tiles[k], tx0, ty0 + (36 - ty0) * q * q, 1 - .7 * q); ctx.globalAlpha = 1; } continue; }
-    if (s.length) { stack(s, x, y); if (view.frozen[i]) clasp(x, topY(y, s.length));
+    if (clearing && clearing.i === i) { s.slice(0, clearing.base).forEach((c, k) => tile(c, x, y - lift(k, clearing.len))); for (let k = 0; k < clearing.n; k++) { const p = clearing.p * (clearing.n + 5) - (clearing.n - 1 - k), q = Math.max(0, Math.min(1, p / 5)); if (q >= 1) continue; const tx0 = x + (W / 2 - x) * q * q, ty0 = y - lift(clearing.base + k, clearing.len); ctx.globalAlpha = 1 - q * q; tile(p > -4 ? 7 : clearing.tiles[k], tx0, ty0 + (36 - ty0) * q * q, 1 - .7 * q); ctx.globalAlpha = 1; } continue; }
+    if (s.length) { stack(s, x, y); cap(lay[i], x, topY(y, s.length)); if (view.frozen[i]) clasp(x, topY(y, s.length));
       if (aim >= 0 && hs && G.nb[aim].includes(i) && !view.frozen[i] && C.top(s) === C.top(hs)) { hexPath(ctx, x, topY(y, s.length), R * .86); ctx.strokeStyle = '#fff6dc'; ctx.lineWidth = 3; ctx.stroke(); } } }
   for (const f of fly) { const t = f.p; if (t <= 0 || t >= 1) continue; const x = f.x0 + (f.x1 - f.x0) * t, y = f.y0 + (f.y1 - f.y0) * t - Math.sin(Math.PI * t) * R * .75, a = Math.atan2(f.y1 - f.y0, f.x1 - f.x0); ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.scale(Math.max(.12, Math.abs(Math.cos(Math.PI * t))), 1); ctx.rotate(-a); tile(f.c, 0, 0); ctx.restore(); }
   // Ablage und Vorschau
-  for (let t = 0; t < 3; t++) { const x = tx(t); hexPath(ctx, x, TY, R * .93); ctx.strokeStyle = sel === t || hintAt && hintAt.t === t ? GOLD : '#35312d'; ctx.lineWidth = sel === t || drag && drag.t === t || hintAt && hintAt.t === t ? 3 : 1.5; ctx.stroke(); const s = C.trayStack(L, st, t); if (s && !(drag && drag.t === t && drag.moved)) stack(s, x, TY - (sel === t || drag && drag.t === t ? R * .18 : 0)); }
+  for (let t = 0; t < 3; t++) { const x = tx(t); hexPath(ctx, x, TY, R * .93); ctx.strokeStyle = sel === t || hintAt && hintAt.t === t ? GOLD : '#35312d'; ctx.lineWidth = sel === t || drag && drag.t === t || hintAt && hintAt.t === t ? 3 : 1.5; ctx.stroke(); const s = C.trayStack(L, st, t); if (s && !(drag && drag.t === t && drag.moved)) { const q = TY - (sel === t || drag && drag.t === t ? R * .18 : 0); stack(s, x, q); cap(layT[t], x, topY(q, s.length)); } }
   for (let t = 0; t < 3; t++) { const s = C.streamAt(L, st.pos + t), k = .46; ctx.globalAlpha = .85; if (st.pos + t < st.moves + st.sup) s.forEach((c, i) => tile(c, tx(t), TY + R * 1.68 - lift(i, s.length) * k * 1.3, k)); ctx.globalAlpha = 1; }
   if (drag && drag.moved) stack(C.trayStack(L, st, drag.t), drag.x, drag.y);
   sparks = sparks.filter(s => now - s.t0 < s.len); for (const s of sparks) { const t = (now - s.t0) / s.len; ctx.globalAlpha = (1 - t) * .9; ctx.fillStyle = s.c; ctx.save(); ctx.translate(s.x + s.vx * t, s.y + s.vy * t + 46 * t * t); ctx.rotate(s.a + t * 4); ctx.fillRect(-s.r, -s.r / 2, s.r * 2, s.r * Math.abs(Math.cos(t * 9 + s.a))); ctx.restore(); } ctx.globalAlpha = 1;
   pops = pops.filter(p => now - p.t0 < 1500); for (const p of pops) { const t = (now - p.t0) / 1500; ctx.globalAlpha = Math.min(1, 3 * (1 - t)); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#161514'; ctx.lineWidth = R * .16; const y = p.y - R * .7 * (1 - (1 - t) ** 3);
     [[p.a, .62, '#f3dc9c', 0], [p.b, .3, '#efe8db', .5]].forEach(([w, z, c, d]) => { ctx.font = `600 ${R * z}px Futura,"Century Gothic","Avenir Next",sans-serif`; ctx.strokeText(w, p.x, y + R * d); ctx.fillStyle = c; ctx.fillText(w, p.x, y + R * d); }); } ctx.globalAlpha = 1;
 }
+// ---------- Schnee ----------
+let lay = [], layT = [0, 0, 0], caps = [];
+const cap = (v, x, y) => { if (v > .12 && caps.length && SCHNEE.on) { const w = R * 2.2; ctx.drawImage(caps[Math.min(5, Math.floor(v * 6))], x - w / 2, y - w / 2, w, w); } };
+function shake(i) { if (lay[i] > .05) SCHNEE.shed(cx(i), topY(cy(i), Math.max(1, view.cells[i].length)), R, lay[i]); lay[i] = 0; }
+function shakeT(t) { if (layT[t] > .05) SCHNEE.shed(tx(t), TY - R * .4, R, layT[t]); layT[t] = 0; }
+SCHNEE.hooks.targets = () => { if ($('#game').hidden || !L || !R) return null; const o = []; view.cells.forEach((s, i) => { if (s.length && lay[i] < 1) o.push({ i, y: topY(cy(i), s.length) - R * .1 }); }); st.tray.forEach((k, t) => { if (k >= 0 && layT[t] < 1) o.push({ t, y: TY - R * .45 }); }); if (!o.length) return null;
+  const q = o[Math.floor(Math.random() * o.length)]; q.x = (q.i >= 0 ? cx(q.i) : tx(q.t)) + (Math.random() - .5) * R; q.k = token0; return q; };
+SCHNEE.hooks.busy = () => busy || !!drag;
+SCHNEE.hooks.land = q => { if (q.k !== token0 || $('#game').hidden) return; if (q.i >= 0) { if (!view.cells[q.i].length) return; lay[q.i] = Math.min(1, (lay[q.i] || 0) + .14); } else { if (st.tray[q.t] < 0) return; layT[q.t] = Math.min(1, layT[q.t] + .14); } dirty(); };
+const season = () => { const d = new Date(), m = d.getMonth(); return m === 11 || m === 0 && d.getDate() <= 6; }, snowOn = () => save.snow === undefined ? season() : save.snow;
 // ---------- Ablauf eines Zuges ----------
 function tween(ms, fn) { const my = token; let p = 0, last = performance.now(); return new Promise(res => { const f = now => { if (my !== token) { tick.delete(f); return; } p = Math.min(1, p + Math.max(0, now - last) * speed / (calm ? ms * .4 : ms)); last = now; fn(p); if (p >= 1) { tick.delete(f); res(); } }; tick.add(f); dirty(); }); }
 const over = () => C.won(L, st) || C.stuck(L, st);
 // Wer weiterspielt, während noch etwas wandert, sieht sofort das Ergebnis des vorigen Zugs.
-function settle() { if (!busy) return; token++; fly = []; clearing = null; land = null; busy = false; speed = 1; view = C.clone(st); }
+function settle() { if (!busy) return; token++; st.cells.forEach((s, i) => { if (s !== view.cells[i]) shake(i); }); fly = []; clearing = null; land = null; busy = false; speed = 1; view = C.clone(st); }
 async function play(t, i, fromDrag) {
-  if (over() || !C.canPlace(st, i) || st.tray[t] < 0) return; settle(); busy = true; hintAt = null; sel = -1; view.sup--; const ev = [], s = C.trayStack(L, st, t);
+  if (over() || !C.canPlace(st, i) || st.tray[t] < 0) return; settle(); shakeT(t); lay[i] = 0; busy = true; hintAt = null; sel = -1; view.sup--; const ev = [], s = C.trayStack(L, st, t);
   view.cells[i] = s; hist.push(st); st = C.place(L, st, t, i, ev); moves.push([t, i]); keep();
   const isWon = C.won(L, st); if (isWon) { save.done[n] = Math.min(save.done[n] || 1e9, st.moves); save.game = null; } store(); hud(view);
   note(0, .09, .35); await tween(70, p => { land = { i, dy: -R * .3 * (1 - p) * (1 - p) }; }); land = null;
-  for (const e of ev) { if (e.k === 'move') await flip(e); else await gild(e); }
+  for (const e of ev) { if (e.k === 'move') await flip(e); else if (e.k === 'joker') await turn(e); else await gild(e); }
   view = C.clone(st); busy = false; speed = 1; hud(); dirty(); if (isWon) { const my = token; setTimeout(() => { if (my === token && !$('#game').hidden) won(); }, calm ? 150 : 450); } else if (C.stuck(L, st)) lost();
 }
 async function flip(e) {
+  shake(e.from); shake(e.to);
   const A = view.cells[e.from], B = view.cells[e.to], stag = Math.min(22, 130 / e.n), dur = 150, total = dur + stag * (e.n - 1), played = new Set();
   fly = [...Array(e.n)].map((_, k) => ({ c: e.tiles[k], p: 0, x0: cx(e.from), y0: cy(e.from) - lift(A.length - 1 - k, A.length), x1: cx(e.to), y1: cy(e.to) - lift(B.length + k, B.length + k + 1) }));
   await tween(total, p => { let gone = 0, here = 0; fly.forEach((f, k) => { f.p = (p * total - k * stag) / dur; if (f.p > 0) gone++; if (f.p >= .999) { here++; if (!played.has(k)) { played.add(k); note(Math.min(12, B.length + k - 1), .055, .3); } } });
     view.cells[e.from] = A.slice(0, A.length - gone); view.cells[e.to] = B.concat(e.tiles.slice(0, here)); }); fly = [];
 }
+async function turn(e) { shake(e.at); const x = cx(e.at), y = topY(cy(e.at), view.cells[e.at].length), now = performance.now(); [4, 7, 9].forEach((k, q) => note(k, .05, .4, q * .04));
+  if (!calm) for (let k = 0; k < 14; k++) { const a = Math.random() * 7, v = R * (.6 + Math.random()); sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .7 - R * .3, a, r: 1.5 + Math.random() * R * .05, c: COL[k % 6], t0: now, len: 500 }); }
+  await tween(110, p => { if (p > .5) view.cells[e.at] = view.cells[e.at].map(() => e.c); }); }
 async function gild(e) {
+  shake(e.at);
   const s = view.cells[e.at], x = cx(e.at), y = cy(e.at); clearing = { i: e.at, base: s.length - e.n, n: e.n, len: s.length, tiles: s.slice(s.length - e.n), p: 0 };
   [2, 5, 7, 9].forEach((k, q) => note(k, .07, 1.1, q * .07)); const now = performance.now();
   if (!calm) for (let k = 0; k < 26; k++) { const a = Math.random() * 7, v = R * (.6 + Math.random() * 1.6); sparks.push({ x, y: topY(y, s.length), vx: Math.cos(a) * v, vy: Math.sin(a) * v * .7 - R * .5, a, r: 1.5 + Math.random() * R * .06, c: Math.random() < .4 ? '#f3dc9c' : GOLD, t0: now, len: 700 + Math.random() * 600 }); }
   pops.push({ x, y, t0: now, a: '+' + e.pts, b: (e.mult > 1 ? `×${e.mult}, ` : '') + `Vorrat +${e.gain}` });
-  await tween(300, p => { clearing.p = p; }); clearing = null; view.cells[e.at] = s.slice(0, s.length - e.n); view.marks -= e.marks; view.pts += e.pts; view.sup += e.gain; view.total += e.n; view.by[e.c] += e.n; e.thaw.forEach(k => view.frozen[k] = false); e.open.forEach(k => view.lock[k] = 0); hud(view);
+  await tween(300, p => { clearing.p = p; }); clearing = null; view.cells[e.at] = s.slice(0, s.length - e.n); view.marks -= e.marks; view.pts += e.pts; view.sup += e.gain; view.total += e.n; e.thaw.forEach(k => view.frozen[k] = false); e.open.forEach(k => view.lock[k] = 0); hud(view);
 }
-function undo() { if (!hist.length || !undos) return; token++; undos--; st = hist.pop(); moves.pop(); keep(); store(); calmDown(); hud(); note(1, .05, .2); }
+function undo() { if (!hist.length || !undos) return; token++; undos--; st = hist.pop(); moves.pop(); st.cells.forEach((s, i) => { if (s !== view.cells[i]) shake(i); }); layT = [0, 0, 0]; keep(); store(); calmDown(); hud(); note(1, .05, .2); }
 function won() { [0, 2, 4, 5, 7, 9].forEach((k, i) => note(k, .08, 1.6, i * .1)); const m = st.moves; $('#winT').textContent = SCHMUCK.name(n); $('#winA').innerHTML = SCHMUCK.art(n);
   $('#winP').textContent = `Fertig für deine Sammlung, mit ${st.pts} Punkten. ` + (m === 1 ? 'Du hast 1 Stapel gebraucht. ' : `Du hast ${m} Stapel gebraucht. `) + (m < L.par ? `Der Computer brauchte ${L.par}. Du warst besser.` : m === L.par ? 'Genau so viele wie der Computer.' : `Der Computer brauchte ${L.par}.`);
   $('#next').textContent = n < LEVELS.length ? `Level ${n + 1} spielen` : 'Zur Sammlung'; $('#win').showModal(); }
@@ -429,7 +499,7 @@ function hint() { if (over() || !hints) return; $('#hint').disabled = true; $('#
 let kb = false; const pt = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
 const cellAt = (x, y, lim = 1) => { let b = -1, d = lim * R; G.cells.forEach((_, i) => { const q = Math.hypot(x - cx(i), (y - cy(i)) / K); if (q < d) { d = q; b = i; } }); return b; };
 cv.addEventListener('pointerdown', e => { kb = false; if (over()) return; const [x, y] = pt(e);
-  for (let t = 0; t < 3; t++) if (st.tray[t] >= 0 && Math.abs(x - tx(t)) < R * 1.2 && y > TY - R * 2 && y < TY + R * 1.1) { drag = { t, sx: x, sy: y, dx: tx(t) - x, dy: TY - y - (e.pointerType === 'touch' ? R * .9 : 0), x: tx(t), y: TY, moved: false, cell: -1, was: sel === t }; cv.setPointerCapture(e.pointerId); dirty(); return; }
+  for (let t = 0; t < 3; t++) if (st.tray[t] >= 0 && Math.abs(x - tx(t)) < R * 1.2 && y > TY - R * 2 && y < TY + R * 1.1) { drag = { t, sx: x, sy: y, dx: tx(t) - x, dy: TY - y - (e.pointerType === 'touch' ? R * .9 : 0), x: tx(t), y: TY, moved: false, cell: -1, was: sel === t }; shakeT(t); cv.setPointerCapture(e.pointerId); dirty(); return; }
   if (sel >= 0) { const i = cellAt(x, y); if (i >= 0 && C.canPlace(st, i)) play(sel, i); else { sel = -1; dirty(); } } });
 cv.addEventListener('pointermove', e => { const [x, y] = pt(e); if (!drag) { if (sel >= 0 && e.pointerType === 'mouse') { cur = cellAt(x, y); dirty(); } return; } if (Math.hypot(x - drag.sx, y - drag.sy) > 7) drag.moved = true; drag.x = x + drag.dx; drag.y = y + drag.dy; const i = cellAt(drag.x, drag.y, 1.15); drag.cell = drag.moved && i >= 0 && C.canPlace(st, i) ? i : -1; dirty(); });
 cv.addEventListener('pointerup', () => { if (!drag) return; const d = drag; drag = null; if (d.moved) { if (d.cell >= 0) play(d.t, d.cell); else { sel = -1; note(0, .03, .15); } } else { sel = d.was ? -1 : d.t; cur = -1; } dirty(); });
@@ -444,7 +514,9 @@ $('#next').onclick = () => { $('#win').close(); n < LEVELS.length ? begin(n + 1)
 $('#loseUndo').onclick = () => { $('#lose').close(); undo(); }; $('#loseNew').onclick = () => { $('#lose').close(); begin(n); };
 $('#win').addEventListener('cancel', e => { e.preventDefault(); $('#win').close(); toMap(); }); $('#lose').addEventListener('cancel', e => { e.preventDefault(); $('#lose').close(); undos ? undo() : begin(n); });
 document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => $('#' + b.dataset.open).showModal()); document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
-$('#snd').checked = save.sound; $('#sym').checked = save.sym; $('#snd').onchange = e => { save.sound = e.target.checked; store(); note(5); }; $('#sym').onchange = e => { save.sym = e.target.checked; store(); dirty(); };
+$('#snd').checked = save.sound; $('#sym').checked = save.sym; $('#snd').onchange = e => { save.sound = e.target.checked; store(); note(5); }; $('#snw').checked = snowOn(); $('#snw').onchange = e => { save.snow = e.target.checked; store(); SCHNEE.set(save.snow); dirty(); };
+$('#sym').onchange = e => { save.sym = e.target.checked; store(); dirty(); };
+SCHNEE.set(snowOn());
 addEventListener('resize', () => { if (!$('#game').hidden) resize(); });
 drawMap();
 </script>
