@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="symbol-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="symbol-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="symbol-192.png?2">
+<link rel="apple-touch-icon" sizes="180x180" href="symbol-180.png?2">
 <title>Annelies Atelier</title>
 <style>
 :root {
@@ -600,6 +600,40 @@ h2:focus {
     white-space: nowrap;
   }
 }
+/* Fortschritt mitnehmen */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+}
+#carry .next {
+  margin-top: 18px;
+}
+#carry textarea {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  resize: none;
+  font:
+    500 16px/1.35 ui-monospace,
+    Menlo,
+    monospace;
+  color: var(--text);
+  background: #171513;
+  border: 1.5px solid #5c4a26;
+  border-radius: 14px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+#carry textarea:focus {
+  outline: 0;
+  border-color: var(--gold);
+}
+#codeSay {
+  min-height: 1.45em;
+  margin: 8px 0 0;
+  color: var(--gold-hi);
+}
 
 </style>
 </head>
@@ -635,8 +669,18 @@ h2:focus {
   <label><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 11</span></div>
-  <button class="quiet reset" id="reset">Fortschritt zurücksetzen</button>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 12</span></div>
+  <div class="links"><button class="quiet reset" id="move">Fortschritt mitnehmen</button><button class="quiet reset" id="reset">Fortschritt zurücksetzen</button></div>
+</dialog>
+<dialog id="carry">
+  <h2 tabindex="-1" autofocus>Fortschritt mitnehmen</h2>
+  <p>So kommt die Sammlung auf ein neues Symbol oder ein anderes Gerät. Behalte das alte, bis im neuen alles da ist.</p>
+  <p><b>1.</b> Hier im alten Spiel den Code kopieren.</p>
+  <button class="main-btn" id="codeCopy">Code kopieren</button>
+  <p class="next"><b>2.</b> Im neuen Spiel dieses Fenster öffnen, den Code ins Feld einsetzen und übernehmen.</p>
+  <textarea id="code" rows="3" aria-label="Code" placeholder="Code hier einsetzen" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></textarea>
+  <p id="codeSay" role="status"></p>
+  <div class="row"><button class="main-btn" id="codeTake">Übernehmen</button><button class="quiet" data-close>Schließen</button></div>
 </dialog>
 <dialog id="sure"><h2>Alles zurücksetzen?</h2><p id="sureP"></p><div class="row"><button class="main-btn" id="sureNo" autofocus>Behalten</button><button class="warn" id="sureYes">Ja, alles löschen</button></div></dialog>
 <dialog id="piece"><svg class="piece" id="pieceA" viewBox="0 0 100 100" aria-hidden="true"></svg><h2 id="pieceT"></h2><p id="pieceP"></p><div class="row"><button class="main-btn" data-close>Zurück zur Sammlung</button><button class="quiet" id="pieceGo">Noch einmal spielen</button></div></dialog>
@@ -3350,6 +3394,85 @@ $('#tlt').onchange = e => {
 };
 watchSize();
 drawMap();
+
+// ---------- Fortschritt mitnehmen ----------
+// Jedes Symbol auf dem Home-Bildschirm hat einen eigenen Speicher. Der Code trägt Sammlung, laufende Level und Einstellungen hinüber.
+// Aufbau: AR1.<Inhalt in Base64url>.<Prüfzahl>
+const checksum = s => {
+  let h = 7;
+  for (const c of s) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0;
+  return h.toString(36);
+};
+function exportCode() {
+  const top = last(),
+    done = Array.from({ length: top }, (_, i) => save.done[i + 1] || 0), // Stapel je Level, 0 heißt noch offen
+    { sound, sym, snow, game, side } = save;
+  const body = btoa(JSON.stringify({ done, sound, sym, snow, game, side }))
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
+  return `AR1.${body}.${checksum(body)}`;
+}
+// Liest den Code und prüft alles, bevor etwas übernommen wird. Ergibt null, wenn er unvollständig ist.
+function readCode(text) {
+  const m = /AR1\.([\w-]+)\.([0-9a-z]+)/.exec(text.replace(/\s+/g, ''));
+  if (!m || checksum(m[1]) !== m[2]) return null;
+  try {
+    const d = JSON.parse(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')));
+    const level = g => g && g.v === GAME && g.n > 0 && Number.isInteger(g.n) && Array.isArray(g.m);
+    if (!Array.isArray(d.done) || !d.done.every(x => Number.isInteger(x) && x >= 0)) return null;
+    const done = {},
+      side = {};
+    d.done.forEach((x, i) => x && (done[i + 1] = x));
+    for (const k in d.side) if (level(d.side[k])) side[k] = d.side[k];
+    return { done, side, game: level(d.game) ? d.game : null, sound: d.sound !== false, sym: !!d.sym, snow: d.snow };
+  } catch (e) {
+    return null;
+  }
+}
+let sureCode = ''; // zweites Tippen bestätigt, wenn hier schon mehr geschafft ist
+const saySomething = t => ($('#codeSay').textContent = t);
+$('#move').onclick = () => {
+  $('#code').value = sureCode = '';
+  saySomething('');
+  openDialog($('#carry'));
+};
+$('#codeCopy').onclick = async () => {
+  const code = exportCode();
+  try {
+    await navigator.clipboard.writeText(code);
+    saySomething('Der Code ist kopiert.');
+  } catch (e) {
+    $('#code').value = code;
+    $('#code').focus();
+    $('#code').select();
+    saySomething('Der Code steht im Feld. Halte ihn gedrückt und wähle „Kopieren“.');
+  }
+};
+$('#code').oninput = () => {
+  sureCode = '';
+  saySomething('');
+};
+$('#codeTake').onclick = () => {
+  const text = $('#code').value,
+    d = readCode(text);
+  if (!d)
+    return saySomething(
+      text.trim() ? 'Der Code ist unvollständig. Kopiere ihn bitte noch einmal ganz.' : 'Setz zuerst den Code ins Feld ein.',
+    );
+  const here = Object.keys(save.done).length,
+    there = Object.keys(d.done).length,
+    pieces = n => (n === 1 ? '1 Schmuckstück' : `${n} Schmuckstücke`);
+  if (here > there && sureCode !== text) {
+    sureCode = text;
+    return saySomething(
+      `Hier liegen schon ${pieces(here)}, im Code nur ${pieces(there)}. Tippe noch einmal auf „Übernehmen“, um sie zu ersetzen.`,
+    );
+  }
+  Object.assign(save, d);
+  store();
+  location.reload();
+};
 
 </script>
 <script>
