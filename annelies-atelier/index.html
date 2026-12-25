@@ -134,8 +134,8 @@ h1 {
   overflow: hidden auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  -webkit-mask: linear-gradient(transparent, #000 90px, #000 calc(100% - 26px), transparent);
-  mask: linear-gradient(transparent, #000 90px, #000 calc(100% - 26px), transparent);
+  -webkit-mask: linear-gradient(transparent, #000 70px, #000 calc(100% - 60px), transparent);
+  mask: linear-gradient(transparent, #000 70px, #000 calc(100% - 60px), transparent);
 }
 #stair::-webkit-scrollbar {
   display: none;
@@ -158,16 +158,34 @@ h1 {
 }
 .cell text {
   font:
-    500 23px Futura,
+    500 21px Futura,
     'Century Gothic',
     'Avenir Next',
     sans-serif;
   text-anchor: middle;
   dominant-baseline: central;
-  fill: var(--text);
+  fill: #b9ab93;
 }
-.cell:hover .f {
-  filter: brightness(1.25);
+.cell.done text {
+  fill: var(--gold);
+}
+.cell.now text {
+  fill: var(--gold-hi);
+}
+.cell .hit {
+  fill: transparent;
+}
+.cell .f {
+  fill: transparent;
+}
+#steps use,
+#hero {
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .cell:hover .f {
+    fill: rgba(243, 220, 156, 0.14);
+  }
 }
 .cell:focus-visible .f {
   stroke: var(--gold-hi);
@@ -197,6 +215,18 @@ h1 {
   height: min(220px, 34vh);
   margin: 0 auto 14px;
   filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.55));
+}
+#map .quiet,
+#game .quiet,
+#say,
+#game .goal.pts {
+  color: #d9cdb8;
+}
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 #snow {
   position: fixed;
@@ -638,10 +668,11 @@ h2:focus {
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="au" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0" stop-color="#f6e2a8"/><stop offset=".45" stop-color="#d3aa55"/><stop offset="1" stop-color="#94692a"/></linearGradient><linearGradient id="ro" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0" stop-color="#f7d3c2"/><stop offset=".45" stop-color="#cf8f78"/><stop offset="1" stop-color="#8c5242"/></linearGradient><linearGradient id="we" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0" stop-color="#fbf8f1"/><stop offset=".45" stop-color="#c3bfb6"/><stop offset="1" stop-color="#7d7a74"/></linearGradient><linearGradient id="w0" gradientUnits="userSpaceOnUse" x1="-27" y1="0" x2="27" y2="0"><stop offset="0" stop-color="#77591f"/><stop offset=".07" stop-color="#8f6c2d"/><stop offset=".43" stop-color="#8f6c2d"/><stop offset=".57" stop-color="#5c431a"/><stop offset=".93" stop-color="#5c431a"/><stop offset="1" stop-color="#4a3513"/></linearGradient><linearGradient id="w1" gradientUnits="userSpaceOnUse" x1="-27" y1="0" x2="27" y2="0"><stop offset="0" stop-color="#302b24"/><stop offset=".07" stop-color="#3a342c"/><stop offset=".43" stop-color="#3a342c"/><stop offset=".57" stop-color="#211d19"/><stop offset=".93" stop-color="#211d19"/><stop offset="1" stop-color="#1a1714"/></linearGradient><linearGradient id="w2" gradientUnits="userSpaceOnUse" x1="-27" y1="0" x2="27" y2="0"><stop offset="0" stop-color="#282421"/><stop offset=".07" stop-color="#312d29"/><stop offset=".43" stop-color="#312d29"/><stop offset=".57" stop-color="#1d1a18"/><stop offset=".93" stop-color="#1d1a18"/><stop offset="1" stop-color="#171413"/></linearGradient><linearGradient id="w3" gradientUnits="userSpaceOnUse" x1="-27" y1="0" x2="27" y2="0"><stop offset="0" stop-color="#1a1817"/><stop offset=".07" stop-color="#201e1c"/><stop offset=".43" stop-color="#201e1c"/><stop offset=".57" stop-color="#131211"/><stop offset=".93" stop-color="#131211"/><stop offset="1" stop-color="#0f0e0d"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="au" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0" stop-color="#f6e2a8"/><stop offset=".45" stop-color="#d3aa55"/><stop offset="1" stop-color="#94692a"/></linearGradient><linearGradient id="ro" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0" stop-color="#f7d3c2"/><stop offset=".45" stop-color="#cf8f78"/><stop offset="1" stop-color="#8c5242"/></linearGradient><linearGradient id="we" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0" stop-color="#fbf8f1"/><stop offset=".45" stop-color="#c3bfb6"/><stop offset="1" stop-color="#7d7a74"/></linearGradient></defs></svg>
+<canvas id="sky" aria-hidden="true"></canvas>
 <main id="map" class="view">
   <header><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="180 226 634 572"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="220" y1="230" x2="800" y2="780"><stop offset="0" stop-color="#e8cd8c"/><stop offset="1" stop-color="#bd9142"/></linearGradient><clipPath id="k"><rect x="0" y="236" width="1024" height="552"/></clipPath></defs><g fill="none" stroke="url(#g)" stroke-width="50" clip-path="url(#k)"><path d="M190 830L526 215"/><path d="M510 200V830"/><path d="M326 581H640"/><path d="M510 261H638a160 160 0 0 1 0 320"/><path d="M612 575L826 860"/></g></svg></span><h1>Annelies Atelier</h1></header>
-  <div id="stair"><svg id="comb" role="group" aria-label="Deine Sammlung"></svg></div>
+  <div id="stair"><svg id="comb" role="group" aria-label="Deine Sammlung"><defs id="parts"></defs><g id="steps"></g><g id="hero" aria-hidden="true"></g></svg></div>
   <footer><button class="main-btn" id="go"></button><button class="quiet" data-open="help">Spielregeln und Einstellungen</button></footer>
 </main>
 <section id="game" class="view" hidden>
@@ -669,7 +700,7 @@ h2:focus {
   <label><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 12</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 13</span></div>
   <div class="links"><button class="quiet reset" id="move">Fortschritt mitnehmen</button><button class="quiet reset" id="reset">Fortschritt zurücksetzen</button></div>
 </dialog>
 <dialog id="carry">
@@ -1821,6 +1852,321 @@ const SCHNEE = (() => {
   };
 })();
 
+// Himmel und ferne Stadt hinter Startseite und Spielfeld. Ein stehendes Bild auf eigener Ebene, das nur bei
+// Größe, Ansicht oder Level neu gezeichnet wird. So kostet die Kulisse beim Spielen keine Zeit.
+const HIMMEL = (() => {
+  const c = document.querySelector('#sky'),
+    g = c.getContext('2d');
+  const NIGHT = {
+    sky: ['#0f1116', '#171a20', '#23221f', '#30281e', '#14120f'],
+    far: ['#1a1c21', '#1f1f20'],
+    fog: '#2a2419',
+    moon: ['#f6e6bd', '#d9b873'],
+    gem: ['#3fae9c', '#1f7a70', '#23877b', '#125049'],
+    t0: '#4a4136',
+    t1: '#3a342c',
+    wl: '#2f2a25',
+    wr: '#1b1816',
+    trim: '#d3aa55',
+    trim2: '#7a5a22',
+  };
+  const DUSK = {
+    sky: ['#1c1a2c', '#3b2c47', '#6d4555', '#8c5f56', '#2c2029'],
+    far: ['#33283f', '#4a364b'],
+    fog: '#8f5f58',
+    moon: ['#fbeccb', '#eec48d'],
+    gem: ['#e08a86', '#b4545c', '#b9606a', '#7a3548'],
+    t0: '#7a5a62',
+    t1: '#5e4653',
+    wl: '#4a3549',
+    wr: '#2c2136',
+    trim: '#e6bd72',
+    trim2: '#8a5f34',
+  };
+  const mix = (a, b, t) => {
+    const p = parseInt(a.slice(1), 16),
+      q = parseInt(b.slice(1), 16);
+    return (
+      '#' +
+      [16, 8, 0]
+        .map(s =>
+          Math.round(((p >> s) & 255) * (1 - t) + ((q >> s) & 255) * t)
+            .toString(16)
+            .padStart(2, '0'),
+        )
+        .join('')
+    );
+  };
+  // 0 ist Nacht, 1 volle Dämmerung. Die Uhr des Geräts entscheidet: hell wird es von 6 bis 8, dunkel von 19 bis 21 Uhr.
+  const soft = t => ((t = Math.max(0, Math.min(1, t))), t * t * (3 - 2 * t));
+  const mood = (d = new Date()) => {
+    const h = d.getHours() + d.getMinutes() / 60;
+    return Math.round(100 * (h < 13 ? soft((h - 6) / 2) : 1 - soft((h - 19) / 2))) / 100;
+  };
+  let tone = mood();
+  const colors = () => {
+    const o = {};
+    for (const k in NIGHT)
+      o[k] = Array.isArray(NIGHT[k]) ? NIGHT[k].map((v, i) => mix(v, DUSK[k][i], tone)) : mix(NIGHT[k], DUSK[k], tone);
+    return o;
+  };
+  const clear = (hex, a) =>
+    hex +
+    Math.round(a * 255)
+      .toString(16)
+      .padStart(2, '0');
+  const line = (y0, y1, stops) => {
+    const q = g.createLinearGradient(0, y0, 0, y1);
+    stops.forEach(([o, v]) => q.addColorStop(o, v));
+    return q;
+  };
+  const poly = (p, fill) => {
+    g.fillStyle = fill;
+    g.beginPath();
+    p.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+    g.fill();
+  };
+  function glow(x, y, r, a) {
+    const q = g.createRadialGradient(x, y, 0, x, y, r);
+    q.addColorStop(0, `rgba(240,200,120,${a})`);
+    q.addColorStop(1, 'rgba(240,200,120,0)');
+    g.fillStyle = q;
+    g.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  // Bogenfenster auf einer schrägen Wand; k ist die Neigung der Wand
+  function window_(x, y, w, h, k, fill) {
+    g.fillStyle = fill;
+    g.beginPath();
+    g.moveTo(x - w, y - w * k + h);
+    g.lineTo(x - w, y - w * k);
+    g.quadraticCurveTo(x - w, y - w * 1.1, x, y - w * 1.25);
+    g.quadraticCurveTo(x + w, y - w * 1.1, x + w, y + w * k);
+    g.lineTo(x + w, y + w * k + h);
+    g.fill();
+  }
+  // Umriss eines fernen Turms: geschliffene Spitze, schlanke Spitze oder Zinnen
+  function far(x, y, w, foot, col, kind) {
+    const p = [
+      [x - w / 2, foot],
+      [x - w / 2, y],
+    ];
+    if (kind === 0) p.push([x - w * 0.68, y - w * 0.4], [x, y - w * 1.5], [x + w * 0.68, y - w * 0.4]);
+    else if (kind === 1) p.push([x, y - w * 1.6]);
+    else
+      for (let i = 1; i < 5; i++)
+        p.push([x - w / 2 + (w * i) / 5, y + (i % 2 ? 0 : w * 0.16)], [x - w / 2 + (w * i) / 5, y + (i % 2 ? w * 0.16 : 0)]);
+    p.push([x + w / 2, y], [x + w / 2, foot]);
+    poly(
+      p,
+      line(y, foot, [
+        [0, col],
+        [0.55, col],
+        [1, clear(col, 0)],
+      ]),
+    );
+  }
+  // Turm im Vordergrund mit geschliffenem Edelstein als Dach
+  function gemTower(m, x, y, a) {
+    const h = a * 0.577,
+      foot = y + a * 7;
+    for (const [s, col] of [
+      [-1, m.wl],
+      [1, m.wr],
+    ])
+      poly(
+        [
+          [x + s * a, y],
+          [x, y + h],
+          [x, foot],
+          [x + s * a, foot],
+        ],
+        line(y, foot, [
+          [0, col],
+          [0.5, col],
+          [1, clear(col, 0)],
+        ]),
+      );
+    poly(
+      [
+        [x - a, y],
+        [x, y - h],
+        [x + a, y],
+        [x, y + h],
+      ],
+      m.t1,
+    );
+    poly(
+      [
+        [x - a, y],
+        [x, y + h],
+        [x, y + h + 7],
+        [x - a, y + 7],
+      ],
+      m.trim,
+    );
+    poly(
+      [
+        [x + a, y],
+        [x, y + h],
+        [x, y + h + 7],
+        [x + a, y + 7],
+      ],
+      m.trim2,
+    );
+    for (const s of [-1, 1]) {
+      const wx = x + s * a * 0.5,
+        wy = y + h * 0.5 + a * 0.85;
+      glow(wx, wy + a * 0.15, a * 0.6, 0.35);
+      window_(wx, wy, a * 0.12, a * 0.42, -s * 0.577, '#f0c878');
+    }
+    const r = a * 0.5,
+      e = r * 0.78,
+      w = y - r * 0.75,
+      t = w - r * 1.35;
+    glow(x, w - r * 0.4, r * 2.4, 0.3);
+    poly(
+      [
+        [x - e * 0.5, y],
+        [x, y + r * 0.2],
+        [x, w + r * 0.28],
+        [x - e, w],
+      ],
+      m.gem[1],
+    );
+    poly(
+      [
+        [x + e * 0.5, y],
+        [x, y + r * 0.2],
+        [x, w + r * 0.28],
+        [x + e, w],
+      ],
+      m.gem[3],
+    );
+    poly(
+      [
+        [x - e, w],
+        [x, w + r * 0.28],
+        [x, t],
+      ],
+      m.gem[0],
+    );
+    poly(
+      [
+        [x + e, w],
+        [x, w + r * 0.28],
+        [x, t],
+      ],
+      m.gem[2],
+    );
+    g.strokeStyle = m.trim;
+    g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(x - e, w);
+    g.lineTo(x, w + r * 0.28);
+    g.lineTo(x + e, w);
+    g.stroke();
+  }
+  let key = '',
+    view = 'start';
+  function draw() {
+    const W = c.clientWidth,
+      H = c.clientHeight,
+      D = Math.min(devicePixelRatio || 1, 1.5),
+      k = [view, tone, W, H, D].join();
+    if (k === key || !W || !H) return;
+    key = k;
+    c.width = Math.round(W * D);
+    c.height = Math.round(H * D);
+    g.setTransform(D, 0, 0, D, 0, 0);
+    const m = colors(),
+      home = view === 'start',
+      u = Math.min(1, W / 700, H / 700);
+    g.fillStyle = line(
+      0,
+      H,
+      [0, 0.4, 0.72, 0.86, 1].map((o, i) => [o, m.sky[i]]),
+    );
+    g.fillRect(0, 0, W, H);
+    let s = 5;
+    const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    g.fillStyle = '#f3e6c4';
+    for (let i = 0; i < 80; i++) {
+      g.globalAlpha = 0.12 + rnd() * 0.5;
+      g.beginPath();
+      g.arc(rnd() * W, rnd() * H * 0.6, 0.5 + rnd() * 0.9, 0, 7);
+      g.fill();
+    }
+    g.globalAlpha = 1;
+    const r = (home ? 50 : 38) * u,
+      mx = W * (home ? 0.91 : 0.84),
+      my = Math.max(H * (home ? 0.27 : 0.16), 110 * u);
+    glow(mx, my, r * 3.4, 0.4);
+    const q = g.createRadialGradient(mx - r * 0.3, my - r * 0.35, 0, mx, my, r * 1.3);
+    q.addColorStop(0, m.moon[0]);
+    q.addColorStop(1, m.moon[1]);
+    g.fillStyle = q;
+    g.beginPath();
+    g.arc(mx, my, r, 0, 7);
+    g.fill();
+    for (const [layer, gap, top, spread] of [
+      [0, 84, 0.4, 0.2],
+      [1, 150, 0.6, 0.12],
+    ])
+      for (let x = rnd() * 40; x < W + 40; x += gap * u * (0.75 + rnd() * 0.6)) {
+        const w = (layer ? 74 : 44) * u * (0.8 + rnd() * 0.6);
+        far(x, H * (top + rnd() * spread), w, H * (layer ? 0.98 : 0.88), m.far[layer], Math.floor(rnd() * 3));
+      }
+    const mist = (y, h, a) => {
+      g.fillStyle = line(y, y + h, [
+        [0, clear(m.fog, 0)],
+        [0.5, clear(m.fog, a)],
+        [1, clear(m.fog, 0)],
+      ]);
+      g.fillRect(0, y, W, h);
+    };
+    mist(H * 0.42, H * 0.42, 0.45);
+    if (home) {
+      const a = Math.min(82, W * 0.1),
+        wide = Math.max(W * 0.095, W / 2 - 430);
+      gemTower(m, wide, H * 0.77, a);
+      gemTower(m, W - wide * 0.85, H * 0.86, a * 0.86);
+      mist(H * 0.74, H * 0.3, 0.55);
+    }
+    g.fillStyle = line(H * 0.84, H, [
+      [0, clear(m.sky[4], 0)],
+      [1, clear(m.sky[4], 0.92)],
+    ]); // ruhiger Grund für die Knöpfe
+    g.fillRect(0, H * 0.84, W, H * 0.16);
+    if (!home) {
+      g.fillStyle = clear(m.sky[0], 0.2);
+      g.fillRect(0, 0, W, H);
+    }
+  }
+  return {
+    colors,
+    mood,
+    fit: draw,
+    // Im Spiel wird das Bild in die ruhende Ebene unter den Steinen übernommen, das spart dem Gerät eine Ebene.
+    paint: (q, w, h) => q.drawImage(c, 0, 0, w, h),
+    get key() {
+      return key;
+    },
+    show(v) {
+      view = v;
+      c.style.visibility = v === 'spiel' ? 'hidden' : '';
+      draw();
+    },
+    // Neue Uhrzeit übernehmen. Ergibt true, wenn sich die Farben geändert haben.
+    tick() {
+      const t = mood();
+      if (t === tone) return false;
+      tone = t;
+      draw();
+      return true;
+    },
+  };
+})();
+
 // Lob nach jedem geschafften Level. Neue Sprüche einfach hinten anhängen, Reihenfolge nicht ändern.
 const SPRUECHE = [
   'Annelie, das hast du toll gemacht!', 'Annelie, du bist spitze!', 'Wahnsinn, wie du das machst!', 'Annelie, das war ganz großes Schmuckkino!',
@@ -1923,99 +2269,179 @@ function note(i, vol = 0.1, len = 0.5, delay = 0) {
   } catch (e) {}
 }
 
-// ---------- Karte: eine Wendeltreppe aus Sockeln, die mit jedem Level weiterwächst ----------
-let fresh = 0; // zuletzt geschafftes Level steigt auf der Karte empor
-const TURN = Math.PI / 5,
-  RISE = 52,
-  TW = 430,
+// ---------- Karte: ein Weg aus Türmen und Treppen, der mit jedem Level weiterwächst ----------
+let fresh = 0; // zuletzt geschafftes Level: sein Schmuckstück steigt auf der Karte empor
+const RISE = 115, // so viel höher liegt der nächste Turm
+  SIDE = 123, // und so weit steht er seitlich
+  FOOT = 140, // Platz unter Level 1
+  TW = 510,
+  TILE = 0.55, // halbe Kante einer Turmplatte, in Grundrisseinheiten
+  UX = 66 * 0.866,
+  UY = 33,
   stair = $('#stair'),
-  comb = $('#comb');
+  comb = $('#comb'),
+  steps = $('#steps'),
+  hero = $('#hero');
 let mapK = '',
   mapH = 0,
   mapS = 1,
   mapW = 0,
   mapV = 0;
-// Lage der Stufe i: vorn groß und hell, hinten klein und dunkel
-const stairAt = i => {
-  const a = (i - 1) * TURN - 0.9,
-    d = (1 + Math.cos(a)) / 2;
-  return { x: Math.sin(a) * 164, y: -(i - 1) * RISE + Math.cos(a) * 17, d, s: 0.8 + d * 0.32 };
-};
-function stepSvg(i, cur, end) {
-  const { x, y: Y, d, s } = stairAt(i),
-    r = 31,
-    ghost = i > end,
-    done = save.done[i],
-    next = i === cur && !done,
-    on = !ghost,
-    z = done ? 20 : next ? 15 : on ? 10 : 5,
-    y = -z;
-  // Sechseck mit runden Ecken wie die Steine im Spiel
-  const hex = (q, yy) => {
-    const p = [0, 1, 2, 3, 4, 5].map(k => {
-        const a = (Math.PI / 3) * k + Math.PI / 6;
-        return [q * Math.cos(a), yy + q * 0.84 * Math.sin(a)];
-      }),
-      m = (u, v) => (u[0] + (v[0] - u[0]) * 0.18).toFixed(1) + ' ' + (u[1] + (v[1] - u[1]) * 0.18).toFixed(1);
-    return (
-      p
-        .map((c, k) => `${k ? 'L' : 'M'}${m(c, p[(k + 5) % 6])}Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${m(c, p[(k + 1) % 6])}`)
-        .join('') + 'Z'
-    );
+// Der Weg wiederholt sich nach zehn Türmen. 1 heißt nach rechts hinten, -1 nach links hinten.
+const WAY = [1, 1, -1, 1, 1, -1, -1, 1, -1, -1],
+  WAYX = WAY.map((_, i) => WAY.slice(0, i).reduce((a, b) => a + b, -1.5));
+const way = i => WAY[(i - 1) % 10];
+const stairAt = i => ({ x: WAYX[(i - 1) % 10] * SIDE, y: -(i - 1) * RISE });
+// ---------- Bauteile, einmal gezeichnet und danach nur noch verwendet ----------
+function parts() {
+  const P = (x, y, z) => [(x - y) * UX, (x + y) * UY - z],
+    poly = (p, f, dy = 0) =>
+      `<polygon points="${p.map(q => q[0].toFixed(1) + ',' + (q[1] + dy).toFixed(1)).join(' ')}" fill="${f}"/>`,
+    down = (q, h) => [q[0], q[1] + h];
+  // Quader: Mitte, Oberkante, Kantenlängen, Höhe, Farben für links, rechts, oben
+  const box = (x, y, z, a, b, h, l, r, t) => {
+    const A = P(x - a / 2, y + b / 2, z),
+      B = P(x + a / 2, y + b / 2, z),
+      E = P(x + a / 2, y - b / 2, z),
+      F = P(x - a / 2, y - b / 2, z);
+    return poly([A, B, down(B, h), down(A, h)], l) + poly([B, E, down(E, h), down(B, h)], r) + poly([A, B, E, F], t);
   };
-  const [top, rim] = done
-      ? ['#1a1816', '#d3aa55']
-      : next
-        ? ['#332e29', '#d3aa55']
-        : on
-          ? ['#2e2a27', '#453f39']
-          : ['#1e1c1b', '#282523'],
-    b = 10;
-  const w = ((r * Math.sqrt(3)) / 2).toFixed(2),
-    wall = `url(#w${done ? 0 : next ? 1 : on ? 2 : 3})`; // die Vorderkante läuft weich um die Ecke
-  let h = `<path d="${hex(r + 1, b + 5)}" fill="#0b0a0a" opacity=".75"/><path d="${hex(r, b)}M${-w} ${y}H${w}V${b}H${-w}Z" fill="${wall}"/>`;
-  h += `<path d="${hex(r, y)}" fill="${rim}"/><path class="f" d="${hex(r - (done ? 3 : 1.8), y + 0.4)}" fill="${top}"/>`;
-  h += done
-    ? `<ellipse cx="3" cy="${y + 11}" rx="17" ry="6" fill="#000" opacity=".55"/><g transform="translate(-24.5 ${y - 33}) scale(.49)">${SCHMUCK.art(i)}</g>`
-    : on
-      ? `<text y="${y + 0.5}">${i}</text>`
-      : '';
-  const shade = d < 0.8 && on && !next ? ` style="filter:brightness(${(0.62 + d * 0.47).toFixed(2)})"` : '',
-    pos = `transform="translate(${x.toFixed(1)} ${Y.toFixed(1)}) scale(${s.toFixed(3)})"`;
-  if (ghost) return `<g ${pos} opacity="${i === end + 1 ? 0.5 : 0.2}" aria-hidden="true">${h}</g>`;
-  return `<g class="cell ${done ? 'done' : ''}" data-n="${i}" tabindex="0" role="button" aria-label="Level ${i}${done ? ', ' + SCHMUCK.name(i) : ''}" ${pos}${shade}><g class="${i === fresh ? 'rise' : ''}">${h}</g></g>`;
+  // Bogen auf der linken (-1) oder rechten (1) Wand: Mitte, Abstand von der Plattenkante, halbe Breite, Höhe
+  const arch = (s, top, w, h, f) => {
+    const m = P(s < 0 ? 0 : TILE, s < 0 ? TILE : 0, 0),
+      k = (UY / UX) * -s,
+      y = m[1] + top,
+      e = (dx, dy) => `${(m[0] + dx).toFixed(1)} ${(y + dx * k + dy).toFixed(1)}`;
+    return `<path d="M${e(-w, h)}L${e(-w, w)}Q${e(-w, w * 0.2)} ${e(0, 0)}Q${e(w, w * 0.2)} ${e(w, w)}L${e(w, h)}Z" fill="${f}"/>`;
+  };
+  const fall = (id, v) =>
+    `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="430"><stop offset="0" style="stop-color:var(${v})"/><stop offset=".5" style="stop-color:var(${v})"/><stop offset="1" style="stop-color:var(${v});stop-opacity:0"/></linearGradient>`;
+  const a = 2 * TILE,
+    tower =
+      box(0, 0, 0, a, a, 430, 'url(#fl)', 'url(#fr)', 'url(#tt)') +
+      box(0, 0, 0, a, a, 7, 'var(--trim)', 'var(--trim2)', 'url(#tt)') +
+      arch(-1, 58, 13, 78, 'var(--wr)') +
+      arch(1, 58, 13, 78, '#0d0c0c');
+  // Warmes Licht im Bogen: Dieses Level ist geschafft.
+  const lamp = s => {
+    const m = P(s < 0 ? 0 : TILE, s < 0 ? TILE : 0, 0);
+    return `<ellipse cx="${m[0]}" cy="${m[1] + 112}" rx="34" ry="52" fill="url(#lg)"/>` + arch(s, 58, 13, 78, 'url(#li)');
+  };
+  // Treppe vom Turm im Ursprung zum nächsten
+  const flight = s => {
+    const k = 6,
+      from = TILE - 0.03,
+      len = (2.15 - TILE - from) / k,
+      up = RISE - 2.15 * UY;
+    let h = '';
+    for (let i = k - 1; i >= 0; i--) {
+      const d = -(from + len * (i + 0.5)),
+        z = (up * (i + 1)) / (k + 1);
+      h +=
+        s > 0
+          ? box(0, d, z, 0.6, len, 26, 'var(--wl)', 'var(--wr)', 'url(#tt)')
+          : box(d, 0, z, len, 0.6, 26, 'var(--wl)', 'var(--wr)', 'url(#tt)');
+    }
+    return h;
+  };
+  return (
+    fall('fl', '--wl') +
+    fall('fr', '--wr') +
+    `<linearGradient id="tt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--t0)"/><stop offset="1" style="stop-color:var(--t1)"/></linearGradient>` +
+    `<radialGradient id="lg"><stop offset="0" stop-color="#f0c878" stop-opacity=".4"/><stop offset="1" stop-color="#f0c878" stop-opacity="0"/></radialGradient>` +
+    '<linearGradient id="li" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a22"/><stop offset="1" stop-color="#f0c070"/></linearGradient>' +
+    `<g id="tower">${tower}</g><g id="lamp-1">${lamp(-1)}</g><g id="lamp1">${lamp(1)}</g><g id="up1">${flight(1)}</g><g id="up-1">${flight(-1)}</g>` +
+    `<g id="plinth">${box(0, 0, 10, 0.66, 0.66, 10, '#8f6c2d', '#5c431a', '#1a1816')}</g>`
+  );
 }
-// Gezeichnet wird nur, was gerade zu sehen ist. So bleibt die Treppe auch mit Hunderten Stücken flott.
+$('#parts').innerHTML = parts();
+function stepSvg(i, cur, end) {
+  const { x, y } = stairAt(i),
+    done = save.done[i],
+    ghost = i > end,
+    pos = `transform="translate(${x} ${y})"`,
+    body = (i < end + 2 ? `<use href="#up${way(i)}"/>` : '') + '<use href="#tower"/>';
+  if (ghost) return `<g ${pos} opacity="${i === end + 1 ? 0.45 : 0.18}" aria-hidden="true">${body}</g>`;
+  // Die Nummer steht auf der Wand, an der keine Treppe ankommt.
+  const s = i > 1 && way(i - 1) > 0 ? 1 : -1,
+    num = `<text transform="matrix(.866 ${-0.5 * s} 0 1 ${(s * TILE * UX).toFixed(1)} ${(TILE * UY + 33).toFixed(1)})">${i}</text>`,
+    hill = `${-TILE * 2 * UX},0 0,${-TILE * 2 * UY} ${TILE * 2 * UX},0 0,${TILE * 2 * UY}`;
+  return (
+    `<g ${pos}>${body}${done ? `<use href="#lamp${s}"/>` : ''}</g>` +
+    `<g class="cell ${done ? 'done' : i === cur ? 'now' : ''}" data-n="${i}" tabindex="0" role="button" aria-label="Level ${i}${done ? ', ' + SCHMUCK.name(i) : ''}" ${pos}>` +
+    `<path class="hit" d="M-63 0V46L0 82L63 46V0L36 -76H-36Z"/><polygon class="f" points="${hill}"/>${num}` +
+    (done
+      ? `<use href="#plinth"/><g class="${i === fresh ? 'rise' : ''}"><ellipse cy="-8" rx="19" ry="7" fill="#000" opacity=".5"/><g transform="translate(-32 -70) scale(.64)">${SCHMUCK.art(i)}</g></g>`
+      : '') +
+    '</g>'
+  );
+}
+// Gezeichnet wird nur, was gerade zu sehen ist. So bleibt der Weg auch mit Hunderten Stücken flott.
 function drawSteps() {
   const end = Math.max(last() + 1, 1) + 1,
     cur = nextLevel(),
-    lo = Math.max(1, Math.floor((mapH - stair.scrollTop - stair.clientHeight) / mapS / RISE) - 3),
-    hi = Math.min(end + 2, Math.ceil((mapH - stair.scrollTop) / mapS / RISE) + 1),
+    low = (mapH - stair.scrollTop - stair.clientHeight) / mapS - FOOT,
+    high = (mapH - stair.scrollTop) / mapS - FOOT,
+    lo = Math.max(1, Math.floor(low / RISE)),
+    hi = Math.min(end + 2, Math.ceil(high / RISE) + 4), // die Türme reichen weit nach unten
     k = [lo, hi, cur, end, fresh].join();
   if (k === mapK) return;
   mapK = k;
-  const l = [];
-  for (let i = lo; i <= hi; i++) l.push(i);
-  // Das goldene Band verbindet die Stufen und verliert sich nach oben im Dunkeln.
-  const band = (a, b) => {
-      const p = [];
-      for (let i = a; i <= b; i += 0.125) {
-        const q = stairAt(i);
-        p.push(q.x.toFixed(1) + ',' + (q.y + 8).toFixed(1));
-      }
-      return p.join(' ');
-    },
-    done = Math.min(hi, last());
-  const rail =
-    `<polyline points="${band(lo, hi)}" fill="none" stroke="#2b2724" stroke-width="3" opacity=".6"/>` +
-    (done > lo ? `<polyline points="${band(lo, done)}" fill="none" stroke="#7a5a22" stroke-width="3"/>` : '');
-  comb.innerHTML =
-    rail +
-    l
-      .sort((a, b) => stairAt(a).y - stairAt(b).y)
-      .map(i => stepSvg(i, cur, end))
-      .join('');
+  let h = '';
+  for (let i = hi; i >= lo; i--) h += stepSvg(i, cur, end); // hinten zuerst
+  steps.innerHTML = h;
 }
+// ---------- Die Goldschmiedin ----------
+hero.innerHTML =
+  '<circle cx="15" cy="-20" r="46" fill="url(#lg)"/><ellipse rx="13" ry="6" fill="#000" opacity=".45"/><g id="body"><path d="M-12 0Q-9 -26 -3 -34H3Q9 -26 12 0Q0 6 -12 0Z" fill="#8c2f35"/><path d="M2 -34Q9 -26 12 0Q6 3 3 2.6Z" fill="#5e1f28"/><circle cy="-39" r="7.2" fill="#ecd2b4"/><path d="M-8 -37Q-10 -49 0 -49Q9 -49 7 -42Q-1 -44 -4 -38Q-5 -28 -9 -27Z" fill="#3a231d"/><path d="M7 -24L15 -27V-22" stroke="#e6bd72" stroke-width="2" fill="none"/><rect x="11" y="-22" width="8" height="11" rx="2.5" fill="#ffe2a0" stroke="#b98a3e" stroke-width="1.5"/></g>';
+let heroAt = 0, // Turm, auf dem sie zuletzt zu sehen war
+  walk = 0;
+function placeHero(p, hop = 0) {
+  const i = Math.floor(p),
+    f = p - i,
+    a = stairAt(i),
+    b = stairAt(i + 1),
+    front = save.done[nextLevel()] ? 15 : 0; // steht dort schon ein Schmuckstück, tritt sie davor
+  const s = way(i) * (f < 1 && f > 0 ? 1 : 0) < 0 ? -1 : 1;
+  hero.setAttribute(
+    'transform',
+    `translate(${(a.x + (b.x - a.x) * f).toFixed(1)} ${(a.y + (b.y - a.y) * f + front + 4).toFixed(1)}) scale(1.35)`,
+  );
+  $('#body').setAttribute('transform', `translate(0 ${(-hop).toFixed(1)}) scale(${s} 1)`);
+}
+// Seit dem letzten Mal geschaffte Level steigt sie sichtbar hinauf.
+function moveHero(cur) {
+  cancelAnimationFrame(walk);
+  const from = Math.max(heroAt, cur - 4),
+    far = cur - from,
+    climb = heroAt && far > 0 && !calm;
+  heroAt = cur;
+  if (!climb) return placeHero(cur);
+  const t0 = performance.now() + 350,
+    len = 700 + far * 700;
+  const go = now => {
+    const t = Math.min(1, Math.max(0, (now - t0) / len)),
+      p = from + far * (t * t * (3 - 2 * t));
+    placeHero(p, Math.abs(Math.sin(p * Math.PI * 8)) * 4 * (t < 1 ? 1 : 0));
+    if (t < 1 && !$('#map').hidden) walk = requestAnimationFrame(go);
+    else placeHero(cur);
+  };
+  placeHero(from);
+  walk = requestAnimationFrame(go);
+}
+function paintTowers() {
+  const m = HIMMEL.colors();
+  for (const k of ['t0', 't1', 'wl', 'wr', 'trim', 'trim2']) comb.style.setProperty('--' + k, m[k]);
+}
+// Der Himmel zieht mit der Uhrzeit mit, auch wenn das Spiel offen bleibt. Beim Ziehen und Wandern wartet er.
+function daylight() {
+  if (!document.hidden && !drag && !fly.length && HIMMEL.tick()) {
+    paintTowers();
+    dirty();
+  }
+}
+setInterval(daylight, 30000);
+document.addEventListener('visibilitychange', daylight);
 // follow: zum aktuellen Level blättern. Beim Drehen bleibt stattdessen die Stelle stehen, die gerade in der Mitte ist.
 function drawMap(follow = true) {
   const cur = nextLevel(),
@@ -2026,17 +2452,21 @@ function drawMap(follow = true) {
   const mid = (mapH - stair.scrollTop - mapV / 2) / mapS;
   mapW = vw;
   mapV = vh;
-  mapS = Math.min(vw / TW, 1.5, vh / 500);
-  const need = (end + 1) * RISE + 95 + 78;
+  mapS = Math.min(vw / TW, 1.15, vh / 520);
+  const need = (end + 1) * RISE + 60 + FOOT;
   mapH = Math.max(need * mapS, vh);
   const h = mapH / mapS,
     w = vw / mapS;
-  comb.setAttribute('viewBox', `${-w / 2} ${78 - h} ${w} ${h}`);
+  comb.setAttribute('viewBox', `${-w / 2} ${FOOT - h} ${w} ${h}`);
   comb.style.height = mapH + 'px';
   mapK = '';
-  stair.scrollTop = mapH - (follow ? 78 + (cur - 1) * RISE : mid) * mapS - vh / 2;
+  HIMMEL.tick();
+  paintTowers();
+  HIMMEL.show('start');
+  stair.scrollTop = mapH - (follow ? FOOT + (cur - 1) * RISE - 40 : mid) * mapS - vh / 2;
   drawSteps();
   fresh = 0;
+  if (follow || heroAt !== cur) moveHero(cur);
   $('#go').textContent = playLabel(cur);
 }
 stair.addEventListener('scroll', drawSteps, { passive: true });
@@ -2435,13 +2865,14 @@ let boardC = $('#b') /* ruhende Ebene unter den Steinen */,
   boardK = '',
   orderC = [];
 function board(order) {
-  const k = [n, W, H, D, view.lock.map(v => (v ? 1 : 0)).join('')].join();
+  const k = [n, W, H, D, HIMMEL.key, view.lock.map(v => (v ? 1 : 0)).join('')].join();
   if (k === boardK) return;
   boardK = k;
   boardC.width = cv.width;
   boardC.height = cv.height;
   const g = boardC.getContext('2d');
   g.scale(D, D);
+  HIMMEL.paint(g, W, H);
   const r = R * 0.95,
     v = (k, x, y, q = r) => [x + q * Math.cos((k * Math.PI) / 3), y + q * K * Math.sin((k * Math.PI) / 3)];
   for (const i of order) {
@@ -2458,7 +2889,7 @@ function board(order) {
         B = v(b, x, y),
         q = g.createLinearGradient(0, y, 0, y + r + deep);
       q.addColorStop(0.2, c);
-      q.addColorStop(1, '#161514');
+      q.addColorStop(1, 'rgba(22,21,20,0)'); // darunter scheint die Kulisse durch
       g.fillStyle = q;
       g.beginPath();
       g.moveTo(...A);
@@ -2554,7 +2985,7 @@ function draw() {
   for (let t = 0; t < 3; t++) {
     const x = tx(t);
     hexPath(ctx, x, TY, R * 0.93);
-    ctx.strokeStyle = sel === t || (hintAt && hintAt.t === t) ? GOLD : '#35312d';
+    ctx.strokeStyle = sel === t || (hintAt && hintAt.t === t) ? GOLD : 'rgba(239,232,219,.2)';
     ctx.lineWidth = sel === t || (drag && drag.t === t) || (hintAt && hintAt.t === t) ? 3 : 1.5;
     ctx.stroke();
     const s = C.trayStack(L, st, t);
@@ -2620,6 +3051,7 @@ function fit() {
     root.style.height = '';
   }
   SCHNEE.fit();
+  HIMMEL.fit();
   if (!$('#game').hidden) resize();
   else if (stair.clientWidth !== mapW || stair.clientHeight !== mapV) drawMap(false);
 }
@@ -2635,7 +3067,7 @@ function watchSize() {
   if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', fitSoon);
   if (window.ResizeObserver) {
     const o = new ResizeObserver(() => requestAnimationFrame(fit));
-    for (const el of [cv, stair, $('#snow')]) o.observe(el);
+    for (const el of [cv, stair, $('#snow'), $('#sky')]) o.observe(el);
   }
 }
 
@@ -2669,6 +3101,7 @@ function openLevel(k) {
   note(0, 0.0002, 0.05);
   $('#map').hidden = true;
   $('#game').hidden = false;
+  HIMMEL.show('spiel');
   begin(k, g.m, g.u, g.h);
   cv.focus({ preventScroll: true });
 }
