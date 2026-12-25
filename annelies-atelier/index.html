@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#161514">
@@ -14,58 +14,510 @@
 <link rel="apple-touch-icon" sizes="180x180" href="symbol-180.png">
 <title>Annelies Atelier</title>
 <style>
-:root{--black:#161514;--slot:#23211f;--line:#3a3632;--gold:#cfa650;--gold-hi:#f3dc9c;--text:#efe8db;--soft:#a89f92}
-*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:var(--black);color:var(--text);font:500 17px/1.45 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
-[hidden]{display:none!important}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;padding:0 14px;touch-action:manipulation}
-button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
-.view{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.main-btn{background:var(--gold);color:#1b1508;font-weight:600;padding:0 26px;min-height:50px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 50' preserveAspectRatio='none'%3E%3Cpath d='M11.56 4.36Q14 0 19.00 0.00L20 0L20 50L19.00 50.00Q14 50 11.56 45.64L2.44 29.36Q0 25.0 2.44 20.64Z'/%3E%3C/svg%3E") left/20px 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 50' preserveAspectRatio='none'%3E%3Cpath d='M1.00 0.00Q6 0 8.44 4.36L17.56 20.64Q20 25.0 17.56 29.36L8.44 45.64Q6 50 1.00 50.00L0 50L0 0Z'/%3E%3C/svg%3E") right/20px 100% no-repeat,linear-gradient(#000 0 0) center/calc(100% - 32px) 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 50' preserveAspectRatio='none'%3E%3Cpath d='M11.56 4.36Q14 0 19.00 0.00L20 0L20 50L19.00 50.00Q14 50 11.56 45.64L2.44 29.36Q0 25.0 2.44 20.64Z'/%3E%3C/svg%3E") left/20px 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 50' preserveAspectRatio='none'%3E%3Cpath d='M1.00 0.00Q6 0 8.44 4.36L17.56 20.64Q20 25.0 17.56 29.36L8.44 45.64Q6 50 1.00 50.00L0 50L0 0Z'/%3E%3C/svg%3E") right/20px 100% no-repeat,linear-gradient(#000 0 0) center/calc(100% - 32px) 100% no-repeat}
-.main-btn:hover{background:#dcb765}.main-btn:focus-visible{outline:0;background:var(--gold-hi)}
-.quiet{color:var(--soft)}.quiet:hover{color:var(--text)}
+:root {
+  --black: #161514;
+  --slot: #23211f;
+  --line: #3a3632;
+  --gold: #cfa650;
+  --gold-hi: #f3dc9c;
+  --text: #efe8db;
+  --soft: #a89f92;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--text);
+  font:
+    500 17px/1.45 'Avenir Next',
+    Avenir,
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior: none;
+}
+[hidden] {
+  display: none !important;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 14px;
+  touch-action: manipulation;
+}
+button:focus-visible {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: 2px;
+}
+.view {
+  position: fixed;
+  inset: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.main-btn {
+  background: var(--gold);
+  color: #1b1508;
+  font-weight: 600;
+  padding: 0 26px;
+  min-height: 50px;
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 50' preserveAspectRatio='none'%3E%3Cpath d='M11.56 4.36Q14 0 19.00 0.00L20 0L20 50L19.00 50.00Q14 50 11.56 45.64L2.44 29.36Q0 25.0 2.44 20.64Z'/%3E%3C/svg%3E")
+      left/20px 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 50' preserveAspectRatio='none'%3E%3Cpath d='M1.00 0.00Q6 0 8.44 4.36L17.56 20.64Q20 25.0 17.56 29.36L8.44 45.64Q6 50 1.00 50.00L0 50L0 0Z'/%3E%3C/svg%3E")
+      right/20px 100% no-repeat,
+    linear-gradient(#000 0 0) center/calc(100% - 32px) 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 50' preserveAspectRatio='none'%3E%3Cpath d='M11.56 4.36Q14 0 19.00 0.00L20 0L20 50L19.00 50.00Q14 50 11.56 45.64L2.44 29.36Q0 25.0 2.44 20.64Z'/%3E%3C/svg%3E")
+      left/20px 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 50' preserveAspectRatio='none'%3E%3Cpath d='M1.00 0.00Q6 0 8.44 4.36L17.56 20.64Q20 25.0 17.56 29.36L8.44 45.64Q6 50 1.00 50.00L0 50L0 0Z'/%3E%3C/svg%3E")
+      right/20px 100% no-repeat,
+    linear-gradient(#000 0 0) center/calc(100% - 32px) 100% no-repeat;
+}
+.main-btn:hover {
+  background: #dcb765;
+}
+.main-btn:focus-visible {
+  outline: 0;
+  background: var(--gold-hi);
+}
+.quiet {
+  color: var(--soft);
+}
+.quiet:hover {
+  color: var(--text);
+}
 /* Karte */
-#map{display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;gap:6px}
-#map header{padding-top:clamp(16px,4vh,44px);display:flex;align-items:center;justify-content:center;gap:.3em;font-size:clamp(30px,min(7vh,8.5vw),68px)}
-#map .logo svg{display:block;width:auto;height:.98em}
-h1{font:500 1em/1.05 Futura,"Century Gothic","Avenir Next",sans-serif;letter-spacing:-.01em;color:var(--gold)}
-#stair{width:100%;height:100%;min-height:0;overflow:hidden auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask:linear-gradient(transparent,#000 90px,#000 calc(100% - 26px),transparent);mask:linear-gradient(transparent,#000 90px,#000 calc(100% - 26px),transparent)}#stair::-webkit-scrollbar{display:none}
-#comb{width:100%;display:block}
-#map footer{padding:4px 0 clamp(12px,3vh,32px);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
-.cell{cursor:pointer;outline:none}.cell text{font:500 23px Futura,"Century Gothic","Avenir Next",sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--text)}
-.cell.off{cursor:default}.cell.off text{fill:#6d665d}
-.cell:not(.off):hover .f{filter:brightness(1.25)}.cell:focus-visible .f{stroke:var(--gold-hi);stroke-width:2.5}
-.rise{animation:rise .9s cubic-bezier(.2,1.3,.4,1) both .15s}@keyframes rise{from{transform:translateY(16px);opacity:.2}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.rise{animation:none}}
-.piece{display:block;width:190px;height:190px;margin:0 auto 14px;filter:drop-shadow(0 10px 8px rgba(0,0,0,.55))}
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-.praise{color:var(--gold-hi)}.reset{padding:0;margin-top:14px;text-decoration:underline;text-underline-offset:4px}.warn{color:#ff8a72}
+#map {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 6px;
+}
+#map header {
+  padding-top: clamp(16px, 4vh, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  font-size: clamp(30px, min(7vh, 8.5vw), 68px);
+}
+#map .logo svg {
+  display: block;
+  width: auto;
+  height: 0.98em;
+}
+h1 {
+  font:
+    500 1em/1.05 Futura,
+    'Century Gothic',
+    'Avenir Next',
+    sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--gold);
+}
+#stair {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  -webkit-mask: linear-gradient(transparent, #000 90px, #000 calc(100% - 26px), transparent);
+  mask: linear-gradient(transparent, #000 90px, #000 calc(100% - 26px), transparent);
+}
+#stair::-webkit-scrollbar {
+  display: none;
+}
+#comb {
+  width: 100%;
+  display: block;
+}
+#map footer {
+  padding: 4px 0 clamp(12px, 3vh, 32px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+.cell {
+  cursor: pointer;
+  outline: none;
+}
+.cell text {
+  font:
+    500 23px Futura,
+    'Century Gothic',
+    'Avenir Next',
+    sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--text);
+}
+.cell:hover .f {
+  filter: brightness(1.25);
+}
+.cell:focus-visible .f {
+  stroke: var(--gold-hi);
+  stroke-width: 2.5;
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 1.3, 0.4, 1) both 0.15s;
+}
+@keyframes rise {
+  from {
+    transform: translateY(16px);
+    opacity: 0.2;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+}
+.piece {
+  display: block;
+  width: 190px;
+  height: 190px;
+  margin: 0 auto 14px;
+  filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.55));
+}
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.praise {
+  color: var(--gold-hi);
+}
+.reset {
+  padding: 0;
+  margin-top: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.warn {
+  color: #ff8a72;
+}
 /* Lob nach dem Level */
-#cheer{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;cursor:pointer;touch-action:manipulation;background:rgba(10,9,9,.6);animation:dim .2s both}
-#cheer>*{grid-area:1/1}#cheer .badge{filter:drop-shadow(0 13px 0 #7a5a22) drop-shadow(0 26px 16px rgba(0,0,0,.6))}
-#cheer .rim{background:linear-gradient(135deg,#f6e2a8,#d3aa55 45%,#94692a);padding:5px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 190' preserveAspectRatio='none'%3E%3Cpath d='M29.62 12.24Q34 0 47.00 0.00L48 0L48 190L47.00 190.00Q34 190 29.62 177.76L4.38 107.24Q0 95.0 4.38 82.76Z'/%3E%3C/svg%3E") left/48px 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 190' preserveAspectRatio='none'%3E%3Cpath d='M1.00 0.00Q14 0 18.38 12.24L43.62 82.76Q48 95.0 43.62 107.24L18.38 177.76Q14 190 1.00 190.00L0 190L0 0Z'/%3E%3C/svg%3E") right/48px 100% no-repeat,linear-gradient(#000 0 0) center/calc(100% - 88px) 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 190' preserveAspectRatio='none'%3E%3Cpath d='M29.62 12.24Q34 0 47.00 0.00L48 0L48 190L47.00 190.00Q34 190 29.62 177.76L4.38 107.24Q0 95.0 4.38 82.76Z'/%3E%3C/svg%3E") left/48px 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 190' preserveAspectRatio='none'%3E%3Cpath d='M1.00 0.00Q14 0 18.38 12.24L43.62 82.76Q48 95.0 43.62 107.24L18.38 177.76Q14 190 1.00 190.00L0 190L0 0Z'/%3E%3C/svg%3E") right/48px 100% no-repeat,linear-gradient(#000 0 0) center/calc(100% - 88px) 100% no-repeat}
-#cheer p{display:grid;place-items:center;width:min(560px,88vw);min-height:168px;padding:26px 54px;text-align:center;text-wrap:balance;font:500 clamp(25px,5.4vw,40px)/1.18 Futura,"Century Gothic","Avenir Next",sans-serif;color:var(--gold-hi);background:linear-gradient(#2b2723,#191715);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 180' preserveAspectRatio='none'%3E%3Cpath d='M27.98 11.31Q32 0 44.00 0.00L46 0L46 180L44.00 180.00Q32 180 27.98 168.69L4.02 101.31Q0 90.0 4.02 78.69Z'/%3E%3C/svg%3E") left/46px 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 180' preserveAspectRatio='none'%3E%3Cpath d='M2.00 0.00Q14 0 18.02 11.31L41.98 78.69Q46 90.0 41.98 101.31L18.02 168.69Q14 180 2.00 180.00L0 180L0 0Z'/%3E%3C/svg%3E") right/46px 100% no-repeat,linear-gradient(#000 0 0) center/calc(100% - 84px) 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 180' preserveAspectRatio='none'%3E%3Cpath d='M27.98 11.31Q32 0 44.00 0.00L46 0L46 180L44.00 180.00Q32 180 27.98 168.69L4.02 101.31Q0 90.0 4.02 78.69Z'/%3E%3C/svg%3E") left/46px 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 180' preserveAspectRatio='none'%3E%3Cpath d='M2.00 0.00Q14 0 18.02 11.31L41.98 78.69Q46 90.0 41.98 101.31L18.02 168.69Q14 180 2.00 180.00L0 180L0 0Z'/%3E%3C/svg%3E") right/46px 100% no-repeat,linear-gradient(#000 0 0) center/calc(100% - 84px) 100% no-repeat}
-#cheer i{width:var(--s);height:calc(var(--s)*.87);background:var(--c);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);animation:shard .95s cubic-bezier(.1,.7,.3,1) both .12s}
-.in0{animation:in0 .42s cubic-bezier(.2,1.5,.4,1) both}.in1{animation:in1 .55s cubic-bezier(.2,1.4,.4,1) both}.in2{animation:in2 .5s cubic-bezier(.2,1.3,.4,1) both}.in3{animation:in3 .5s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes dim{from{opacity:0}}@keyframes in0{from{transform:scale(2.6);opacity:0}}@keyframes in1{from{transform:perspective(900px) rotateX(-110deg);opacity:0}}@keyframes in2{from{transform:translateX(-90vw) rotate(-24deg)}}@keyframes in3{from{transform:scale(.1) rotate(-200deg);opacity:0}}
-@keyframes shard{from{transform:none;opacity:1}60%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--a)) scale(.5);opacity:0}}
-@media (prefers-reduced-motion:reduce){#cheer,#cheer .badge{animation:none}}
+#cheer {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: manipulation;
+  background: rgba(10, 9, 9, 0.6);
+  animation: dim 0.2s both;
+}
+#cheer > * {
+  grid-area: 1/1;
+}
+#cheer .badge {
+  filter: drop-shadow(0 13px 0 #7a5a22) drop-shadow(0 26px 16px rgba(0, 0, 0, 0.6));
+}
+#cheer .rim {
+  background: linear-gradient(135deg, #f6e2a8, #d3aa55 45%, #94692a);
+  padding: 5px;
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 190' preserveAspectRatio='none'%3E%3Cpath d='M29.62 12.24Q34 0 47.00 0.00L48 0L48 190L47.00 190.00Q34 190 29.62 177.76L4.38 107.24Q0 95.0 4.38 82.76Z'/%3E%3C/svg%3E")
+      left/48px 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 190' preserveAspectRatio='none'%3E%3Cpath d='M1.00 0.00Q14 0 18.38 12.24L43.62 82.76Q48 95.0 43.62 107.24L18.38 177.76Q14 190 1.00 190.00L0 190L0 0Z'/%3E%3C/svg%3E")
+      right/48px 100% no-repeat,
+    linear-gradient(#000 0 0) center/calc(100% - 88px) 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 190' preserveAspectRatio='none'%3E%3Cpath d='M29.62 12.24Q34 0 47.00 0.00L48 0L48 190L47.00 190.00Q34 190 29.62 177.76L4.38 107.24Q0 95.0 4.38 82.76Z'/%3E%3C/svg%3E")
+      left/48px 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 190' preserveAspectRatio='none'%3E%3Cpath d='M1.00 0.00Q14 0 18.38 12.24L43.62 82.76Q48 95.0 43.62 107.24L18.38 177.76Q14 190 1.00 190.00L0 190L0 0Z'/%3E%3C/svg%3E")
+      right/48px 100% no-repeat,
+    linear-gradient(#000 0 0) center/calc(100% - 88px) 100% no-repeat;
+}
+#cheer p {
+  display: grid;
+  place-items: center;
+  width: min(560px, 88vw);
+  min-height: 168px;
+  padding: 26px 54px;
+  text-align: center;
+  text-wrap: balance;
+  font:
+    500 clamp(25px, 5.4vw, 40px)/1.18 Futura,
+    'Century Gothic',
+    'Avenir Next',
+    sans-serif;
+  color: var(--gold-hi);
+  background: linear-gradient(#2b2723, #191715);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 180' preserveAspectRatio='none'%3E%3Cpath d='M27.98 11.31Q32 0 44.00 0.00L46 0L46 180L44.00 180.00Q32 180 27.98 168.69L4.02 101.31Q0 90.0 4.02 78.69Z'/%3E%3C/svg%3E")
+      left/46px 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 180' preserveAspectRatio='none'%3E%3Cpath d='M2.00 0.00Q14 0 18.02 11.31L41.98 78.69Q46 90.0 41.98 101.31L18.02 168.69Q14 180 2.00 180.00L0 180L0 0Z'/%3E%3C/svg%3E")
+      right/46px 100% no-repeat,
+    linear-gradient(#000 0 0) center/calc(100% - 84px) 100% no-repeat;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 180' preserveAspectRatio='none'%3E%3Cpath d='M27.98 11.31Q32 0 44.00 0.00L46 0L46 180L44.00 180.00Q32 180 27.98 168.69L4.02 101.31Q0 90.0 4.02 78.69Z'/%3E%3C/svg%3E")
+      left/46px 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 180' preserveAspectRatio='none'%3E%3Cpath d='M2.00 0.00Q14 0 18.02 11.31L41.98 78.69Q46 90.0 41.98 101.31L18.02 168.69Q14 180 2.00 180.00L0 180L0 0Z'/%3E%3C/svg%3E")
+      right/46px 100% no-repeat,
+    linear-gradient(#000 0 0) center/calc(100% - 84px) 100% no-repeat;
+}
+#cheer i {
+  width: var(--s);
+  height: calc(var(--s) * 0.87);
+  background: var(--c);
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  animation: shard 0.95s cubic-bezier(0.1, 0.7, 0.3, 1) both 0.12s;
+}
+.in0 {
+  animation: in0 0.42s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+.in1 {
+  animation: in1 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.in2 {
+  animation: in2 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.in3 {
+  animation: in3 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes in0 {
+  from {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes in1 {
+  from {
+    transform: perspective(900px) rotateX(-110deg);
+    opacity: 0;
+  }
+}
+@keyframes in2 {
+  from {
+    transform: translateX(-90vw) rotate(-24deg);
+  }
+}
+@keyframes in3 {
+  from {
+    transform: scale(0.1) rotate(-200deg);
+    opacity: 0;
+  }
+}
+@keyframes shard {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--x), var(--y)) rotate(var(--a)) scale(0.5);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cheer,
+  #cheer .badge {
+    animation: none;
+  }
+}
 /* Spiel */
-#game canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
-#top{position:absolute;left:0;right:0;top:env(safe-area-inset-top);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 8px;pointer-events:none}
-#top button{pointer-events:auto}#top>:last-child{justify-self:end}#top>:first-child{justify-self:start}
-#goals{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px;align-items:center;font:500 22px Futura,"Century Gothic","Avenir Next",sans-serif;font-variant-numeric:tabular-nums}
-.goal{display:flex;gap:8px;align-items:center}.goal i{width:24px;height:21px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 87' preserveAspectRatio='none'%3E%3Cpath d='M21.01 6.94Q25 0 33.00 0.00L67.00 0.00Q75 0 78.99 6.94L96.01 36.56Q100 43.5 96.01 50.44L78.99 80.06Q75 87 67.00 87.00L33.00 87.00Q25 87 21.01 80.06L3.99 50.44Q0 43.5 3.99 36.56Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 87' preserveAspectRatio='none'%3E%3Cpath d='M21.01 6.94Q25 0 33.00 0.00L67.00 0.00Q75 0 78.99 6.94L96.01 36.56Q100 43.5 96.01 50.44L78.99 80.06Q75 87 67.00 87.00L33.00 87.00Q25 87 21.01 80.06L3.99 50.44Q0 43.5 3.99 36.56Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.goal.ok{color:var(--gold)}.goal.pts{color:var(--soft)}.goal.low{color:#ff8a72}
-#say{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 62px);width:min(560px,92vw);text-align:center;color:var(--soft);pointer-events:none}
-#bar{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 8px);left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
-#bar button{pointer-events:auto}#bar button:disabled{opacity:.35;cursor:default}
-dialog{margin:auto;border:0;padding:30px 32px 26px;width:min(430px,90vw);max-height:88vh;overflow:auto;background:#24211f;color:var(--text);border-radius:4px;text-align:left}
-dialog::backdrop{background:rgba(10,9,9,.68)}
-dialog h2{font:500 30px/1.15 Futura,"Century Gothic","Avenir Next",sans-serif;color:var(--gold);margin-bottom:10px}
-dialog p,dialog li{margin-bottom:10px}dialog ul{padding-left:20px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
-label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}input{flex:none;width:20px;height:20px;accent-color:var(--gold)}
+#game canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+#top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: env(safe-area-inset-top);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 10px 8px;
+  pointer-events: none;
+}
+#top button {
+  pointer-events: auto;
+}
+#top > :last-child {
+  justify-self: end;
+}
+#top > :first-child {
+  justify-self: start;
+}
+#goals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 20px;
+  align-items: center;
+  font:
+    500 22px Futura,
+    'Century Gothic',
+    'Avenir Next',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.goal {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.goal i {
+  width: 24px;
+  height: 21px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 87' preserveAspectRatio='none'%3E%3Cpath d='M21.01 6.94Q25 0 33.00 0.00L67.00 0.00Q75 0 78.99 6.94L96.01 36.56Q100 43.5 96.01 50.44L78.99 80.06Q75 87 67.00 87.00L33.00 87.00Q25 87 21.01 80.06L3.99 50.44Q0 43.5 3.99 36.56Z'/%3E%3C/svg%3E")
+    center/100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 87' preserveAspectRatio='none'%3E%3Cpath d='M21.01 6.94Q25 0 33.00 0.00L67.00 0.00Q75 0 78.99 6.94L96.01 36.56Q100 43.5 96.01 50.44L78.99 80.06Q75 87 67.00 87.00L33.00 87.00Q25 87 21.01 80.06L3.99 50.44Q0 43.5 3.99 36.56Z'/%3E%3C/svg%3E")
+    center/100% 100% no-repeat;
+}
+.goal.ok {
+  color: var(--gold);
+}
+.goal.pts {
+  color: var(--soft);
+}
+.goal.low {
+  color: #ff8a72;
+}
+#say {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(env(safe-area-inset-top) + 62px);
+  width: min(560px, 92vw);
+  text-align: center;
+  color: var(--soft);
+  pointer-events: none;
+}
+#bar {
+  position: absolute;
+  bottom: calc(env(safe-area-inset-bottom) + 8px);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+#bar button {
+  pointer-events: auto;
+}
+#top button:disabled,
+#bar button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+dialog {
+  margin: auto;
+  border: 0;
+  padding: 30px 32px 26px;
+  width: min(430px, 90vw);
+  max-height: 88%;
+  overflow: auto;
+  background: #24211f;
+  color: var(--text);
+  border-radius: 4px;
+  text-align: left;
+}
+dialog::backdrop {
+  background: rgba(10, 9, 9, 0.68);
+}
+dialog h2 {
+  font:
+    500 30px/1.15 Futura,
+    'Century Gothic',
+    'Avenir Next',
+    sans-serif;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+dialog p,
+dialog li {
+  margin-bottom: 10px;
+}
+dialog ul {
+  padding-left: 20px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+  align-items: center;
+}
+label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--gold);
+}
+h2:focus {
+  outline: 0;
+}
+/* schmale Fenster und Telefone */
+@media (max-width: 559px) {
+  #goals {
+    font-size: 17px;
+    flex-wrap: nowrap;
+    gap: 14px;
+    white-space: nowrap;
+  }
+  .goal.pts {
+    display: none;
+  }
+  .goal i {
+    width: 18px;
+    height: 16px;
+  }
+  #say {
+    top: calc(env(safe-area-inset-top) + 56px);
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  #top button,
+  #bar button {
+    padding: 0 9px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -78,14 +530,14 @@ label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}in
 <section id="game" class="view" hidden>
   <canvas id="b" aria-hidden="true"></canvas>
   <canvas id="c" tabindex="0" aria-label="Spielfeld. Tasten 1 bis 3 wählen einen Stapel, Pfeiltasten ein Feld, Eingabe legt ab."></canvas>
-  <div id="top"><button id="back" class="quiet">Sammlung</button><div id="goals" aria-live="polite"></div><button class="quiet" data-open="help">Regeln</button></div>
+  <div id="top"><button id="back" class="quiet">Sammlung</button><div id="goals" aria-live="polite"></div><button class="quiet" id="rules" data-open="help">Regeln</button></div>
   <p id="say"></p>
   <div id="bar"><button id="undo">Zug zurück</button><button id="hint">Tipp</button><button id="again" class="quiet">Neu beginnen</button></div>
 </section>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div id="cheer" aria-hidden="true" hidden></div>
 <dialog id="help">
-  <h2>So geht’s</h2>
+  <h2 tabindex="-1" autofocus>So geht’s</h2>
   <ul>
     <li>Auf dem Feld liegen schon Stapel. Ihre Steine haben einen Goldrand. Ziel ist, dass sie alle zu Gold werden.</li>
     <li>Zieh einen Stapel von unten auf ein freies Feld. Oder tippe erst den Stapel an, dann das Feld. Du musst nicht warten, bis alles fertig gewandert ist.</li>
@@ -100,7 +552,7 @@ label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}in
   <label><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 9</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 10</span></div>
   <button class="quiet reset" id="reset">Fortschritt zurücksetzen</button>
 </dialog>
 <dialog id="sure"><h2>Alles zurücksetzen?</h2><p id="sureP"></p><div class="row"><button class="main-btn" id="sureNo" autofocus>Behalten</button><button class="warn" id="sureYes">Ja, alles löschen</button></div></dialog>
@@ -111,63 +563,159 @@ label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}in
 // Spielregeln ohne Darstellung. Läuft im Browser und in Node (Levelprüfung).
 const CORE = (() => {
   const JOKER = 6; // bunter Stein, nimmt neben anderen Stapeln deren beste Farbe an
-  const MARK = 8, CLEAR = 10; // so viele gleiche Steine oben verschwinden
-  function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const MARK = 8,
+    CLEAR = 10; // so viele gleiche Steine oben verschwinden
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
   const geoCache = new Map();
   // Spielfeld aus Spalten: o frei, . Lücke, L Schloss, P Startstapel, F Startstapel mit Spange.
   // Steine sind Farbnummern 0 bis 5. Steine der Startstapel tragen zusätzlich MARK (Goldrand) und müssen alle weg.
   // flip spiegelt nur die Lage auf dem Bildschirm (1 links/rechts, 2 oben/unten), die Nachbarschaften bleiben gleich.
   function geometry(cols, flip = 0) {
-    const key = cols.join('|') + flip; if (geoCache.has(key)) return geoCache.get(key);
-    const cells = [], S = Math.sqrt(3);
-    cols.forEach((c, i) => [...c].forEach((ch, j) => { if (ch !== '.') cells.push({ x: (i - (cols.length - 1) / 2) * (flip & 1 ? -1.5 : 1.5), y: (j - (c.length - 1) / 2) * (flip & 2 ? -S : S), ch }); }));
-    const nb = cells.map(a => cells.map((b, k) => Math.abs(Math.hypot(a.x - b.x, a.y - b.y) - S) < 0.01 ? k : -1).filter(k => k >= 0));
-    const g = { cells, nb }; geoCache.set(key, g); return g;
+    const key = cols.join('|') + flip;
+    if (geoCache.has(key)) return geoCache.get(key);
+    const cells = [],
+      S = Math.sqrt(3);
+    cols.forEach((c, i) =>
+      [...c].forEach((ch, j) => {
+        if (ch !== '.')
+          cells.push({
+            x: (i - (cols.length - 1) / 2) * (flip & 1 ? -1.5 : 1.5),
+            y: (j - (c.length - 1) / 2) * (flip & 2 ? -S : S),
+            ch,
+          });
+      }),
+    );
+    const nb = cells.map(a =>
+      cells.map((b, k) => (Math.abs(Math.hypot(a.x - b.x, a.y - b.y) - S) < 0.01 ? k : -1)).filter(k => k >= 0),
+    );
+    const g = { cells, nb };
+    geoCache.set(key, g);
+    return g;
   }
   function makeStack(r, L, kMax) {
-    const roll = r(), w = L.mix; let k = roll < w[0] ? 1 : roll < w[0] + w[1] ? 2 : 3; k = Math.min(k, kMax || 3, L.colors);
+    const roll = r(),
+      w = L.mix;
+    let k = roll < w[0] ? 1 : roll < w[0] + w[1] ? 2 : 3;
+    k = Math.min(k, kMax || 3, L.colors);
     const h = Math.max(k, L.h[0] + Math.floor(r() * (L.h[1] - L.h[0] + 1)));
-    const pool = Array.from({ length: L.colors }, (_, i) => i), cs = [];
+    const pool = Array.from({ length: L.colors }, (_, i) => i),
+      cs = [];
     while (cs.length < k) cs.push(pool.splice(Math.floor(r() * pool.length), 1)[0]);
-    const n = cs.map(() => 1); for (let i = k; i < h; i++) n[Math.floor(r() * k)]++;
+    const n = cs.map(() => 1);
+    for (let i = k; i < h; i++) n[Math.floor(r() * k)]++;
     return cs.flatMap((c, i) => Array(n[i]).fill(L.pal ? L.pal[c] : c)); // pal tauscht Farben, am Spielverlauf ändert das nichts
   }
   const streams = new WeakMap();
   function streamAt(L, i) {
-    let s = streams.get(L); if (!s) { s = { r: rng(L.seed), a: [], j: rng(L.seed + 99) }; s.next = L.joker ? 3 + Math.floor(s.j() * 5) : Infinity; streams.set(L, s); }
-    while (s.a.length <= i) if (s.a.length === s.next) { s.a.push([JOKER, JOKER, JOKER]); s.next += L.joker + Math.floor(s.j() * 4); } else s.a.push(makeStack(s.r, L));
+    let s = streams.get(L);
+    if (!s) {
+      s = { r: rng(L.seed), a: [], j: rng(L.seed + 99) };
+      s.next = L.joker ? 3 + Math.floor(s.j() * 5) : Infinity;
+      streams.set(L, s);
+    }
+    while (s.a.length <= i)
+      if (s.a.length === s.next) {
+        s.a.push([JOKER, JOKER, JOKER]);
+        s.next += L.joker + Math.floor(s.j() * 4);
+      } else s.a.push(makeStack(s.r, L));
     return s.a[i];
   }
   function start(L) {
-    const g = geometry(L.cols), r = rng(L.seed + 7777), locks = [...(L.locks || [])];
-    const st = { cells: g.cells.map(() => []), frozen: g.cells.map(c => c.ch === 'F'), lock: g.cells.map(c => c.ch === 'L' ? locks.shift() : 0), pos: 3, tray: [0, 1, 2], total: 0, moves: 0, pts: 0, sup: L.supply, marks: 0 };
-    g.cells.forEach((c, i) => { if (c.ch === 'P' || c.ch === 'F') {
-      let s, n = 0; do s = makeStack(r, { colors: L.colors, mix: L.pmix, h: L.ph, pal: L.pal }).map(c => c + MARK); while (n++ < 40 && g.nb[i].some(k => st.cells[k].length && top(st.cells[k]) === top(s)));
-      st.cells[i] = s; st.marks += s.length; } });
+    const g = geometry(L.cols),
+      r = rng(L.seed + 7777),
+      locks = [...(L.locks || [])];
+    const st = {
+      cells: g.cells.map(() => []),
+      frozen: g.cells.map(c => c.ch === 'F'),
+      lock: g.cells.map(c => (c.ch === 'L' ? locks.shift() : 0)),
+      pos: 3,
+      tray: [0, 1, 2],
+      total: 0,
+      moves: 0,
+      pts: 0,
+      sup: L.supply,
+      marks: 0,
+    };
+    g.cells.forEach((c, i) => {
+      if (c.ch === 'P' || c.ch === 'F') {
+        let s,
+          n = 0;
+        do s = makeStack(r, { colors: L.colors, mix: L.pmix, h: L.ph, pal: L.pal }).map(c => c + MARK);
+        while (n++ < 40 && g.nb[i].some(k => st.cells[k].length && top(st.cells[k]) === top(s)));
+        st.cells[i] = s;
+        st.marks += s.length;
+      }
+    });
     return st;
   }
   const top = s => s[s.length - 1] & 7;
-  function run(s) { let n = 0; const t = top(s); for (let i = s.length - 1; i >= 0 && (s[i] & 7) === t; i--) n++; return n; }
-  function layers(s) { let n = 0; for (let i = 0; i < s.length; i++) if (i === 0 || (s[i] & 7) !== (s[i - 1] & 7)) n++; return n; }
-  const clone = st => ({ cells: st.cells.slice(), frozen: st.frozen.slice(), lock: st.lock.slice(), pos: st.pos, tray: st.tray.slice(), total: st.total, moves: st.moves, pts: st.pts, sup: st.sup, marks: st.marks });
+  function run(s) {
+    let n = 0;
+    const t = top(s);
+    for (let i = s.length - 1; i >= 0 && (s[i] & 7) === t; i--) n++;
+    return n;
+  }
+  function layers(s) {
+    let n = 0;
+    for (let i = 0; i < s.length; i++) if (i === 0 || (s[i] & 7) !== (s[i - 1] & 7)) n++;
+    return n;
+  }
+  const clone = st => ({
+    cells: st.cells.slice(),
+    frozen: st.frozen.slice(),
+    lock: st.lock.slice(),
+    pos: st.pos,
+    tray: st.tray.slice(),
+    total: st.total,
+    moves: st.moves,
+    pts: st.pts,
+    sup: st.sup,
+    marks: st.marks,
+  });
   const canPlace = (st, i) => !st.cells[i].length && !st.lock[i];
-  const trayStack = (L, st, t) => st.tray[t] < 0 ? null : streamAt(L, st.tray[t]);
+  const trayStack = (L, st, t) => (st.tray[t] < 0 ? null : streamAt(L, st.tray[t]));
   const won = (L, st) => st.marks === 0;
   // Punkte: jeder Stein über zehn zählt vierfach, jeder weitere Goldstapel im selben Zug vervielfacht
   const points = (n, mult) => (n + 3 * (n - CLEAR)) * mult;
   const stuck = (L, st) => !won(L, st) && (st.sup <= 0 || !st.cells.some((_, i) => canPlace(st, i)));
   // Legt einen Stapel und löst alles auf. ev sammelt die Schritte für die Animation.
   function place(L, st0, t, at, ev) {
-    const g = geometry(L.cols), st = clone(st0);
-    st.cells[at] = streamAt(L, st.tray[t]); st.tray[t] = -1; st.moves++; st.sup--;
-    if (st.tray.every(x => x < 0)) { st.tray = [st.pos, st.pos + 1, st.pos + 2]; st.pos += 3; }
+    const g = geometry(L.cols),
+      st = clone(st0);
+    st.cells[at] = streamAt(L, st.tray[t]);
+    st.tray[t] = -1;
+    st.moves++;
+    st.sup--;
+    if (st.tray.every(x => x < 0)) {
+      st.tray = [st.pos, st.pos + 1, st.pos + 2];
+      st.pos += 3;
+    }
     return resolve(L, g, st, at, ev);
   }
   // Welche Farbe bringt dem Joker am meisten? Jede Nachbarfarbe wird einmal bis zum Ende durchgespielt.
   function jokerColor(L, g, st, i) {
-    let best = -1, bv = -Infinity;
-    for (const c of new Set(g.nb[i].filter(k => st.cells[k].length && !st.frozen[k] && top(st.cells[k]) !== JOKER).map(k => top(st.cells[k])))) {
-      const t = clone(st); t.cells[i] = st.cells[i].map(() => c); const e = resolve(L, g, t, i), v = (st.marks - e.marks) * 1000 + value(L, e); if (v > bv) { bv = v; best = c; } }
+    let best = -1,
+      bv = -Infinity;
+    for (const c of new Set(
+      g.nb[i].filter(k => st.cells[k].length && !st.frozen[k] && top(st.cells[k]) !== JOKER).map(k => top(st.cells[k])),
+    )) {
+      const t = clone(st);
+      t.cells[i] = st.cells[i].map(() => c);
+      const e = resolve(L, g, t, i),
+        v = (st.marks - e.marks) * 1000 + value(L, e);
+      if (v > bv) {
+        bv = v;
+        best = c;
+      }
+    }
     return best;
   }
   function resolve(L, g, st, active, ev) {
@@ -175,58 +723,150 @@ const CORE = (() => {
     for (;;) {
       let best = null;
       for (let a = 0; a < st.cells.length; a++) {
-        const A = st.cells[a]; if (!A.length || st.frozen[a]) continue;
-        for (const b of g.nb[a]) { if (b < a) continue; const B = st.cells[b]; if (!B.length || st.frozen[b] || top(A) !== top(B)) continue;
+        const A = st.cells[a];
+        if (!A.length || st.frozen[a]) continue;
+        for (const b of g.nb[a]) {
+          if (b < a) continue;
+          const B = st.cells[b];
+          if (!B.length || st.frozen[b] || top(A) !== top(B)) continue;
           // Regel: Der Stapel mit weniger Farben nimmt auf. Bei Gleichstand der zuletzt bewegte, sonst der höhere.
-          const la = layers(A), lb = layers(B); let to;
-          if (la !== lb) to = la < lb ? a : b; else if (a === active || b === active) to = active; else to = run(A) >= run(B) ? a : b;
-          const from = to === a ? b : a, score = (a === active || b === active ? 0 : 100) + Math.min(la, lb) * 10 + Math.max(la, lb);
+          const la = layers(A),
+            lb = layers(B);
+          let to;
+          if (la !== lb) to = la < lb ? a : b;
+          else if (a === active || b === active) to = active;
+          else to = run(A) >= run(B) ? a : b;
+          const from = to === a ? b : a,
+            score = (a === active || b === active ? 0 : 100) + Math.min(la, lb) * 10 + Math.max(la, lb);
           if (!best || score < best.score) best = { from, to, score };
-        } }
+        }
+      }
       if (best) {
-        const F = st.cells[best.from], n = run(F), c = top(F), tiles = F.slice(F.length - n).reverse(); // beim Umklappen dreht sich die Reihenfolge
-        st.cells[best.from] = F.slice(0, F.length - n); st.cells[best.to] = st.cells[best.to].concat(tiles);
-        if (ev) ev.push({ k: 'move', from: best.from, to: best.to, n, c, tiles }); active = best.to; continue;
+        const F = st.cells[best.from],
+          n = run(F),
+          c = top(F),
+          tiles = F.slice(F.length - n).reverse(); // beim Umklappen dreht sich die Reihenfolge
+        st.cells[best.from] = F.slice(0, F.length - n);
+        st.cells[best.to] = st.cells[best.to].concat(tiles);
+        if (ev) ev.push({ k: 'move', from: best.from, to: best.to, n, c, tiles });
+        active = best.to;
+        continue;
       }
       const i = st.cells.findIndex((s, k) => s.length >= CLEAR && !st.frozen[k] && run(s) >= CLEAR);
       if (i < 0) {
-        const j = st.cells.findIndex((s, k) => s.length && top(s) === JOKER && g.nb[k].some(q => st.cells[q].length && !st.frozen[q] && top(st.cells[q]) !== JOKER));
+        const j = st.cells.findIndex(
+          (s, k) =>
+            s.length && top(s) === JOKER && g.nb[k].some(q => st.cells[q].length && !st.frozen[q] && top(st.cells[q]) !== JOKER),
+        );
         if (j < 0) break;
-        const c = jokerColor(L, g, st, j); st.cells[j] = st.cells[j].map(() => c); if (ev) ev.push({ k: 'joker', at: j, c }); active = j; continue;
+        const c = jokerColor(L, g, st, j);
+        st.cells[j] = st.cells[j].map(() => c);
+        if (ev) ev.push({ k: 'joker', at: j, c });
+        active = j;
+        continue;
       }
-      const s = st.cells[i], n = run(s), c = top(s); st.cells[i] = s.slice(0, s.length - n); st.total += n; mult++; const marks = s.slice(s.length - n).filter(t => t & MARK).length; st.marks -= marks; const pts = points(n, mult), gain = mult > 1 ? 3 : 2; st.pts += pts; st.sup += gain; // Gold bringt Nachschub
-      const thaw = g.nb[i].filter(k => st.frozen[k]); thaw.forEach(k => st.frozen[k] = false);
-      const open = []; st.lock.forEach((v, k) => { if (v && st.total >= v) { st.lock[k] = 0; open.push(k); } });
-      if (ev) ev.push({ k: 'clear', at: i, n, c, thaw, open, pts, mult, gain, marks }); active = i;
+      const s = st.cells[i],
+        n = run(s),
+        c = top(s);
+      st.cells[i] = s.slice(0, s.length - n);
+      st.total += n;
+      mult++;
+      const marks = s.slice(s.length - n).filter(t => t & MARK).length;
+      st.marks -= marks;
+      const pts = points(n, mult),
+        gain = mult > 1 ? 3 : 2;
+      st.pts += pts;
+      st.sup += gain; // Gold bringt Nachschub
+      const thaw = g.nb[i].filter(k => st.frozen[k]);
+      thaw.forEach(k => (st.frozen[k] = false));
+      const open = [];
+      st.lock.forEach((v, k) => {
+        if (v && st.total >= v) {
+          st.lock[k] = 0;
+          open.push(k);
+        }
+      });
+      if (ev) ev.push({ k: 'clear', at: i, n, c, thaw, open, pts, mult, gain, marks });
+      active = i;
     }
     return st;
   }
   function value(L, st) {
-    const g = geometry(L.cols); let v = st.pts * .3 + Math.min(st.sup, 12) * 4 - st.marks * 7, free = 0;
-    for (let i = 0; i < st.cells.length; i++) { const s = st.cells[i];
-      if (!s.length) { if (!st.lock[i]) free++; continue; }
-      const r = run(s), l = layers(s); let m = 0; for (const t of s) if (t & MARK) m++;
-      v += r * r * (m ? .4 : .2) - (l - 1) * (m ? 6 : 3); if (st.frozen[i]) v -= 8;
+    const g = geometry(L.cols);
+    let v = st.pts * 0.3 + Math.min(st.sup, 12) * 4 - st.marks * 7,
+      free = 0;
+    for (let i = 0; i < st.cells.length; i++) {
+      const s = st.cells[i];
+      if (!s.length) {
+        if (!st.lock[i]) free++;
+        continue;
+      }
+      const r = run(s),
+        l = layers(s);
+      let m = 0;
+      for (const t of s) if (t & MARK) m++;
+      v += r * r * (m ? 0.4 : 0.2) - (l - 1) * (m ? 6 : 3);
+      if (st.frozen[i]) v -= 8;
       // Passt die Farbe darunter schon zu einem Nachbarn?
-      if (l > 1) { const u = s[s.length - r - 1] & 7; for (const k of g.nb[i]) if (st.cells[k].length && top(st.cells[k]) === u) { v += 2.5; break; } } }
-    v += free * 4; if (free < 3) v -= (3 - free) * 15; return v;
+      if (l > 1) {
+        const u = s[s.length - r - 1] & 7;
+        for (const k of g.nb[i])
+          if (st.cells[k].length && top(st.cells[k]) === u) {
+            v += 2.5;
+            break;
+          }
+      }
+    }
+    v += free * 4;
+    if (free < 3) v -= (3 - free) * 15;
+    return v;
   }
   const keyOf = st => st.cells.map(s => s.join(' ')).join(',') + '/' + st.tray.join(',');
   // Strahlsuche: liefert eine Zugfolge zum Sieg oder den besten Weg
   function search(L, st, width, depth) {
-    let beam = [{ st, path: [], v: 0 }], last = beam[0];
+    let beam = [{ st, path: [], v: 0 }],
+      last = beam[0];
     for (let d = 0; d < depth; d++) {
       const seen = new Map();
-      for (const b of beam) for (let t = 0; t < 3; t++) { if (b.st.tray[t] < 0) continue;
-        for (let i = 0; i < b.st.cells.length; i++) { if (!canPlace(b.st, i)) continue;
-          const n = place(L, b.st, t, i); const path = b.path.concat([[t, i]]);
-          if (won(L, n)) return { win: true, path };
-          if (stuck(L, n)) continue; const k = keyOf(n); if (!seen.has(k)) seen.set(k, { st: n, path, v: value(L, n) }); } }
-      if (!seen.size) break; beam = [...seen.values()].sort((a, b) => b.v - a.v).slice(0, width); last = beam[0];
+      for (const b of beam)
+        for (let t = 0; t < 3; t++) {
+          if (b.st.tray[t] < 0) continue;
+          for (let i = 0; i < b.st.cells.length; i++) {
+            if (!canPlace(b.st, i)) continue;
+            const n = place(L, b.st, t, i);
+            const path = b.path.concat([[t, i]]);
+            if (won(L, n)) return { win: true, path };
+            if (stuck(L, n)) continue;
+            const k = keyOf(n);
+            if (!seen.has(k)) seen.set(k, { st: n, path, v: value(L, n) });
+          }
+        }
+      if (!seen.size) break;
+      beam = [...seen.values()].sort((a, b) => b.v - a.v).slice(0, width);
+      last = beam[0];
     }
     return { win: false, path: last.path };
   }
-  return { CLEAR, MARK, JOKER, rng, geometry, streamAt, start, top, run, layers, clone, canPlace, trayStack, won, stuck, place, value, search };
+  return {
+    CLEAR,
+    MARK,
+    JOKER,
+    rng,
+    geometry,
+    streamAt,
+    start,
+    top,
+    run,
+    layers,
+    clone,
+    canPlace,
+    trayStack,
+    won,
+    stuck,
+    place,
+    value,
+    search,
+  };
 })();
 if (typeof module !== 'undefined') module.exports = CORE;
 
@@ -542,21 +1182,65 @@ if (typeof module !== "undefined") module.exports = VORRAT;
 // Ist auch der durchgespielt, kommen seine schwereren Level mit neuen Farben, gespiegelt und mit knapperem Vorrat wieder.
 // Farbtausch und Spiegelung ändern den Spielverlauf nicht, darum bleibt jedes Level lösbar und nichts muss auf dem iPad gerechnet werden.
 const ENDLOS = (LEVELS, VORRAT, CORE) => {
-  const MIX = [[.45, .55, 0], [.25, .55, .2], [.15, .5, .35]], PMIX = [[.6, .4, 0], [.1, .7, .2], [0, .5, .5]], WELLE = 6, SCHWER = 90; // ab hier wiederholen spätere Runden
-  const base = LEVELS.length, cache = new Map();
-  function unpack([cols, colors, m, pm, lo, hi, supply, need, seed, joker, par, locks]) { const L = { cols: cols.split('/'), colors, h: [3, 5], mix: MIX[m], pmix: PMIX[pm], ph: [lo, hi], supply, need, seed, joker, par }; if (locks) L.locks = locks; return L; }
+  const MIX = [
+      [0.45, 0.55, 0],
+      [0.25, 0.55, 0.2],
+      [0.15, 0.5, 0.35],
+    ],
+    PMIX = [
+      [0.6, 0.4, 0],
+      [0.1, 0.7, 0.2],
+      [0, 0.5, 0.5],
+    ],
+    WELLE = 6,
+    SCHWER = 90; // ab hier wiederholen spätere Runden
+  const base = LEVELS.length,
+    cache = new Map();
+  function unpack([cols, colors, m, pm, lo, hi, supply, need, seed, joker, par, locks]) {
+    const L = {
+      cols: cols.split('/'),
+      colors,
+      h: [3, 5],
+      mix: MIX[m],
+      pmix: PMIX[pm],
+      ph: [lo, hi],
+      supply,
+      need,
+      seed,
+      joker,
+      par,
+    };
+    if (locks) L.locks = locks;
+    return L;
+  }
   // Welcher Eintrag des Vorrats gehört zu Level n?
   function source(n) {
-    const i = n - base - 1; if (i < VORRAT.length) return i;
-    const span = VORRAT.length - SCHWER, waves = span / WELLE, k = i - VORRAT.length, round = Math.floor(k / span), wave = Math.floor(k % span / WELLE);
-    return SCHWER + ((wave * 7 + round * 11 + 3) % waves) * WELLE + k % WELLE;
+    const i = n - base - 1;
+    if (i < VORRAT.length) return i;
+    const span = VORRAT.length - SCHWER,
+      waves = span / WELLE,
+      k = i - VORRAT.length,
+      round = Math.floor(k / span),
+      wave = Math.floor((k % span) / WELLE);
+    return SCHWER + ((wave * 7 + round * 11 + 3) % waves) * WELLE + (k % WELLE);
   }
   function level(n) {
-    if (n <= base) return LEVELS[n - 1]; if (cache.has(n)) return cache.get(n);
-    const i = source(n), L = unpack(VORRAT[i]), r = CORE.rng(n * 7919), pal = [0, 1, 2, 3, 4, 5];
-    for (let k = 5; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [pal[k], pal[j]] = [pal[j], pal[k]]; } L.pal = pal; L.flip = Math.floor(r() * 4);
+    if (n <= base) return LEVELS[n - 1];
+    if (cache.has(n)) return cache.get(n);
+    const i = source(n),
+      L = unpack(VORRAT[i]),
+      r = CORE.rng(n * 7919),
+      pal = [0, 1, 2, 3, 4, 5];
+    for (let k = 5; k > 0; k--) {
+      const j = Math.floor(r() * (k + 1));
+      [pal[k], pal[j]] = [pal[j], pal[k]];
+    }
+    L.pal = pal;
+    L.flip = Math.floor(r() * 4);
     if (n - base > VORRAT.length && i % WELLE) L.supply = Math.max(L.need, L.supply - 1); // das erste Level jeder Welle bleibt zum Durchatmen
-    if (cache.size > 40) cache.clear(); cache.set(n, L); return L;
+    if (cache.size > 40) cache.clear();
+    cache.set(n, L);
+    return L;
   }
   return { level, source, unpack, MIX, PMIX, WELLE };
 };
@@ -564,49 +1248,197 @@ if (typeof module !== 'undefined') module.exports = ENDLOS;
 
 // Annelies Schmucksammlung: je Level ein gezeichnetes Schmuckstück (SVG, Kasten 100 x 100).
 const SCHMUCK = (() => {
-  const GEM = ['#cf5a4a', '#23958b', '#4365cd', '#9a72cf', '#8fab3f', '#e6dbc9'], NAME = ['Koralle', 'Türkis', 'Saphir', 'Amethyst', 'Peridot', 'Perle'];
-  const mix = (hex, f) => { const v = parseInt(hex.slice(1), 16); return 'rgb(' + [v >> 16, v >> 8 & 255, v & 255].map(c => Math.round(f < 0 ? c * (1 + f) : c + (255 - c) * f)) + ')'; };
-  const P = (cx, cy, r, i, k = 6, o = 0) => { const a = Math.PI * 2 * i / k + o; return [(cx + r * Math.cos(a)).toFixed(2), (cy + r * Math.sin(a)).toFixed(2)]; };
-  const u = 'url(#au)', path = (d, w = 5) => `<path d="${d}" fill="none" stroke="${u}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const GEM = ['#cf5a4a', '#23958b', '#4365cd', '#9a72cf', '#8fab3f', '#e6dbc9'],
+    NAME = ['Koralle', 'Türkis', 'Saphir', 'Amethyst', 'Peridot', 'Perle'];
+  const mix = (hex, f) => {
+    const v = parseInt(hex.slice(1), 16);
+    return 'rgb(' + [v >> 16, (v >> 8) & 255, v & 255].map(c => Math.round(f < 0 ? c * (1 + f) : c + (255 - c) * f)) + ')';
+  };
+  const P = (cx, cy, r, i, k = 6, o = 0) => {
+    const a = (Math.PI * 2 * i) / k + o;
+    return [(cx + r * Math.cos(a)).toFixed(2), (cy + r * Math.sin(a)).toFixed(2)];
+  };
+  const u = 'url(#au)',
+    path = (d, w = 5) =>
+      `<path d="${d}" fill="none" stroke="${u}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
   const dot = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${u}"/>`;
   // Stein mit Fassung; Perlen sind rund, alle anderen sechseckig geschliffen
   function gem(x, y, r, c) {
-    if (c === 5) return `<circle cx="${x}" cy="${y}" r="${r + 2.4}" fill="${u}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${GEM[5]}"/><circle cx="${x - r * .3}" cy="${y - r * .35}" r="${r * .3}" fill="#fff"/>`;
-    const o = Math.PI / 6, pts = q => [0, 1, 2, 3, 4, 5].map(i => P(x, y, q, i, 6, o).join(',')).join(' '), sh = [-.28, -.4, -.22, .22, .42, .12];
-    const w = 2 + r * .28; // runde Strichecken geben der Fassung weiche Kanten
-    let s = `<polygon points="${pts(r + 2.8 - w / 2 - .3)}" fill="${u}" stroke="${u}" stroke-width="${w}" stroke-linejoin="round"/><polygon points="${pts(r * .9)}" fill="${GEM[c]}" stroke="${GEM[c]}" stroke-width="${r * .17}" stroke-linejoin="round"/>`;
-    for (let i = 0; i < 6; i++) s += `<polygon points="${[P(x, y, r, i, 6, o), P(x, y, r, i + 1, 6, o), P(x, y, r * .55, i + 1, 6, o), P(x, y, r * .55, i, 6, o)].map(p => p.join(',')).join(' ')}" fill="${mix(GEM[c], sh[i])}"/>`;
+    if (c === 5)
+      return `<circle cx="${x}" cy="${y}" r="${r + 2.4}" fill="${u}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${GEM[5]}"/><circle cx="${x - r * 0.3}" cy="${y - r * 0.35}" r="${r * 0.3}" fill="#fff"/>`;
+    const o = Math.PI / 6,
+      pts = q => [0, 1, 2, 3, 4, 5].map(i => P(x, y, q, i, 6, o).join(',')).join(' '),
+      sh = [-0.28, -0.4, -0.22, 0.22, 0.42, 0.12];
+    const w = 2 + r * 0.28; // runde Strichecken geben der Fassung weiche Kanten
+    let s = `<polygon points="${pts(r + 2.8 - w / 2 - 0.3)}" fill="${u}" stroke="${u}" stroke-width="${w}" stroke-linejoin="round"/><polygon points="${pts(r * 0.9)}" fill="${GEM[c]}" stroke="${GEM[c]}" stroke-width="${r * 0.17}" stroke-linejoin="round"/>`;
+    for (let i = 0; i < 6; i++)
+      s += `<polygon points="${[P(x, y, r, i, 6, o), P(x, y, r, i + 1, 6, o), P(x, y, r * 0.55, i + 1, 6, o), P(x, y, r * 0.55, i, 6, o)].map(p => p.join(',')).join(' ')}" fill="${mix(GEM[c], sh[i])}"/>`;
     return s;
   }
   const circ = (x, y, r, w) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${u}" stroke-width="${w}"/>`;
   const T = {
     ring: (a, b, v) => circ(50, 62, 27, 7) + (v ? gem(32, 33, 8, b) + gem(68, 33, 8, b) : '') + gem(50, 26, v ? 13 : 15, a),
-    stecker: (a, b, v) => v ? [29, 71].map(x => gem(x, 36, 13, a) + dot(x, 56, 3) + gem(x, 71, 8, b)).join('') : gem(29, 50, 16, a) + gem(71, 50, 16, a),
-    haenger: (a, b, v) => [29, 71].map(x => path(`M${x} 27v-6a6 6 0 1 1 7-6`, 4) + (v ? gem(x, 38, 8, b) + gem(x, 66, 14, a) + dot(x, 88, 4) : dot(x, 33, 5) + gem(x, 58, 15, a))).join(''),
-    anhaenger: (a, b, v) => path('M12 8Q50 58 88 8', 3.5) + (v ? gem(50, 41, 8, b) + gem(50, 70, 17, a) : dot(50, 36, 5) + gem(50, 60, 19, a)),
-    reif: (a, b, v) => `<ellipse cx="50" cy="52" rx="38" ry="30" fill="none" stroke="${u}" stroke-width="8"/>` + (v ? gem(26, 74, 8, b) + gem(74, 74, 8, b) : '') + gem(50, 80, 12, a),
-    kette: (a, b, v) => { let s = path('M10 12Q14 74 50 76Q86 74 90 12', 3.5); [[15, 36], [27, 59], [73, 59], [85, 36]].forEach(([x, y], i) => s += v ? gem(x, y, 7, i % 3 ? b : a) : dot(x, y, 5)); return s + gem(50, 76, 14, a); },
-    blume: (a, b, v) => { let s = ''; const k = v ? 8 : 6; for (let i = 0; i < k; i++) { const [x, y] = P(50, 50, 30, i, k, -Math.PI / 2); s += gem(+x, +y, v ? 8 : 11, v && i % 2 ? b : a); } return s + gem(50, 50, v ? 14 : 13, b); },
-    kamm: (a, b) => { let s = ''; for (let i = 0; i < 7; i++) s += path(`M${20 + i * 10} 48V${88 - Math.abs(i - 3) * 3}`, 4); return s + path('M14 48Q50 26 86 48', 8) + gem(24, 36, 8, b) + gem(76, 36, 8, b) + gem(50, 27, 13, a); },
-    diadem: (a, b, v) => path('M10 76Q50 92 90 76', 6) + path('M10 76L18 48L32 68L50 26L68 68L82 48L90 76', 4.5) + gem(50, 25, 11, a) + gem(18, 47, 7, b) + gem(82, 47, 7, b) + (v ? gem(50, 70, 9, a) : ''),
-    stern: (a, b) => { let s = ''; for (let i = 0; i < 6; i++) { const [x, y] = P(50, 50, 38, i, 6, Math.PI / 6); s += path(`M50 50L${x} ${y}`, 6) + gem(+x, +y, 6, b); } return s + gem(50, 50, 17, a); },
-    falter: (a, b) => path('M50 28Q42 14 34 12M50 28Q58 14 66 12', 3) + gem(28, 38, 17, a) + gem(72, 38, 17, a) + gem(33, 68, 11, b) + gem(67, 68, 11, b) + path('M50 30V80', 7),
+    stecker: (a, b, v) =>
+      v
+        ? [29, 71].map(x => gem(x, 36, 13, a) + dot(x, 56, 3) + gem(x, 71, 8, b)).join('')
+        : gem(29, 50, 16, a) + gem(71, 50, 16, a),
+    haenger: (a, b, v) =>
+      [29, 71]
+        .map(
+          x =>
+            path(`M${x} 27v-6a6 6 0 1 1 7-6`, 4) +
+            (v ? gem(x, 38, 8, b) + gem(x, 66, 14, a) + dot(x, 88, 4) : dot(x, 33, 5) + gem(x, 58, 15, a)),
+        )
+        .join(''),
+    anhaenger: (a, b, v) =>
+      path('M12 8Q50 58 88 8', 3.5) + (v ? gem(50, 41, 8, b) + gem(50, 70, 17, a) : dot(50, 36, 5) + gem(50, 60, 19, a)),
+    reif: (a, b, v) =>
+      `<ellipse cx="50" cy="52" rx="38" ry="30" fill="none" stroke="${u}" stroke-width="8"/>` +
+      (v ? gem(26, 74, 8, b) + gem(74, 74, 8, b) : '') +
+      gem(50, 80, 12, a),
+    kette: (a, b, v) => {
+      let s = path('M10 12Q14 74 50 76Q86 74 90 12', 3.5);
+      [
+        [15, 36],
+        [27, 59],
+        [73, 59],
+        [85, 36],
+      ].forEach(([x, y], i) => (s += v ? gem(x, y, 7, i % 3 ? b : a) : dot(x, y, 5)));
+      return s + gem(50, 76, 14, a);
+    },
+    blume: (a, b, v) => {
+      let s = '';
+      const k = v ? 8 : 6;
+      for (let i = 0; i < k; i++) {
+        const [x, y] = P(50, 50, 30, i, k, -Math.PI / 2);
+        s += gem(+x, +y, v ? 8 : 11, v && i % 2 ? b : a);
+      }
+      return s + gem(50, 50, v ? 14 : 13, b);
+    },
+    kamm: (a, b) => {
+      let s = '';
+      for (let i = 0; i < 7; i++) s += path(`M${20 + i * 10} 48V${88 - Math.abs(i - 3) * 3}`, 4);
+      return s + path('M14 48Q50 26 86 48', 8) + gem(24, 36, 8, b) + gem(76, 36, 8, b) + gem(50, 27, 13, a);
+    },
+    diadem: (a, b, v) =>
+      path('M10 76Q50 92 90 76', 6) +
+      path('M10 76L18 48L32 68L50 26L68 68L82 48L90 76', 4.5) +
+      gem(50, 25, 11, a) +
+      gem(18, 47, 7, b) +
+      gem(82, 47, 7, b) +
+      (v ? gem(50, 70, 9, a) : ''),
+    stern: (a, b) => {
+      let s = '';
+      for (let i = 0; i < 6; i++) {
+        const [x, y] = P(50, 50, 38, i, 6, Math.PI / 6);
+        s += path(`M50 50L${x} ${y}`, 6) + gem(+x, +y, 6, b);
+      }
+      return s + gem(50, 50, 17, a);
+    },
+    falter: (a, b) =>
+      path('M50 28Q42 14 34 12M50 28Q58 14 66 12', 3) +
+      gem(28, 38, 17, a) +
+      gem(72, 38, 17, a) +
+      gem(33, 68, 11, b) +
+      gem(67, 68, 11, b) +
+      path('M50 30V80', 7),
     schluessel: (a, b) => circ(50, 28, 17, 6) + gem(50, 28, 10, a) + path('M50 48V90M50 88H66M50 76H62', 6) + gem(50, 56, 6, b),
-    mond: (a, b) => `<path d="M62 12A40 40 0 1 0 88 66A32 32 0 1 1 62 12Z" fill="${u}"/>` + gem(66, 44, 12, a) + gem(26, 40, 6, b) + gem(30, 64, 6, b) + gem(48, 80, 6, b),
-    krone: () => `<path d="M14 82L9 36L30 54L50 20L70 54L91 36L86 82Z" fill="${u}" stroke="${u}" stroke-width="5" stroke-linejoin="round"/>` + gem(50, 17, 8, 5) + gem(10, 34, 6, 0) + gem(90, 34, 6, 2) + gem(28, 70, 7, 3) + gem(72, 70, 7, 4) + gem(50, 62, 12, 1),
+    mond: (a, b) =>
+      `<path d="M62 12A40 40 0 1 0 88 66A32 32 0 1 1 62 12Z" fill="${u}"/>` +
+      gem(66, 44, 12, a) +
+      gem(26, 40, 6, b) +
+      gem(30, 64, 6, b) +
+      gem(48, 80, 6, b),
+    krone: () =>
+      `<path d="M14 82L9 36L30 54L50 20L70 54L91 36L86 82Z" fill="${u}" stroke="${u}" stroke-width="5" stroke-linejoin="round"/>` +
+      gem(50, 17, 8, 5) +
+      gem(10, 34, 6, 0) +
+      gem(90, 34, 6, 2) +
+      gem(28, 70, 7, 3) +
+      gem(72, 70, 7, 4) +
+      gem(50, 62, 12, 1),
   };
-  const L = [['stecker', 'Ohrstecker', 0], ['ring', 'Ring', 1], ['anhaenger', 'Anhänger', 2], ['haenger', 'Ohrhänger', 3], ['reif', 'Armreif', 1], ['blume', 'Blütenbrosche', 0, 5],
-    ['ring', 'Ring', 4], ['kette', 'Halskette', 2], ['stecker', 'Ohrstecker', 5], ['anhaenger', 'Anhänger', 0, 1, 1], ['reif', 'Armreif', 3, 5, 1], ['haenger', 'Ohrhänger', 1, 5, 1],
-    ['kamm', 'Haarkamm', 4, 5], ['ring', 'Ring', 2, 5, 1], ['blume', 'Blütenbrosche', 3, 4], ['kette', 'Halskette', 0, 5, 1], ['diadem', 'Diadem', 1, 5], ['anhaenger', 'Anhänger', 3, 2, 1],
-    ['stecker', 'Ohrstecker', 2], ['reif', 'Armreif', 4, 1, 1], ['blume', 'Blütenbrosche', 5, 2, 1], ['haenger', 'Ohrhänger', 0, 3, 1], ['kamm', 'Haarkamm', 2, 3], ['ring', 'Ring', 3, 1, 1],
-    ['kette', 'Halskette', 1, 2, 1], ['blume', 'Blütenbrosche', 0, 3, 1], ['anhaenger', 'Anhänger', 5, 4, 1], ['kette', 'Halskette', 3, 5, 1], ['diadem', 'Diadem', 2, 0, 1], ['krone', 'Krone', 0]];
+  const L = [
+    ['stecker', 'Ohrstecker', 0],
+    ['ring', 'Ring', 1],
+    ['anhaenger', 'Anhänger', 2],
+    ['haenger', 'Ohrhänger', 3],
+    ['reif', 'Armreif', 1],
+    ['blume', 'Blütenbrosche', 0, 5],
+    ['ring', 'Ring', 4],
+    ['kette', 'Halskette', 2],
+    ['stecker', 'Ohrstecker', 5],
+    ['anhaenger', 'Anhänger', 0, 1, 1],
+    ['reif', 'Armreif', 3, 5, 1],
+    ['haenger', 'Ohrhänger', 1, 5, 1],
+    ['kamm', 'Haarkamm', 4, 5],
+    ['ring', 'Ring', 2, 5, 1],
+    ['blume', 'Blütenbrosche', 3, 4],
+    ['kette', 'Halskette', 0, 5, 1],
+    ['diadem', 'Diadem', 1, 5],
+    ['anhaenger', 'Anhänger', 3, 2, 1],
+    ['stecker', 'Ohrstecker', 2],
+    ['reif', 'Armreif', 4, 1, 1],
+    ['blume', 'Blütenbrosche', 5, 2, 1],
+    ['haenger', 'Ohrhänger', 0, 3, 1],
+    ['kamm', 'Haarkamm', 2, 3],
+    ['ring', 'Ring', 3, 1, 1],
+    ['kette', 'Halskette', 1, 2, 1],
+    ['blume', 'Blütenbrosche', 0, 3, 1],
+    ['anhaenger', 'Anhänger', 5, 4, 1],
+    ['kette', 'Halskette', 3, 5, 1],
+    ['diadem', 'Diadem', 2, 0, 1],
+    ['krone', 'Krone', 0],
+  ];
   // Ab Level 31 entsteht die Sammlung aus Form, Steinpaar und Metall. 13 Formen, 30 Paare, 3 Metalle: 1170 verschiedene Stücke.
-  const FORM = [['stern', 'Sternbrosche'], ['ring', 'Ring'], ['falter', 'Schmetterling'], ['kette', 'Halskette'], ['stecker', 'Ohrstecker'], ['schluessel', 'Schlüsselanhänger'], ['reif', 'Armreif'], ['blume', 'Blütenbrosche'], ['mond', 'Mondbrosche'], ['haenger', 'Ohrhänger'], ['diadem', 'Diadem'], ['anhaenger', 'Anhänger'], ['kamm', 'Haarkamm']];
-  const PAIR = []; for (let a = 0; a < 6; a++) for (let b = 0; b < 6; b++) if (a !== b) PAIR.push([a, b]);
-  const METAL = [['au', 'Gold'], ['ro', 'Roségold'], ['we', 'Weißgold']];
-  function piece(n) { if (n <= L.length) return { l: L[n - 1], m: METAL[0] }; const i = n - L.length - 1, f = i % 13, q = (Math.floor(i / 13) * 37 + f * 47) % 90, [a, b] = PAIR[q % 30]; return { l: [...FORM[f], a, b, 1], m: METAL[Math.floor(q / 30)], neu: true }; }
-  const art = n => { const { l: [t, , a, b = 5, v = 0], m } = piece(n), s = T[t](a, b, v); return m[0] === 'au' ? s : s.replaceAll('url(#au)', `url(#${m[0]})`); };
-  const name = n => { const { l: [t, w, a, b], m, neu } = piece(n); return t === 'krone' ? 'Krone mit allen Steinen' : `${w}${neu ? ' aus ' + m[1] : ''} mit ${NAME[a]}` + (b !== undefined ? ` und ${NAME[b]}` : ''); };
+  const FORM = [
+    ['stern', 'Sternbrosche'],
+    ['ring', 'Ring'],
+    ['falter', 'Schmetterling'],
+    ['kette', 'Halskette'],
+    ['stecker', 'Ohrstecker'],
+    ['schluessel', 'Schlüsselanhänger'],
+    ['reif', 'Armreif'],
+    ['blume', 'Blütenbrosche'],
+    ['mond', 'Mondbrosche'],
+    ['haenger', 'Ohrhänger'],
+    ['diadem', 'Diadem'],
+    ['anhaenger', 'Anhänger'],
+    ['kamm', 'Haarkamm'],
+  ];
+  const PAIR = [];
+  for (let a = 0; a < 6; a++) for (let b = 0; b < 6; b++) if (a !== b) PAIR.push([a, b]);
+  const METAL = [
+    ['au', 'Gold'],
+    ['ro', 'Roségold'],
+    ['we', 'Weißgold'],
+  ];
+  function piece(n) {
+    if (n <= L.length) return { l: L[n - 1], m: METAL[0] };
+    const i = n - L.length - 1,
+      f = i % 13,
+      q = (Math.floor(i / 13) * 37 + f * 47) % 90,
+      [a, b] = PAIR[q % 30];
+    return { l: [...FORM[f], a, b, 1], m: METAL[Math.floor(q / 30)], neu: true };
+  }
+  const art = n => {
+    const {
+        l: [t, , a, b = 5, v = 0],
+        m,
+      } = piece(n),
+      s = T[t](a, b, v);
+    return m[0] === 'au' ? s : s.replaceAll('url(#au)', `url(#${m[0]})`);
+  };
+  const name = n => {
+    const {
+      l: [t, w, a, b],
+      m,
+      neu,
+    } = piece(n);
+    return t === 'krone'
+      ? 'Krone mit allen Steinen'
+      : `${w}${neu ? ' aus ' + m[1] : ''} mit ${NAME[a]}` + (b !== undefined ? ` und ${NAME[b]}` : '');
+  };
   return { art, name, NAME };
 })();
 if (typeof module !== 'undefined') module.exports = SCHMUCK;
@@ -614,45 +1446,252 @@ if (typeof module !== 'undefined') module.exports = SCHMUCK;
 // Leiser Schneefall auf eigener Ebene. Bleibt auf Stapeln liegen und rutscht ab, sobald sich ein Stapel bewegt.
 // Die Ebene läuft getrennt vom Spielfeld mit halber Bildrate, damit Tippen und Legen nicht warten müssen.
 const SCHNEE = (() => {
-  const c = document.querySelector('#snow'), g = c.getContext('2d'); let W = 0, H = 0, on = false, flakes = [], bits = [], last = 0, drawn = 0, slow = 0, want = 46, raf = 0, spr = [], hooks = {};
-  let felt = 0, lean = 0, tipped = 0; // seitliche Neigung: gemessen und geglättet, als Sinus von -1 (links) bis 1 (rechts)
-  const slope = () => Math.max(-2.2, Math.min(2.2, 1.3 * lean / Math.sqrt(1.02 - lean * lean)));
+  const c = document.querySelector('#snow'),
+    g = c.getContext('2d');
+  let W = 0,
+    H = 0,
+    on = false,
+    flakes = [],
+    bits = [],
+    last = 0,
+    drawn = 0,
+    slow = 0,
+    want = 46,
+    raf = 0,
+    spr = [],
+    hooks = {};
+  let felt = 0,
+    lean = 0,
+    tipped = 0; // seitliche Neigung: gemessen und geglättet, als Sinus von -1 (links) bis 1 (rechts)
+  const slope = () => Math.max(-2.2, Math.min(2.2, (1.3 * lean) / Math.sqrt(1.02 - lean * lean)));
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  for (const r of [1.6, 2.4, 3.4]) { const k = document.createElement('canvas'); k.width = k.height = 16; const q = k.getContext('2d'), f = q.createRadialGradient(8, 8, 0, 8, 8, r * 1.7); f.addColorStop(0, '#fff'); f.addColorStop(.45, 'rgba(255,255,255,.85)'); f.addColorStop(1, 'rgba(255,255,255,0)'); q.fillStyle = f; q.fillRect(0, 0, 16, 16); spr.push(k); }
-  const size = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
-  function make(top) { const z = Math.floor(Math.random() * 3); return { x: Math.random() * W, y: top ? -10 : Math.random() * H, z, v: 16 + z * 10 + Math.random() * 10, a: Math.random() * 7, w: 6 + Math.random() * 12, o: .35 + z * .2, to: null }; }
-  function aim(f) { const t = hooks.targets && !tipped && Math.random() < .42 ? hooks.targets() : null; if (t) { f.to = t; f.x = t.x; } return f; }
+  for (const r of [1.6, 2.4, 3.4]) {
+    const k = document.createElement('canvas');
+    k.width = k.height = 16;
+    const q = k.getContext('2d'),
+      f = q.createRadialGradient(8, 8, 0, 8, 8, r * 1.7);
+    f.addColorStop(0, '#fff');
+    f.addColorStop(0.45, 'rgba(255,255,255,.85)');
+    f.addColorStop(1, 'rgba(255,255,255,0)');
+    q.fillStyle = f;
+    q.fillRect(0, 0, 16, 16);
+    spr.push(k);
+  }
+  const size = () => {
+    W = c.width = c.clientWidth;
+    H = c.height = c.clientHeight;
+  };
+  function make(top) {
+    const z = Math.floor(Math.random() * 3);
+    return {
+      x: Math.random() * W,
+      y: top ? -10 : Math.random() * H,
+      z,
+      v: 16 + z * 10 + Math.random() * 10,
+      a: Math.random() * 7,
+      w: 6 + Math.random() * 12,
+      o: 0.35 + z * 0.2,
+      to: null,
+    };
+  }
+  function aim(f) {
+    const t = hooks.targets && !tipped && Math.random() < 0.42 ? hooks.targets() : null;
+    if (t) {
+      f.to = t;
+      f.x = t.x;
+    }
+    return f;
+  }
   function frame(now) {
-    raf = requestAnimationFrame(frame); const gap = now - last; last = now;
-    slow = slow * .97 + (gap > 26 && gap < 200 ? .03 : 0); if (slow > .5 && want > 16) { want -= 10; slow = 0; } // langsames Gerät: weniger Flocken
+    raf = requestAnimationFrame(frame);
+    const gap = now - last;
+    last = now;
+    slow = slow * 0.97 + (gap > 26 && gap < 200 ? 0.03 : 0);
+    if (slow > 0.5 && want > 16) {
+      want -= 10;
+      slow = 0;
+    } // langsames Gerät: weniger Flocken
     if (now - drawn < (hooks.busy && hooks.busy() ? 48 : 30)) return; // beim Ziehen und Wandern hat das Spielfeld Vorrang
-    const dt = Math.min(.06, (now - drawn) / 1000); drawn = now; g.clearRect(0, 0, W, H);
-    lean += (felt - lean) * (1 - Math.exp(-dt * 6)); const sl = slope();
-    if (!tipped && Math.abs(lean) > .5) { tipped = Math.sign(lean); forget(); if (hooks.slide) hooks.slide(tipped); } else if (tipped && Math.abs(lean) < .38) tipped = 0; // ab 30 Grad rutscht alles ab, unter gut 22 Grad bleibt wieder etwas liegen
-    if (flakes.length < want && Math.random() < .5) flakes.push(aim(make(true)));
-    flakes = flakes.filter(f => { f.y += f.v * dt; f.a += dt * .8; if (f.to) f.x = f.to.x - sl * Math.max(0, f.to.y - f.y); else { f.x += f.v * sl * dt; if (f.x > W + 24) f.x = -20; else if (f.x < -24) f.x = W + 20; }
+    const dt = Math.min(0.06, (now - drawn) / 1000);
+    drawn = now;
+    g.clearRect(0, 0, W, H);
+    lean += (felt - lean) * (1 - Math.exp(-dt * 6));
+    const sl = slope();
+    if (!tipped && Math.abs(lean) > 0.5) {
+      tipped = Math.sign(lean);
+      forget();
+      if (hooks.slide) hooks.slide(tipped);
+    } else if (tipped && Math.abs(lean) < 0.38) tipped = 0; // ab 30 Grad rutscht alles ab, unter gut 22 Grad bleibt wieder etwas liegen
+    if (flakes.length < want && Math.random() < 0.5) flakes.push(aim(make(true)));
+    flakes = flakes.filter(f => {
+      f.y += f.v * dt;
+      f.a += dt * 0.8;
+      if (f.to) f.x = f.to.x - sl * Math.max(0, f.to.y - f.y);
+      else {
+        f.x += f.v * sl * dt;
+        if (f.x > W + 24) f.x = -20;
+        else if (f.x < -24) f.x = W + 20;
+      }
       const x = f.x + Math.sin(f.a) * f.w * (f.to ? Math.min(1, Math.max(0, f.to.y - f.y) / 120) : 1);
-      if (f.to && f.y >= f.to.y) { hooks.land(f.to); return false; } if (f.y > H + 8) return false;
-      g.globalAlpha = f.o; g.drawImage(spr[f.z], x - 8, f.y - 8); return true; });
-    bits = bits.filter(b => { b.t += dt; if (b.t > b.len) return false; b.vy += 520 * dt; b.vx += 420 * sl * dt; b.x += b.vx * dt; b.y += b.vy * dt; g.globalAlpha = Math.min(1, 2.2 * (1 - b.t / b.len)); g.fillStyle = b.c; g.beginPath(); g.ellipse(b.x, b.y, b.r, b.r * .75, 0, 0, 7); g.fill(); return true; });
+      if (f.to && f.y >= f.to.y) {
+        hooks.land(f.to);
+        return false;
+      }
+      if (f.y > H + 8) return false;
+      g.globalAlpha = f.o;
+      g.drawImage(spr[f.z], x - 8, f.y - 8);
+      return true;
+    });
+    bits = bits.filter(b => {
+      b.t += dt;
+      if (b.t > b.len) return false;
+      b.vy += 520 * dt;
+      b.vx += 420 * sl * dt;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      g.globalAlpha = Math.min(1, 2.2 * (1 - b.t / b.len));
+      g.fillStyle = b.c;
+      g.beginPath();
+      g.ellipse(b.x, b.y, b.r, b.r * 0.75, 0, 0, 7);
+      g.fill();
+      return true;
+    });
     g.globalAlpha = 1;
   }
   // Schnee rutscht vom Stapel: Klümpchen über die Kante, dazu etwas Pulver
-  function shed(x, y, R, level, dir = 0) { if (!on) return; const k = Math.round(6 + level * 16); for (let i = 0; i < k; i++) { const a = Math.random() * Math.PI * 2, big = i < k * .45; bits.push({ x: x + Math.cos(a) * R * .75, y: y + Math.sin(a) * R * .5, vx: Math.cos(a) * R * (.5 + Math.random() * .9) + dir * R * (1 + Math.random() * 1.6), vy: -R * (.1 + Math.random() * .7), r: big ? R * (.04 + Math.random() * .06) * (.6 + level * .6) : 1 + Math.random() * 1.2, c: Math.random() < .3 ? '#cfdcea' : '#fff', t: 0, len: .45 + Math.random() * .4 }); } }
-  function set(v) { v = v && !calm; if (v === on) return; on = v; cancelAnimationFrame(raf); if (on) { size(); flakes = [...Array(want)].map(() => make(false)); bits = []; last = drawn = performance.now(); raf = requestAnimationFrame(frame); } else { flakes = []; bits = []; g.clearRect(0, 0, W, H); } }
+  function shed(x, y, R, level, dir = 0) {
+    if (!on) return;
+    const k = Math.round(6 + level * 16);
+    for (let i = 0; i < k; i++) {
+      const a = Math.random() * Math.PI * 2,
+        big = i < k * 0.45;
+      bits.push({
+        x: x + Math.cos(a) * R * 0.75,
+        y: y + Math.sin(a) * R * 0.5,
+        vx: Math.cos(a) * R * (0.5 + Math.random() * 0.9) + dir * R * (1 + Math.random() * 1.6),
+        vy: -R * (0.1 + Math.random() * 0.7),
+        r: big ? R * (0.04 + Math.random() * 0.06) * (0.6 + level * 0.6) : 1 + Math.random() * 1.2,
+        c: Math.random() < 0.3 ? '#cfdcea' : '#fff',
+        t: 0,
+        len: 0.45 + Math.random() * 0.4,
+      });
+    }
+  }
+  function set(v) {
+    v = v && !calm;
+    if (v === on) return;
+    on = v;
+    cancelAnimationFrame(raf);
+    if (on) {
+      size();
+      flakes = [...Array(want)].map(() => make(false));
+      bits = [];
+      last = drawn = performance.now();
+      raf = requestAnimationFrame(frame);
+    } else {
+      flakes = [];
+      bits = [];
+      g.clearRect(0, 0, W, H);
+    }
+  }
   // Fallende Flocken, deren Stapel nicht mehr da ist, fallen einfach weiter
-  function forget() { flakes.forEach(f => f.to = null); }
+  function forget() {
+    flakes.forEach(f => (f.to = null));
+  }
   // Lagesensor. Aus den Winkeln wird die Richtung der Schwerkraft in der Bildschirmebene, das klappt aufrecht wie flach auf dem Schoß.
-  function feel(e) { if (e.beta === null || e.gamma === null) return; const q = Math.PI / 180, b = e.beta * q, c = e.gamma * q, gx = Math.cos(b) * Math.sin(c), gy = -Math.sin(b), t = (typeof window.orientation === 'number' ? window.orientation : screen.orientation ? screen.orientation.angle : 0) * q;
-    const v = gx * Math.cos(t) - gy * Math.sin(t); felt = Math.abs(v) < .06 ? 0 : Math.max(-1, Math.min(1, v)); }
+  function feel(e) {
+    if (e.beta === null || e.gamma === null) return;
+    const q = Math.PI / 180,
+      b = e.beta * q,
+      c = e.gamma * q,
+      gx = Math.cos(b) * Math.sin(c),
+      gy = -Math.sin(b),
+      t = (typeof window.orientation === 'number' ? window.orientation : screen.orientation ? screen.orientation.angle : 0) * q;
+    const v = gx * Math.cos(t) - gy * Math.sin(t);
+    felt = Math.abs(v) < 0.06 ? 0 : Math.max(-1, Math.min(1, v));
+  }
   let feeling = false;
-  function tilt(v) { if (v === feeling) return; feeling = v; felt = 0; v ? addEventListener('deviceorientation', feel) : removeEventListener('deviceorientation', feel); }
+  function tilt(v) {
+    if (v === feeling) return;
+    feeling = v;
+    felt = 0;
+    v ? addEventListener('deviceorientation', feel) : removeEventListener('deviceorientation', feel);
+  }
   // Schneehauben in sechs Höhen, einmal vorgezeichnet; die Mitte mit der Zahl bleibt frei
-  function caps(R, K, D) { const out = []; for (let l = 1; l <= 6; l++) { const k = document.createElement('canvas'), w = R * 2.2; k.width = k.height = Math.ceil(w * D); const q = k.getContext('2d'); q.scale(D, D); let s = 11; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647; const p = []; const edge = a => { const m = ((a % 60) + 60) % 60 - 30; return R * .9 * Math.cos(Math.PI / 6) / Math.cos(m * Math.PI / 180); };
-      for (let i = 0; i < 46; i++) { const back = i < 32, a = back ? 188 + i * 5.3 : 18 + (i - 32) * 10.4, big = (back ? .035 + l * .019 : l * .011) * (.7 + rnd() * .6), e = edge(a) * (.93 - rnd() * .02 * l); if (rnd() > (back ? .5 + l * .1 : l * .16)) continue; const t = a * Math.PI / 180; p.push([w / 2 + e * Math.cos(t), w / 2 + e * K * Math.sin(t), big * R]); }
-      for (const [c, dy] of [['#9db3c9', .035], ['#f7fbff', 0]]) { q.fillStyle = c; for (const [x, y, r] of p) { q.beginPath(); q.ellipse(x, y + R * dy, r * 1.35, r, 0, 0, 7); q.fill(); } } out.push(k); } return out; }
-  addEventListener('resize', () => { if (on) size(); });
-  return { set, shed, caps, forget, hooks, tilt, calm, get lean() { return lean; }, get slope() { return slope(); }, get on() { return on; }, get count() { return flakes.length; } };
+  function caps(R, K, D) {
+    const out = [];
+    for (let l = 1; l <= 6; l++) {
+      const k = document.createElement('canvas'),
+        w = R * 2.2;
+      k.width = k.height = Math.ceil(w * D);
+      const q = k.getContext('2d');
+      q.scale(D, D);
+      let s = 11;
+      const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+      const p = [];
+      const edge = a => {
+        const m = (((a % 60) + 60) % 60) - 30;
+        return (R * 0.9 * Math.cos(Math.PI / 6)) / Math.cos((m * Math.PI) / 180);
+      };
+      for (let i = 0; i < 46; i++) {
+        const back = i < 32,
+          a = back ? 188 + i * 5.3 : 18 + (i - 32) * 10.4,
+          big = (back ? 0.035 + l * 0.019 : l * 0.011) * (0.7 + rnd() * 0.6),
+          e = edge(a) * (0.93 - rnd() * 0.02 * l);
+        if (rnd() > (back ? 0.5 + l * 0.1 : l * 0.16)) continue;
+        const t = (a * Math.PI) / 180;
+        p.push([w / 2 + e * Math.cos(t), w / 2 + e * K * Math.sin(t), big * R]);
+      }
+      for (const [c, dy] of [
+        ['#9db3c9', 0.035],
+        ['#f7fbff', 0],
+      ]) {
+        q.fillStyle = c;
+        for (const [x, y, r] of p) {
+          q.beginPath();
+          q.ellipse(x, y + R * dy, r * 1.35, r, 0, 0, 7);
+          q.fill();
+        }
+      }
+      out.push(k);
+    }
+    return out;
+  }
+  // Nach dem Drehen: Fläche übernehmen und die Flocken neu verteilen
+  function fit() {
+    if (!on || (W === c.clientWidth && H === c.clientHeight)) return;
+    const w = W || 1,
+      h = H || 1;
+    forget();
+    size();
+    for (const f of flakes) {
+      f.x *= W / w;
+      f.y *= H / h;
+    }
+    bits = [];
+  }
+  return {
+    fit,
+    set,
+    shed,
+    caps,
+    forget,
+    hooks,
+    tilt,
+    calm,
+    get lean() {
+      return lean;
+    },
+    get slope() {
+      return slope();
+    },
+    get on() {
+      return on;
+    },
+    get count() {
+      return flakes.length;
+    },
+  };
 })();
 
 // Lob nach jedem geschafften Level. Neue Sprüche einfach hinten anhängen, Reihenfolge nicht ändern.
@@ -678,283 +1717,1549 @@ const SPRUECHE = [
 </script>
 <script>
 'use strict';
-const $ = s => document.querySelector(s), C = CORE;
+const $ = s => document.querySelector(s),
+  C = CORE;
 const COL = ['#cf5a4a', '#23958b', '#4365cd', '#9a72cf', '#8fab3f', '#e6dbc9'];
 const LEVEL = ENDLOS(LEVELS, VORRAT, CORE).level; // Level n, ohne Ende
-const NAMES = SCHMUCK.NAME, GOLD = '#d3aa55';
-const TIPS = { 1: 'Die Steine mit Goldrand müssen alle weg. Zieh einen Stapel von unten daneben, gleiche Farben wandern zusammen.', 2: 'Ab zehn gleichen Steinen wird ein Stapel zu Gold und füllt deinen Vorrat auf.', 3: 'Der Stapel mit weniger Farben nimmt die Steine auf. Damit kannst du planen.', 4: 'Unter der obersten Farbe liegt oft schon die nächste. Leg sie so frei, dass sie gleich weiterwandert.', 5: 'Werden in einem Zug mehrere Stapel zu Gold, gibt es mehr Nachschub.', 7: 'Gesperrte Felder öffnen sich, sobald genug Steine zu Gold geworden sind.', 13: 'Stapel mit goldener Spange lösen sich, wenn daneben ein Stapel zu Gold wird.' };
-const UNDOS = 3, HINTS = 2;
+const GOLD = '#d3aa55';
+const TIPS = {
+  1: 'Die Steine mit Goldrand müssen alle weg. Zieh einen Stapel von unten daneben, gleiche Farben wandern zusammen.',
+  2: 'Ab zehn gleichen Steinen wird ein Stapel zu Gold und füllt deinen Vorrat auf.',
+  3: 'Der Stapel mit weniger Farben nimmt die Steine auf. Damit kannst du planen.',
+  4: 'Unter der obersten Farbe liegt oft schon die nächste. Leg sie so frei, dass sie gleich weiterwandert.',
+  5: 'Werden in einem Zug mehrere Stapel zu Gold, gibt es mehr Nachschub.',
+  7: 'Gesperrte Felder öffnen sich, sobald genug Steine zu Gold geworden sind.',
+  13: 'Stapel mit goldener Spange lösen sich, wenn daneben ein Stapel zu Gold wird.',
+};
+const UNDOS = 3,
+  HINTS = 2;
 // ---------- Spielstand ----------
-const KEY = 'annelies-atelier-2'; let save = { done: {}, sound: true, sym: false, game: null };
-try { save = Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
-if (save.game && save.game.v !== 5) save.game = null; // Level sind neu, die Sammlung bleibt
-const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
+const KEY = 'annelies-atelier-2';
+// done: fertige Level mit Zahl der Stapel, game: das laufende Level, side: angefangene Wiederholungen und andere offene Level
+const GAME = 5; // Nummer der Levelfassung, bei geänderten Leveln erhöhen
+let save = { done: {}, sound: true, sym: false, game: null, side: {} };
+try {
+  save = Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}'));
+} catch (e) {}
+if (save.game && save.game.v !== GAME) save.game = null; // Level sind neu, die Sammlung bleibt
+for (const k in save.side) if (save.side[k].v !== GAME) delete save.side[k];
+const store = () => {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(save));
+  } catch (e) {}
+};
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const last = () => { let m = 0; for (const k in save.done) m = Math.max(m, +k); return m; };
-const isOpen = n => n <= last() + 2; // das aktuelle und eins danach, falls eines gerade nicht gelingen will
-const after = n => { do n++; while (save.done[n]); return n; };
-const nextLevel = () => save.game ? save.game.n : after(0);
+const last = () => {
+  let m = 0;
+  for (const k in save.done) m = Math.max(m, +k);
+  return m;
+};
+const after = n => {
+  do n++;
+  while (save.done[n]);
+  return n;
+};
+const nextLevel = () => (save.game ? save.game.n : after(0));
+const running = k => (save.game && save.game.n === k ? save.game : save.side[k]); // angefangener Stand von Level k
 // ---------- Töne ----------
-let ac; const SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28];
-function note(i, vol = .1, len = .5, delay = 0) { if (!save.sound) return; try {
-  ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
-  const t = ac.currentTime + delay, f = 262 * 2 ** (SCALE[Math.min(i, SCALE.length - 1)] / 12), g = ac.createGain(); g.connect(ac.destination);
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + len);
-  [[1, 'sine', 1], [2.01, 'sine', .25]].forEach(([m, type, v]) => { const o = ac.createOscillator(), q = ac.createGain(); o.type = type; o.frequency.value = f * m; q.gain.value = v; o.connect(q).connect(g); o.start(t); o.stop(t + len); });
-} catch (e) {} }
+let ac;
+// Nach einem Anruf oder App-Wechsel hält iPadOS den Ton an, manchmal als "interrupted". Der nächste Tipp weckt ihn wieder.
+const wake = () => ac && ac.state !== 'running' && ac.resume().catch(() => {});
+for (const e of ['pointerup', 'keydown']) addEventListener(e, wake, true);
+const SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28];
+function note(i, vol = 0.1, len = 0.5, delay = 0) {
+  if (!save.sound) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    wake();
+    const t = ac.currentTime + delay,
+      f = 262 * 2 ** (SCALE[Math.min(i, SCALE.length - 1)] / 12),
+      g = ac.createGain();
+    g.connect(ac.destination);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    [
+      [1, 'sine', 1],
+      [2.01, 'sine', 0.25],
+    ].forEach(([m, type, v]) => {
+      const o = ac.createOscillator(),
+        q = ac.createGain();
+      o.type = type;
+      o.frequency.value = f * m;
+      q.gain.value = v;
+      o.connect(q).connect(g);
+      o.start(t);
+      o.stop(t + len);
+    });
+  } catch (e) {}
+}
+
 // ---------- Karte: eine Wendeltreppe aus Sockeln, die mit jedem Level weiterwächst ----------
 let fresh = 0; // zuletzt geschafftes Level steigt auf der Karte empor
-const TURN = Math.PI / 5, RISE = 52, TW = 430, stair = $('#stair'), comb = $('#comb'); let mapK = '', mapH = 0, mapS = 1, mapTop = 0;
+const TURN = Math.PI / 5,
+  RISE = 52,
+  TW = 430,
+  stair = $('#stair'),
+  comb = $('#comb');
+let mapK = '',
+  mapH = 0,
+  mapS = 1,
+  mapW = 0,
+  mapV = 0;
 // Lage der Stufe i: vorn groß und hell, hinten klein und dunkel
-const stairAt = i => { const a = (i - 1) * TURN - .9, d = (1 + Math.cos(a)) / 2; return { x: Math.sin(a) * 164, y: -(i - 1) * RISE + Math.cos(a) * 17, d, s: .8 + d * .32 }; };
+const stairAt = i => {
+  const a = (i - 1) * TURN - 0.9,
+    d = (1 + Math.cos(a)) / 2;
+  return { x: Math.sin(a) * 164, y: -(i - 1) * RISE + Math.cos(a) * 17, d, s: 0.8 + d * 0.32 };
+};
 function stepSvg(i, cur, end) {
-  const { x, y: Y, d, s } = stairAt(i), r = 31, ghost = i > end, done = save.done[i], next = i === cur && !done, on = !ghost, z = done ? 20 : next ? 15 : on ? 10 : 5, y = -z;
+  const { x, y: Y, d, s } = stairAt(i),
+    r = 31,
+    ghost = i > end,
+    done = save.done[i],
+    next = i === cur && !done,
+    on = !ghost,
+    z = done ? 20 : next ? 15 : on ? 10 : 5,
+    y = -z;
   // Sechseck mit runden Ecken wie die Steine im Spiel
-  const hex = (q, yy) => { const p = [0, 1, 2, 3, 4, 5].map(k => { const a = Math.PI / 3 * k + Math.PI / 6; return [q * Math.cos(a), yy + q * .84 * Math.sin(a)]; }), m = (u, v) => (u[0] + (v[0] - u[0]) * .18).toFixed(1) + ' ' + (u[1] + (v[1] - u[1]) * .18).toFixed(1); return p.map((c, k) => `${k ? 'L' : 'M'}${m(c, p[(k + 5) % 6])}Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${m(c, p[(k + 1) % 6])}`).join('') + 'Z'; };
-  const [top, rim] = done ? ['#1a1816', '#d3aa55'] : next ? ['#332e29', '#d3aa55'] : on ? ['#2e2a27', '#453f39'] : ['#1e1c1b', '#282523'], b = 10;
-  const w = (r * Math.sqrt(3) / 2).toFixed(2), wall = `url(#w${done ? 0 : next ? 1 : on ? 2 : 3})`; // die Vorderkante läuft weich um die Ecke
+  const hex = (q, yy) => {
+    const p = [0, 1, 2, 3, 4, 5].map(k => {
+        const a = (Math.PI / 3) * k + Math.PI / 6;
+        return [q * Math.cos(a), yy + q * 0.84 * Math.sin(a)];
+      }),
+      m = (u, v) => (u[0] + (v[0] - u[0]) * 0.18).toFixed(1) + ' ' + (u[1] + (v[1] - u[1]) * 0.18).toFixed(1);
+    return (
+      p
+        .map((c, k) => `${k ? 'L' : 'M'}${m(c, p[(k + 5) % 6])}Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${m(c, p[(k + 1) % 6])}`)
+        .join('') + 'Z'
+    );
+  };
+  const [top, rim] = done
+      ? ['#1a1816', '#d3aa55']
+      : next
+        ? ['#332e29', '#d3aa55']
+        : on
+          ? ['#2e2a27', '#453f39']
+          : ['#1e1c1b', '#282523'],
+    b = 10;
+  const w = ((r * Math.sqrt(3)) / 2).toFixed(2),
+    wall = `url(#w${done ? 0 : next ? 1 : on ? 2 : 3})`; // die Vorderkante läuft weich um die Ecke
   let h = `<path d="${hex(r + 1, b + 5)}" fill="#0b0a0a" opacity=".75"/><path d="${hex(r, b)}M${-w} ${y}H${w}V${b}H${-w}Z" fill="${wall}"/>`;
-  h += `<path d="${hex(r, y)}" fill="${rim}"/><path class="f" d="${hex(r - (done ? 3 : 1.8), y + .4)}" fill="${top}"/>`;
-  h += done ? `<ellipse cx="3" cy="${y + 11}" rx="17" ry="6" fill="#000" opacity=".55"/><g transform="translate(-24.5 ${y - 33}) scale(.49)">${SCHMUCK.art(i)}</g>` : on ? `<text y="${y + .5}">${i}</text>` : '';
-  const shade = d < .8 && on && !next ? ` style="filter:brightness(${(.62 + d * .47).toFixed(2)})"` : '', pos = `transform="translate(${x.toFixed(1)} ${Y.toFixed(1)}) scale(${s.toFixed(3)})"`;
-  if (ghost) return `<g ${pos} opacity="${i === end + 1 ? .5 : .2}" aria-hidden="true">${h}</g>`;
+  h += `<path d="${hex(r, y)}" fill="${rim}"/><path class="f" d="${hex(r - (done ? 3 : 1.8), y + 0.4)}" fill="${top}"/>`;
+  h += done
+    ? `<ellipse cx="3" cy="${y + 11}" rx="17" ry="6" fill="#000" opacity=".55"/><g transform="translate(-24.5 ${y - 33}) scale(.49)">${SCHMUCK.art(i)}</g>`
+    : on
+      ? `<text y="${y + 0.5}">${i}</text>`
+      : '';
+  const shade = d < 0.8 && on && !next ? ` style="filter:brightness(${(0.62 + d * 0.47).toFixed(2)})"` : '',
+    pos = `transform="translate(${x.toFixed(1)} ${Y.toFixed(1)}) scale(${s.toFixed(3)})"`;
+  if (ghost) return `<g ${pos} opacity="${i === end + 1 ? 0.5 : 0.2}" aria-hidden="true">${h}</g>`;
   return `<g class="cell ${done ? 'done' : ''}" data-n="${i}" tabindex="0" role="button" aria-label="Level ${i}${done ? ', ' + SCHMUCK.name(i) : ''}" ${pos}${shade}><g class="${i === fresh ? 'rise' : ''}">${h}</g></g>`;
 }
 // Gezeichnet wird nur, was gerade zu sehen ist. So bleibt die Treppe auch mit Hunderten Stücken flott.
 function drawSteps() {
-  const end = Math.max(last() + 1, 1) + 1, cur = nextLevel(), lo = Math.max(1, Math.floor((mapH - stair.scrollTop - stair.clientHeight) / mapS / RISE) - 3), hi = Math.min(end + 2, Math.ceil((mapH - stair.scrollTop) / mapS / RISE) + 1), k = [lo, hi, cur, end, fresh].join();
-  if (k === mapK) return; mapK = k; const l = []; for (let i = lo; i <= hi; i++) l.push(i);
+  const end = Math.max(last() + 1, 1) + 1,
+    cur = nextLevel(),
+    lo = Math.max(1, Math.floor((mapH - stair.scrollTop - stair.clientHeight) / mapS / RISE) - 3),
+    hi = Math.min(end + 2, Math.ceil((mapH - stair.scrollTop) / mapS / RISE) + 1),
+    k = [lo, hi, cur, end, fresh].join();
+  if (k === mapK) return;
+  mapK = k;
+  const l = [];
+  for (let i = lo; i <= hi; i++) l.push(i);
   // Das goldene Band verbindet die Stufen und verliert sich nach oben im Dunkeln.
-  const band = (a, b) => { const p = []; for (let i = a; i <= b; i += .125) { const q = stairAt(i); p.push(q.x.toFixed(1) + ',' + (q.y + 8).toFixed(1)); } return p.join(' '); }, done = Math.min(hi, last());
-  const rail = `<polyline points="${band(lo, hi)}" fill="none" stroke="#2b2724" stroke-width="3" opacity=".6"/>` + (done > lo ? `<polyline points="${band(lo, done)}" fill="none" stroke="#7a5a22" stroke-width="3"/>` : '');
-  comb.innerHTML = rail + l.sort((a, b) => stairAt(a).y - stairAt(b).y).map(i => stepSvg(i, cur, end)).join('');
+  const band = (a, b) => {
+      const p = [];
+      for (let i = a; i <= b; i += 0.125) {
+        const q = stairAt(i);
+        p.push(q.x.toFixed(1) + ',' + (q.y + 8).toFixed(1));
+      }
+      return p.join(' ');
+    },
+    done = Math.min(hi, last());
+  const rail =
+    `<polyline points="${band(lo, hi)}" fill="none" stroke="#2b2724" stroke-width="3" opacity=".6"/>` +
+    (done > lo ? `<polyline points="${band(lo, done)}" fill="none" stroke="#7a5a22" stroke-width="3"/>` : '');
+  comb.innerHTML =
+    rail +
+    l
+      .sort((a, b) => stairAt(a).y - stairAt(b).y)
+      .map(i => stepSvg(i, cur, end))
+      .join('');
 }
-function drawMap() {
-  const cur = nextLevel(), end = Math.max(last() + 1, 1) + 1, vh = stair.clientHeight, vw = stair.clientWidth; if (!vh) return;
-  mapS = Math.min(vw / TW, 1.5, vh / 500); mapTop = 95; const need = (end + 1) * RISE + mapTop + 78; mapH = Math.max(need * mapS, vh); const h = mapH / mapS, w = vw / mapS;
-  comb.setAttribute('viewBox', `${-w / 2} ${78 - h} ${w} ${h}`); comb.style.height = mapH + 'px'; mapK = '';
-  stair.scrollTop = mapH - (78 + (cur - 1) * RISE) * mapS - vh * .5; drawSteps(); fresh = 0;
-  $('#go').textContent = save.game && save.game.m.length ? `Level ${cur} fortsetzen` : `Level ${cur} spielen`;
+// follow: zum aktuellen Level blättern. Beim Drehen bleibt stattdessen die Stelle stehen, die gerade in der Mitte ist.
+function drawMap(follow = true) {
+  const cur = nextLevel(),
+    end = Math.max(last() + 1, 1) + 1,
+    vh = stair.clientHeight,
+    vw = stair.clientWidth;
+  if (!vh || !vw) return;
+  const mid = (mapH - stair.scrollTop - mapV / 2) / mapS;
+  mapW = vw;
+  mapV = vh;
+  mapS = Math.min(vw / TW, 1.5, vh / 500);
+  const need = (end + 1) * RISE + 95 + 78;
+  mapH = Math.max(need * mapS, vh);
+  const h = mapH / mapS,
+    w = vw / mapS;
+  comb.setAttribute('viewBox', `${-w / 2} ${78 - h} ${w} ${h}`);
+  comb.style.height = mapH + 'px';
+  mapK = '';
+  stair.scrollTop = mapH - (follow ? 78 + (cur - 1) * RISE : mid) * mapS - vh / 2;
+  drawSteps();
+  fresh = 0;
+  $('#go').textContent = (running(cur) || { m: [] }).m.length ? `Level ${cur} fortsetzen` : `Level ${cur} spielen`;
 }
 stair.addEventListener('scroll', drawSteps, { passive: true });
-comb.addEventListener('click', e => { const g = e.target.closest('.cell'); if (g) pick(+g.dataset.n); });
-comb.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const g = e.target.closest('.cell'); if (g) pick(+g.dataset.n); } });
-function pick(k) { if (!save.done[k]) return openLevel(k); $('#pieceA').innerHTML = SCHMUCK.art(k); $('#pieceT').textContent = SCHMUCK.name(k); $('#pieceP').textContent = `Aus Level ${k}, mit ${save.done[k]} Stapeln geschafft.`; $('#pieceGo').onclick = () => { $('#piece').close(); openLevel(k); }; $('#piece').showModal(); }
-// ---------- Spielzustand ----------
-const cv = $('#c'), ctx = cv.getContext('2d');
-let n = 0, L, G, st, moves = [], hist = [], view, busy = false, speed = 1, drag = null, sel = -1, cur = -1, hintAt = null, fly = [], sparks = [], pops = [], undos = UNDOS, hints = HINTS, clearing = null, land = null, token = 0, token0 = 0;
-function openLevel(k) { const g = save.game && save.game.n === k ? save.game : { m: [] }; note(0, .0002, .05); $('#map').hidden = true; $('#game').hidden = false; begin(k, g.m, g.u, g.h); cv.focus({ preventScroll: true }); }
-const keep = () => { save.game = { v: 5, n, m: moves, u: undos, h: hints }; };
-function begin(k, replay = [], u = UNDOS, h = HINTS) {
-  undos = u; hints = h;
-  token++; n = k; L = LEVEL(k); G = C.geometry(L.cols, L.flip); st = C.start(L); moves = []; hist = [];
-  for (const [t, i] of replay) { if (!st || st.tray[t] < 0 || !C.canPlace(st, i)) break; hist.push(st); st = C.place(L, st, t, i); moves.push([t, i]); }
-  if (C.won(L, st)) { st = C.start(L); moves = []; hist = []; }
-  token0++; lay = st.cells.map(s => s.length ? .15 + Math.random() * .4 : 0); layT = [0, 0, 0]; keep(); store(); calmDown(); resize(); hud(); if (C.stuck(L, st)) lost();
+comb.addEventListener('click', e => {
+  const g = e.target.closest('.cell');
+  if (g) pick(+g.dataset.n);
+});
+comb.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    const g = e.target.closest('.cell');
+    if (g) pick(+g.dataset.n);
+  }
+});
+function pick(k) {
+  if (!save.done[k]) return openLevel(k);
+  $('#pieceA').innerHTML = SCHMUCK.art(k);
+  $('#pieceT').textContent = SCHMUCK.name(k);
+  $('#pieceP').textContent = `Aus Level ${k}, mit ${save.done[k]} Stapeln geschafft.`;
+  $('#pieceGo').onclick = () => {
+    $('#piece').close();
+    openLevel(k);
+  };
+  openDialog($('#piece'));
 }
-function calmDown() { busy = false; speed = 1; fly = []; sparks = []; pops = []; clearing = null; land = null; drag = null; sel = -1; hintAt = null; view = C.clone(st); view.cells = view.cells.slice(); dirty(); }
+
+// ---------- Maße und Zeichnen ----------
+let W, H, D, R, OX, OY, TY; // Fläche, Pixeldichte, Wabenradius, Mitte des Felds, Höhe der Ablage
+const K = 0.84,
+  S3 = Math.sqrt(3);
+// Passt das Spielfeld an die Fläche an. Ohne force geschieht nur etwas, wenn sich die Größe geändert hat.
+function resize(force) {
+  const w = cv.clientWidth,
+    h = cv.clientHeight,
+    d = Math.min(devicePixelRatio || 1, 2);
+  if (!L || !w || !h || (!force && w === W && h === H && d === D)) return;
+  const old = { R, OX, OY };
+  W = w;
+  H = h;
+  D = d;
+  cv.width = Math.round(W * D);
+  cv.height = Math.round(H * D);
+  const xs = G.cells.map(c => c.x),
+    ys = G.cells.map(c => c.y),
+    bw = Math.max(...xs) - Math.min(...xs) + 2,
+    bh = (Math.max(...ys) - Math.min(...ys) + S3) * K,
+    topY = $('#top').offsetTop + (W < 560 ? 122 : 100), // unter Anzeige und Hinweis, samt Rand des Geräts
+    bottom = H - $('#bar').offsetTop + 4,
+    rest = 4.86; // Luft für hohe Stapel, Ablage und Vorschau
+  R = Math.min((W - 28) / Math.max(bw, 7.6), (H - topY - bottom) / (bh + rest), 74);
+  const used = (bh + rest) * R,
+    y0 = topY + Math.max(0, (H - topY - bottom - used) / 2);
+  OX = W / 2;
+  OY = y0 + R * (1.0 + bh / 2);
+  TY = y0 + R * (1.0 + bh + 1.75);
+  caps = SCHNEE.caps(R, K, D);
+  SCHNEE.forget();
+  orderC = G.cells.map((_, i) => i).sort((a, b) => cy(a) - cy(b));
+  boardK = '';
+  sprites();
+  if (!force) carryOver(old);
+  dirty();
+}
+// Was beim Drehen gerade unterwegs ist, zieht an die entsprechende Stelle des neuen Felds um.
+function carryOver(old) {
+  const q = R / old.R,
+    X = x => OX + (x - old.OX) * q,
+    Y = y => OY + (y - old.OY) * q;
+  for (const f of fly) Object.assign(f, { x0: X(f.x0), y0: Y(f.y0), g0: Y(f.g0), x1: X(f.x1), y1: Y(f.y1), g1: Y(f.g1) });
+  for (const p of pops) Object.assign(p, { x: X(p.x), y: Y(p.y) });
+  for (const s of sparks) Object.assign(s, { x: X(s.x), y: Y(s.y), vx: s.vx * q, vy: s.vy * q });
+  drag = null; // der Finger liegt nach dem Drehen woanders, der Stapel geht zurück in die Ablage
+}
+const cx = i => OX + G.cells[i].x * R,
+  cy = i => OY + G.cells[i].y * R * K;
+const tx = t => OX + (t - 1) * R * 2.5;
+function hexPath(c, x, y, r, k = K, round = 0.16) {
+  const p = [...Array(6)].map((_, i) => [x + r * Math.cos((i * Math.PI) / 3), y + r * k * Math.sin((i * Math.PI) / 3)]);
+  c.beginPath();
+  p.forEach((a, i) => {
+    const b = p[(i + 1) % 6],
+      z = p[(i + 2) % 6],
+      m = (u, v, t) => [u[0] + (v[0] - u[0]) * t, u[1] + (v[1] - u[1]) * t],
+      q = m(b, a, round),
+      s = m(b, z, round);
+    i ? c.lineTo(...q) : c.moveTo(...q);
+    c.quadraticCurveTo(...b, ...s);
+  });
+  c.closePath();
+}
+function shade(hex, f) {
+  const v = parseInt(hex.slice(1), 16),
+    a = [v >> 16, (v >> 8) & 255, v & 255].map(c => Math.round(f < 0 ? c * (1 + f) : c + (255 - c) * f));
+  return `rgb(${a})`;
+}
+const th = () => R * 0.17;
+function glyph(c, i, x, y, r) {
+  c.save();
+  c.translate(x, y);
+  c.scale(1, K);
+  c.strokeStyle = 'rgba(20,16,12,.55)';
+  c.lineWidth = r * 0.16;
+  c.lineCap = 'round';
+  c.beginPath(); // je Farbe ein Zeichen
+  if (i === 0) c.arc(0, 0, r, 0, 7);
+  else if (i === 1) {
+    c.moveTo(-r, 0);
+    c.lineTo(r, 0);
+  } else if (i === 2) {
+    c.moveTo(-r, 0);
+    c.lineTo(r, 0);
+    c.moveTo(0, -r);
+    c.lineTo(0, r);
+  } else if (i === 3) {
+    c.moveTo(0, -r);
+    c.lineTo(r, r * 0.8);
+    c.lineTo(-r, r * 0.8);
+    c.closePath();
+  } else if (i === 4) {
+    c.moveTo(-r, -r * 0.5);
+    c.lineTo(r, -r * 0.5);
+    c.moveTo(-r, r * 0.5);
+    c.lineTo(r, r * 0.5);
+  } else c.rect(-r * 0.8, -r * 0.8, r * 1.6, r * 1.6);
+  c.stroke();
+  c.restore();
+}
+// Oberseite eines Steins; k = 1 ergibt die ungekippte Fläche für das Umklappen
+function face(g, x, y, r, k0, col, i, mark) {
+  g.save();
+  hexPath(g, x, y, r, k0);
+  g.clip();
+  g.fillStyle = col;
+  g.fillRect(x - r * 1.2, y - r * 1.2, r * 2.4, r * 2.4);
+  if (i === 5) {
+    const q = g.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r * 1.1);
+    q.addColorStop(0, '#fbf6ec');
+    q.addColorStop(0.6, col);
+    q.addColorStop(1, '#b5a794');
+    g.fillStyle = q;
+    g.fillRect(x - r * 1.2, y - r * 1.2, r * 2.4, r * 2.4);
+  } // Perle bleibt glatt
+  else {
+    const v = (q, k) => [x + q * Math.cos((k * Math.PI) / 3), y + q * k0 * Math.sin((k * Math.PI) / 3)],
+      f = [-0.24, -0.34, -0.16, 0.14, 0.3, 0.04];
+    for (let k = 0; k < 6; k++) {
+      g.beginPath();
+      [v(r * 1.02, k), v(r * 1.02, k + 1), v(r * 0.72, k + 1), v(r * 0.72, k)].forEach((p, j) =>
+        j ? g.lineTo(...p) : g.moveTo(...p),
+      );
+      g.closePath();
+      g.fillStyle = i === 6 ? shade(COL[[1, 4, 5, 0, 3, 2][k]], 0.08) : shade(col, f[k]);
+      g.fill();
+    }
+    const m = g.createLinearGradient(x - r * 0.5, y - r * 0.5, x + r * 0.4, y + r * 0.5);
+    m.addColorStop(0, shade(col, 0.2));
+    m.addColorStop(0.5, shade(col, 0.02));
+    m.addColorStop(1, shade(col, -0.12));
+    hexPath(g, x, y, r * 0.73, k0, 0.06);
+    g.fillStyle = m;
+    g.fill();
+  }
+  g.restore();
+  g.strokeStyle = shade(col, 0.5);
+  g.globalAlpha = 0.6;
+  g.lineWidth = Math.max(1, R * 0.02);
+  hexPath(g, x, y, r * 0.975, k0);
+  g.stroke();
+  g.globalAlpha = 1;
+  if (mark && i < 6) {
+    g.lineJoin = 'round';
+    g.strokeStyle = '#6b4e1b';
+    g.lineWidth = R * 0.1;
+    hexPath(g, x, y, r * 0.945, k0);
+    g.stroke();
+    g.strokeStyle = '#dcb866';
+    g.lineWidth = R * 0.065;
+    g.stroke();
+  }
+}
+let spr = {},
+  faces = {},
+  backs = {},
+  shadowS;
+function sprites() {
+  spr = {};
+  faces = {};
+  backs = {};
+  const sheet = (w, f) => {
+    const c = document.createElement('canvas');
+    c.width = c.height = Math.ceil(w * D);
+    const g = c.getContext('2d');
+    g.scale(D, D);
+    f(g, w / 2);
+    return c;
+  };
+  shadowS = sheet(R * 3, (g, m) => {
+    const q = g.createRadialGradient(m, m, R * 0.55, m, m, R * 1.32);
+    q.addColorStop(0, 'rgba(0,0,0,.62)');
+    q.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = q;
+    g.fillRect(0, 0, m * 2, m * 2);
+  });
+  for (const mark of [false, true])
+    [...COL, '#efe8f7', GOLD].forEach((col, i) => {
+      if (mark && i > 5) return;
+      const id = i + (mark ? C.MARK : 0),
+        r = R * 0.9,
+        t = th();
+      spr[id] = sheet(R * 2.1, (g, x) => {
+        const y = x,
+          side = g.createLinearGradient(x - r, 0, x + r, 0);
+        [
+          [0, -0.26],
+          [0.25, -0.3],
+          [0.25, -0.4],
+          [0.75, -0.46],
+          [0.75, -0.58],
+          [1, -0.66],
+        ].forEach(([p, f]) => side.addColorStop(p, shade(col, f)));
+        for (let k = t; k > 0; k -= 0.5) {
+          g.fillStyle = side;
+          hexPath(g, x, y + k, r * (k > t * 0.75 ? 0.985 : 1));
+          g.fill();
+        }
+        const edge = (dy, c, w, a) => {
+          g.globalAlpha = a;
+          g.strokeStyle = c;
+          g.lineWidth = w;
+          g.lineJoin = 'round';
+          g.beginPath();
+          [0, 1, 2, 3].forEach(k => {
+            const q = (k * Math.PI) / 3,
+              px = x + r * 0.985 * Math.cos(q),
+              py = y + r * 0.985 * K * Math.sin(q) + dy;
+            k ? g.lineTo(px, py) : g.moveTo(px, py);
+          });
+          g.stroke();
+          g.globalAlpha = 1;
+        };
+        edge(t * 0.93, '#0c0a09', R * 0.03, 0.6); // dunkle Fuge zwischen den Steinen
+        edge(t * 0.3, mark ? '#dcb866' : shade(col, 0.3), R * (mark ? 0.04 : 0.025), mark ? 1 : 0.55); // Lichtkante
+        face(g, x, y, r, K, col, i, mark);
+      });
+      faces[id] = sheet(R * 2.1, (g, x) => face(g, x, x, r, 1, col, i, mark));
+      backs[id] = shade(col, -0.42);
+    });
+}
+function tile(c, x, y, s = 1) {
+  const w = R * 2.1 * s;
+  ctx.drawImage(spr[c], x - w / 2, y - w / 2, w, w);
+}
+const step = len => (R * 0.72 * (1 - Math.exp(-Math.max(1, len) / 4.5))) / Math.max(1, len);
+const lift = (k, len) => (k + 1) * step(len) + th() - step(len); // Höhe des k-ten Steins über dem Feld
+const topY = (y, len) => y - lift(len - 1, len);
+function stack(s, x, y, o = {}) {
+  if (!s.length) return;
+  const k = o.s || 1;
+  s.forEach((c, i) => tile(c, x, y - lift(i, s.length) * k, k));
+  const ty = y - lift(s.length - 1, s.length) * k;
+  if (save.sym) glyph(ctx, C.top(s), x, ty + R * 0.0 - R * 0.42 * k, R * 0.13 * k);
+  if (!o.plain) {
+    const pale = C.top(s) >= 5;
+    ctx.font = `600 ${R * 0.5 * k}px Futura,"Century Gothic","Avenir Next",sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const ny = ty + R * (save.sym ? 0.16 : 0.03) * k;
+    ctx.fillStyle = pale ? 'rgba(255,255,255,.7)' : 'rgba(0,0,0,.5)';
+    ctx.fillText(C.run(s), x, ny + R * 0.035 * k);
+    ctx.fillStyle = pale ? '#3a3027' : '#fbf5e8';
+    ctx.fillText(C.run(s), x, ny);
+  }
+}
+function clasp(x, y) {
+  ctx.lineCap = 'butt';
+  for (const [dx, dy] of [
+    [1, 0.5],
+    [1, -0.5],
+  ]) {
+    const a = 0.74 * R;
+    for (const [w, c] of [
+      [0.17, '#7d5c22'],
+      [0.12, GOLD],
+      [0.03, '#f3dc9c'],
+    ]) {
+      ctx.strokeStyle = c;
+      ctx.lineWidth = R * w;
+      ctx.beginPath();
+      ctx.moveTo(x - a * dx, y - a * dy * 1.0);
+      ctx.lineTo(x + a * dx, y + a * dy * 1.0);
+      ctx.stroke();
+    }
+  }
+  hexPath(ctx, x, y, R * 0.2);
+  ctx.fillStyle = '#f0d692';
+  ctx.fill();
+}
+function lockArt(x, y, v) {
+  ctx.strokeStyle = GOLD;
+  ctx.fillStyle = GOLD;
+  ctx.lineWidth = R * 0.07;
+  ctx.beginPath();
+  ctx.arc(x, y - R * 0.27, R * 0.13, Math.PI, 0);
+  ctx.stroke();
+  ctx.fillRect(x - R * 0.2, y - R * 0.27, R * 0.4, R * 0.27);
+  ctx.font = `500 ${R * 0.36}px Futura,"Century Gothic","Avenir Next",sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(v, x, y + R * 0.3);
+}
+function hinge(f) {
+  const e = f.p * f.p * (3 - 2 * f.p),
+    a = Math.PI * e,
+    co = Math.cos(a),
+    si = Math.sin(a),
+    dx = f.x1 - f.x0,
+    dy = f.y1 - f.y0,
+    dg = f.g1 - f.g0,
+    mx = (f.x0 + f.x1) / 2,
+    my = f.y0 + dy * e - (f.g0 + dg * e) + (f.g0 + f.g1) / 2; // Kante, dazu Höhe von Quelle nach Ziel
+  const len = Math.hypot(dx, dg / K),
+    ux = dx / len,
+    uy = dg / K / len,
+    d = len / 2,
+    Z = 0.86,
+    w = R * 2.1;
+  // Fläche: Achse u (Laufrichtung) kippt um a, Achse v bleibt auf dem Tisch
+  const ax = co * ux,
+    ay = co * uy * K - si * Z,
+    bx = -uy,
+    by = ux * K,
+    cx0 = mx - co * d * ux,
+    cy0 = my - co * d * uy * K - si * d * Z,
+    tx1 = si * ux * th(),
+    ty1 = si * uy * K * th() + co * th() * 0.9;
+  const top = ax * by - ay * bx > 0 ? 0 : 1,
+    y0 = cy0 + e * th() * 0.9; // welche Seite man gerade sieht
+  // Dicke des Steins: Hülle um beide Sechsecke
+  const P = [];
+  for (let q = 0; q < 6; q++) {
+    const x = R * 0.9 * Math.cos((q * Math.PI) / 3),
+      y = R * 0.9 * Math.sin((q * Math.PI) / 3),
+      u = x * ux + y * uy,
+      v = y * ux - x * uy,
+      X = cx0 + u * ax + v * bx,
+      Y = y0 + u * ay + v * by;
+    P.push([X, Y], [X + tx1, Y + ty1]);
+  }
+  P.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const half = l => {
+    const h = [];
+    for (const p of l) {
+      while (
+        h.length > 1 &&
+        (h[h.length - 1][0] - h[h.length - 2][0]) * (p[1] - h[h.length - 2][1]) <=
+          (h[h.length - 1][1] - h[h.length - 2][1]) * (p[0] - h[h.length - 2][0])
+      )
+        h.pop();
+      h.push(p);
+    }
+    h.pop();
+    return h;
+  };
+  const mark = f.c & C.MARK;
+  ctx.beginPath();
+  [...half(P), ...half(P.reverse())].forEach((p, q) => (q ? ctx.lineTo(...p) : ctx.moveTo(...p)));
+  ctx.closePath();
+  ctx.fillStyle = mark ? '#8a6a2c' : backs[f.c];
+  ctx.fill();
+  ctx.strokeStyle = mark ? '#dcb866' : backs[f.c];
+  ctx.lineWidth = R * 0.035;
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+  ctx.save();
+  ctx.transform(ax, ay, bx, by, cx0 + tx1 * top, y0 + ty1 * top);
+  ctx.rotate(-Math.atan2(uy, ux));
+  ctx.drawImage(faces[f.c], -w / 2, -w / 2, w, w);
+  ctx.restore();
+}
+let need = false;
+const tick = new Set();
+function dirty() {
+  if (!need) {
+    need = true;
+    requestAnimationFrame(frame);
+  }
+}
+function frame(now) {
+  need = false;
+  for (const f of [...tick]) f(now);
+  if ($('#game').hidden || !L) return;
+  draw();
+  if (tick.size || sparks.length || pops.length || hintAt) dirty();
+}
+let boardC = $('#b') /* ruhende Ebene unter den Steinen */,
+  boardK = '',
+  orderC = [];
+function board(order) {
+  const k = [n, W, H, D, view.lock.map(v => (v ? 1 : 0)).join('')].join();
+  if (k === boardK) return;
+  boardK = k;
+  boardC.width = cv.width;
+  boardC.height = cv.height;
+  const g = boardC.getContext('2d');
+  g.scale(D, D);
+  const r = R * 0.95,
+    v = (k, x, y, q = r) => [x + q * Math.cos((k * Math.PI) / 3), y + q * K * Math.sin((k * Math.PI) / 3)];
+  for (const i of order) {
+    const x = cx(i),
+      y = cy(i),
+      deep = R * 1.5,
+      lock = view.lock[i];
+    [
+      [3, 2, '#2c2825'],
+      [2, 1, '#211e1c'],
+      [1, 0, '#151312'],
+    ].forEach(([a, b, c]) => {
+      const A = v(a, x, y),
+        B = v(b, x, y),
+        q = g.createLinearGradient(0, y, 0, y + r + deep);
+      q.addColorStop(0.2, c);
+      q.addColorStop(1, '#161514');
+      g.fillStyle = q;
+      g.beginPath();
+      g.moveTo(...A);
+      g.lineTo(...B);
+      g.lineTo(B[0], B[1] + deep);
+      g.lineTo(A[0], A[1] + deep);
+      g.fill();
+    });
+    hexPath(g, x, y, r);
+    g.fillStyle = '#3d3833';
+    g.fill();
+    hexPath(g, x, y + R * 0.025, r * 0.965);
+    g.fillStyle = '#26231f';
+    g.fill(); // Kante
+    const q = g.createLinearGradient(0, y - r * K, 0, y + r * K);
+    q.addColorStop(0, lock ? '#0e0d0c' : '#171513');
+    q.addColorStop(0.45, lock ? '#171513' : '#25221f');
+    q.addColorStop(1, lock ? '#1b1917' : '#2d2926');
+    hexPath(g, x, y + R * 0.02, r * 0.87);
+    g.fillStyle = q;
+    g.fill();
+  }
+} // Mulde
+function draw() {
+  const now = performance.now();
+  ctx.setTransform(D, 0, 0, D, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const aim = drag && drag.cell >= 0 ? drag.cell : sel >= 0 && cur >= 0 && C.canPlace(st, cur) ? cur : -1,
+    held = drag ? drag.t : sel,
+    hs = held >= 0 ? C.trayStack(L, st, held) : null;
+  const order = orderC;
+  board(order);
+  for (const i of order) {
+    const x = cx(i),
+      y = cy(i);
+    if (i === aim || (i === cur && kb) || (hintAt && hintAt.i === i)) hexPath(ctx, x, y, R * 0.93);
+    if (i === aim) {
+      ctx.fillStyle = 'rgba(211,170,85,.28)';
+      ctx.fill();
+      ctx.strokeStyle = GOLD;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    }
+    if (i === cur && kb) {
+      ctx.strokeStyle = '#f3dc9c';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+    if (hintAt && hintAt.i === i) {
+      ctx.strokeStyle = GOLD;
+      ctx.lineWidth = 3;
+      ctx.globalAlpha = calm ? 1 : 0.6 + 0.4 * Math.sin(now / 260);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    if (view.lock[i]) lockArt(x, y, Math.max(1, view.lock[i] - view.total));
+  }
+  for (const i of order) {
+    const s = view.cells[i],
+      x = cx(i),
+      y = cy(i) + (land && land.i === i ? land.dy : 0);
+    if (clearing && clearing.i === i) {
+      s.slice(0, clearing.base).forEach((c, k) => tile(c, x, y - lift(k, clearing.len)));
+      for (let k = 0; k < clearing.n; k++) {
+        const p = clearing.p * (clearing.n + 5) - (clearing.n - 1 - k),
+          q = Math.max(0, Math.min(1, p / 5));
+        if (q >= 1) continue;
+        const tx0 = x + (W / 2 - x) * q * q + Math.sin(q * 7 + k * 0.9) * R * 0.55 * Math.sin(Math.PI * q),
+          ty0 = y - lift(clearing.base + k, clearing.len);
+        ctx.globalAlpha = 1 - q * q;
+        tile(p > -4 ? 7 : clearing.tiles[k], tx0, ty0 + (36 - ty0) * q * q, 1 - 0.7 * q);
+        ctx.globalAlpha = 1;
+      }
+      continue;
+    }
+    if (s.length) {
+      ctx.drawImage(shadowS, x - R * 1.4, y - R * 1.25, R * 3, R * 3 * K);
+      stack(s, x, y);
+      cap(lay[i], x, topY(y, s.length));
+      if (view.frozen[i]) clasp(x, topY(y, s.length));
+      if (aim >= 0 && hs && G.nb[aim].includes(i) && !view.frozen[i] && C.top(s) === C.top(hs)) {
+        hexPath(ctx, x, topY(y, s.length), R * 0.86);
+        ctx.strokeStyle = '#fff6dc';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
+    }
+  }
+  // Jeder Stein dreht sich um die Kante zwischen den Feldern. Hinten liegende zuerst zeichnen.
+  const up = fly.filter(f => f.p > 0 && f.p < 1);
+  for (const f of [...up.filter(f => f.p < 0.5).reverse(), ...up.filter(f => f.p >= 0.5)]) hinge(f);
+  // Ablage und Vorschau
+  for (let t = 0; t < 3; t++) {
+    const x = tx(t);
+    hexPath(ctx, x, TY, R * 0.93);
+    ctx.strokeStyle = sel === t || (hintAt && hintAt.t === t) ? GOLD : '#35312d';
+    ctx.lineWidth = sel === t || (drag && drag.t === t) || (hintAt && hintAt.t === t) ? 3 : 1.5;
+    ctx.stroke();
+    const s = C.trayStack(L, st, t);
+    if (s && !(drag && drag.t === t && drag.moved)) {
+      ctx.drawImage(shadowS, x - R * 1.4, TY - R * 1.25, R * 3, R * 3 * K);
+      const q = TY - (sel === t || (drag && drag.t === t) ? R * 0.18 : 0);
+      stack(s, x, q);
+      cap(layT[t], x, topY(q, s.length));
+    }
+  }
+  for (let t = 0; t < 3; t++) {
+    const s = C.streamAt(L, st.pos + t),
+      k = 0.46;
+    ctx.globalAlpha = 0.85;
+    if (st.pos + t < st.moves + st.sup) s.forEach((c, i) => tile(c, tx(t), TY + R * 1.68 - lift(i, s.length) * k * 1.3, k));
+    ctx.globalAlpha = 1;
+  }
+  if (drag && drag.moved) stack(C.trayStack(L, st, drag.t), drag.x, drag.y);
+  sparks = sparks.filter(s => now - s.t0 < s.len);
+  for (const s of sparks) {
+    const t = (now - s.t0) / s.len;
+    ctx.globalAlpha = (1 - t) * 0.9;
+    ctx.fillStyle = s.c;
+    ctx.save();
+    ctx.translate(s.x + s.vx * t, s.y + s.vy * t + 46 * t * t);
+    ctx.rotate(s.a + t * 4);
+    ctx.fillRect(-s.r, -s.r / 2, s.r * 2, s.r * Math.abs(Math.cos(t * 9 + s.a)));
+    ctx.restore();
+  }
+  ctx.globalAlpha = 1;
+  pops = pops.filter(p => now - p.t0 < 1500);
+  for (const p of pops) {
+    const t = (now - p.t0) / 1500;
+    ctx.globalAlpha = Math.min(1, 3 * (1 - t));
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#161514';
+    ctx.lineWidth = R * 0.16;
+    const y = p.y - R * 0.7 * (1 - (1 - t) ** 3);
+    [
+      [p.a, 0.62, '#f3dc9c', 0],
+      [p.b, 0.3, '#efe8db', 0.5],
+    ].forEach(([w, z, c, d]) => {
+      ctx.font = `600 ${R * z}px Futura,"Century Gothic","Avenir Next",sans-serif`;
+      ctx.strokeText(w, p.x, y + R * d);
+      ctx.fillStyle = c;
+      ctx.fillText(w, p.x, y + R * d);
+    });
+  }
+  ctx.globalAlpha = 1;
+}
+
+// ---------- Drehen und Größe ----------
+// iPadOS meldet nach dem Drehen erst die alte Größe und die neue verspätet, als App vom Home-Bildschirm manchmal gar nicht.
+// Darum wird die Fläche beobachtet und nach jedem Anlass noch eine Weile nachgemessen. Neu gezeichnet wird nur bei echter Änderung.
+function fit() {
+  if (scrollX || scrollY) scrollTo(0, 0); // Safari verschiebt die Seite beim Drehen gelegentlich
+  const root = document.documentElement;
+  if (Math.abs(root.clientHeight - innerHeight) > 1 || Math.abs(root.clientWidth - innerWidth) > 1) {
+    root.style.height = innerHeight + 'px'; // stößt eine hängen gebliebene Aufteilung neu an
+    void root.offsetHeight;
+    root.style.height = '';
+  }
+  SCHNEE.fit();
+  if (!$('#game').hidden) resize();
+  else if (stair.clientWidth !== mapW || stair.clientHeight !== mapV) drawMap(false);
+}
+let fitTimers = [];
+function fitSoon() {
+  fitTimers.forEach(clearTimeout);
+  fitTimers = [0, 60, 150, 300, 500, 800, 1200, 2000].map(ms => setTimeout(fit, ms));
+}
+function watchSize() {
+  for (const e of ['resize', 'orientationchange', 'pageshow']) addEventListener(e, fitSoon);
+  document.addEventListener('visibilitychange', () => document.hidden || fitSoon());
+  if (window.visualViewport) visualViewport.addEventListener('resize', fitSoon);
+  if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', fitSoon);
+  if (window.ResizeObserver) {
+    const o = new ResizeObserver(() => requestAnimationFrame(fit));
+    for (const el of [cv, stair, $('#snow')]) o.observe(el);
+  }
+}
+
+// ---------- Spielzustand ----------
+const cv = $('#c'),
+  ctx = cv.getContext('2d');
+let n = 0,
+  L,
+  G,
+  st,
+  moves = [],
+  hist = [],
+  view,
+  busy = false,
+  speed = 1,
+  drag = null,
+  sel = -1,
+  cur = -1,
+  hintAt = null,
+  fly = [],
+  sparks = [],
+  pops = [],
+  undos = UNDOS,
+  hints = HINTS,
+  clearing = null,
+  land = null,
+  token = 0,
+  token0 = 0;
+function openLevel(k) {
+  const g = running(k) || { m: [] };
+  note(0, 0.0002, 0.05);
+  $('#map').hidden = true;
+  $('#game').hidden = false;
+  begin(k, g.m, g.u, g.h);
+  cv.focus({ preventScroll: true });
+}
+// Merkt sich den Stand. Eine Wiederholung oder ein zweites offenes Level verdrängt das laufende nicht.
+function keep() {
+  const now = { v: GAME, n, m: moves, u: undos, h: hints },
+    game = save.game;
+  delete save.side[n];
+  if (save.done[n]) {
+    if (moves.length) save.side[n] = now;
+  } else {
+    if (game && game.n !== n && game.m.length) save.side[game.n] = game;
+    save.game = now;
+  }
+}
+function begin(k, replay = [], u = UNDOS, h = HINTS) {
+  undos = u;
+  hints = h;
+  token++;
+  n = k;
+  L = LEVEL(k);
+  G = C.geometry(L.cols, L.flip);
+  st = C.start(L);
+  moves = [];
+  hist = [];
+  for (const [t, i] of replay) {
+    if (!st || st.tray[t] < 0 || !C.canPlace(st, i)) break;
+    hist.push(st);
+    st = C.place(L, st, t, i);
+    moves.push([t, i]);
+  }
+  if (C.won(L, st)) {
+    st = C.start(L);
+    moves = [];
+    hist = [];
+  }
+  token0++;
+  cur = -1;
+  kb = false;
+  lay = st.cells.map(s => (s.length ? 0.15 + Math.random() * 0.4 : 0));
+  layT = [0, 0, 0];
+  keep();
+  store();
+  calmDown();
+  resize(true);
+  hud();
+  if (C.stuck(L, st)) lost();
+}
+function calmDown() {
+  busy = false;
+  speed = 1;
+  fly = [];
+  sparks = [];
+  pops = [];
+  clearing = null;
+  land = null;
+  drag = null;
+  sel = -1;
+  hintAt = null;
+  view = C.clone(st);
+  view.cells = view.cells.slice();
+  dirty();
+}
 function hud(v = st) {
   let h = `<span class="goal ${v.marks ? '' : 'ok'}"><i style="background:${GOLD}"></i>${v.marks ? 'Noch ' + v.marks : 'Geschafft'}</span>`;
   h += `<span class="goal sup ${v.sup <= 3 ? 'low' : ''}">Vorrat ${v.sup}</span><span class="goal pts">${v.pts} Punkte</span>`;
-  $('#goals').innerHTML = h; $('#undo').disabled = !hist.length || !undos; $('#undo').textContent = `Zug zurück (${undos})`; $('#hint').disabled = !hints; $('#hint').textContent = `Tipp (${hints})`; $('#again').disabled = !hist.length;
-  let s = TIPS[n] && st.moves < 4 ? TIPS[n] : ''; if (n === 1 && st.moves === 1) s = 'Leg gleiche Farben nebeneinander, dann wandern sie zusammen.'; if (n === 1 && st.moves > 1 && st.moves < 5) s = 'Ab zehn gleichen Steinen wird der Stapel zu Gold. Daraus entsteht dein Schmuck.';
-  if (!s && n <= 5 && st.tray.some(t => t >= 0 && C.top(C.streamAt(L, t)) === C.JOKER)) s = 'Der bunte Joker nimmt die Farbe an, die am meisten bringt.';
+  $('#goals').innerHTML = h;
+  const won = C.won(L, st); // nach dem Siegzug gibt es nichts mehr zurückzunehmen
+  $('#undo').disabled = won || !hist.length || !undos;
+  $('#rules').disabled = won;
+  $('#undo').textContent = `Zug zurück (${undos})`;
+  $('#hint').disabled = won || !hints;
+  $('#hint').textContent = `Tipp (${hints})`;
+  $('#again').disabled = won || !hist.length;
+  let s = TIPS[n] && st.moves < 4 ? TIPS[n] : '';
+  if (n === 1 && st.moves === 1) s = 'Leg gleiche Farben nebeneinander, dann wandern sie zusammen.';
+  if (n === 1 && st.moves > 1 && st.moves < 5)
+    s = 'Ab zehn gleichen Steinen wird der Stapel zu Gold. Daraus entsteht dein Schmuck.';
+  if (!s && n <= 5 && st.tray.some(t => t >= 0 && C.top(C.streamAt(L, t)) === C.JOKER))
+    s = 'Der bunte Joker nimmt die Farbe an, die am meisten bringt.';
   $('#say').textContent = s;
 }
-// ---------- Maße und Zeichnen ----------
-let W, H, D, R, OX, OY, TY, TR, spr = {}; const K = .84, S3 = Math.sqrt(3);
-function resize() {
-  if (!L) return; D = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; if (!W) return; cv.width = W * D; cv.height = H * D;
-  const xs = G.cells.map(c => c.x), ys = G.cells.map(c => c.y), bw = Math.max(...xs) - Math.min(...xs) + 2, bh = (Math.max(...ys) - Math.min(...ys) + S3) * K, topY = 100, bottom = 58;
-  // Höhe: Feld + Luft für hohe Stapel + Ablage + Vorschau
-  R = Math.min((W - 28) / Math.max(bw, 7.6), (H - topY - bottom) / (bh + 1.0 + 3.7), 74); TR = R;
-  const used = (bh + 4.7) * R, y0 = topY + Math.max(0, (H - topY - bottom - used) / 2);
-  OX = W / 2; OY = y0 + R * (1.0 + bh / 2); TY = y0 + R * (1.0 + bh + 1.75); caps = SCHNEE.caps(R, K, D); SCHNEE.forget(); orderC = G.cells.map((_, i) => i).sort((a, b) => cy(a) - cy(b)); boardK = ''; sprites(); dirty();
-}
-const cx = i => OX + G.cells[i].x * R, cy = i => OY + G.cells[i].y * R * K;
-const tx = t => OX + (t - 1) * R * 2.5;
-function hexPath(c, x, y, r, k = K, round = .16) { const p = [...Array(6)].map((_, i) => [x + r * Math.cos(i * Math.PI / 3), y + r * k * Math.sin(i * Math.PI / 3)]); c.beginPath();
-  p.forEach((a, i) => { const b = p[(i + 1) % 6], z = p[(i + 2) % 6], m = (u, v, t) => [u[0] + (v[0] - u[0]) * t, u[1] + (v[1] - u[1]) * t], q = m(b, a, round), s = m(b, z, round); i ? c.lineTo(...q) : c.moveTo(...q); c.quadraticCurveTo(...b, ...s); }); c.closePath(); }
-function shade(hex, f) { const v = parseInt(hex.slice(1), 16), a = [v >> 16, v >> 8 & 255, v & 255].map(c => Math.round(f < 0 ? c * (1 + f) : c + (255 - c) * f)); return `rgb(${a})`; }
-const th = () => R * .17;
-function glyph(c, i, x, y, r) { c.save(); c.translate(x, y); c.scale(1, K); c.strokeStyle = 'rgba(20,16,12,.55)'; c.lineWidth = r * .16; c.lineCap = 'round'; c.beginPath(); // je Farbe ein Zeichen
-  if (i === 0) c.arc(0, 0, r, 0, 7); else if (i === 1) { c.moveTo(-r, 0); c.lineTo(r, 0); } else if (i === 2) { c.moveTo(-r, 0); c.lineTo(r, 0); c.moveTo(0, -r); c.lineTo(0, r); } else if (i === 3) { c.moveTo(0, -r); c.lineTo(r, r * .8); c.lineTo(-r, r * .8); c.closePath(); } else if (i === 4) { c.moveTo(-r, -r * .5); c.lineTo(r, -r * .5); c.moveTo(-r, r * .5); c.lineTo(r, r * .5); } else c.rect(-r * .8, -r * .8, r * 1.6, r * 1.6); c.stroke(); c.restore(); }
-// Oberseite eines Steins; k = 1 ergibt die ungekippte Fläche für das Umklappen
-function face(g, x, y, r, k0, col, i, mark) {
-  g.save(); hexPath(g, x, y, r, k0); g.clip(); g.fillStyle = col; g.fillRect(x - r * 1.2, y - r * 1.2, r * 2.4, r * 2.4);
-  if (i === 5) { const q = g.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r * 1.1); q.addColorStop(0, '#fbf6ec'); q.addColorStop(.6, col); q.addColorStop(1, '#b5a794'); g.fillStyle = q; g.fillRect(x - r * 1.2, y - r * 1.2, r * 2.4, r * 2.4); } // Perle bleibt glatt
-  else { const v = (q, k) => [x + q * Math.cos(k * Math.PI / 3), y + q * k0 * Math.sin(k * Math.PI / 3)], f = [-.24, -.34, -.16, .14, .3, .04];
-    for (let k = 0; k < 6; k++) { g.beginPath(); [v(r * 1.02, k), v(r * 1.02, k + 1), v(r * .72, k + 1), v(r * .72, k)].forEach((p, j) => j ? g.lineTo(...p) : g.moveTo(...p)); g.closePath(); g.fillStyle = i === 6 ? shade(COL[[1, 4, 5, 0, 3, 2][k]], .08) : shade(col, f[k]); g.fill(); }
-    const m = g.createLinearGradient(x - r * .5, y - r * .5, x + r * .4, y + r * .5); m.addColorStop(0, shade(col, .2)); m.addColorStop(.5, shade(col, .02)); m.addColorStop(1, shade(col, -.12)); hexPath(g, x, y, r * .73, k0, .06); g.fillStyle = m; g.fill(); }
-  g.restore(); g.strokeStyle = shade(col, .5); g.globalAlpha = .6; g.lineWidth = Math.max(1, R * .02); hexPath(g, x, y, r * .975, k0); g.stroke(); g.globalAlpha = 1;
-  if (mark && i < 6) { g.lineJoin = 'round'; g.strokeStyle = '#6b4e1b'; g.lineWidth = R * .1; hexPath(g, x, y, r * .945, k0); g.stroke(); g.strokeStyle = '#dcb866'; g.lineWidth = R * .065; g.stroke(); }
-}
-let faces = {}, backs = {}, shadowS;
-function sprites() { spr = {}; faces = {}; backs = {}; const sheet = (w, f) => { const c = document.createElement('canvas'); c.width = c.height = Math.ceil(w * D); const g = c.getContext('2d'); g.scale(D, D); f(g, w / 2); return c; };
-  shadowS = sheet(R * 3, (g, m) => { const q = g.createRadialGradient(m, m, R * .55, m, m, R * 1.32); q.addColorStop(0, 'rgba(0,0,0,.62)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, m * 2, m * 2); });
-  for (const mark of [false, true]) [...COL, '#efe8f7', GOLD].forEach((col, i) => { if (mark && i > 5) return; const id = i + (mark ? C.MARK : 0), r = R * .9, t = th();
-    spr[id] = sheet(R * 2.1, (g, x) => { const y = x, side = g.createLinearGradient(x - r, 0, x + r, 0); [[0, -.26], [.25, -.3], [.25, -.4], [.75, -.46], [.75, -.58], [1, -.66]].forEach(([p, f]) => side.addColorStop(p, shade(col, f)));
-      for (let k = t; k > 0; k -= .5) { g.fillStyle = side; hexPath(g, x, y + k, r * (k > t * .75 ? .985 : 1)); g.fill(); }
-      const edge = (dy, c, w, a) => { g.globalAlpha = a; g.strokeStyle = c; g.lineWidth = w; g.lineJoin = 'round'; g.beginPath(); [0, 1, 2, 3].forEach(k => { const q = k * Math.PI / 3, px = x + r * .985 * Math.cos(q), py = y + r * .985 * K * Math.sin(q) + dy; k ? g.lineTo(px, py) : g.moveTo(px, py); }); g.stroke(); g.globalAlpha = 1; };
-      edge(t * .93, '#0c0a09', R * .03, .6); // dunkle Fuge zwischen den Steinen
-      edge(t * .3, mark ? '#dcb866' : shade(col, .3), R * (mark ? .04 : .025), mark ? 1 : .55); // Lichtkante
-      face(g, x, y, r, K, col, i, mark); });
-    faces[id] = sheet(R * 2.1, (g, x) => face(g, x, x, r, 1, col, i, mark));
-    backs[id] = shade(col, -.42); }); }
-function tile(c, x, y, s = 1) { const w = R * 2.1 * s; ctx.drawImage(spr[c], x - w / 2, y - w / 2, w, w); }
-const step = len => R * .72 * (1 - Math.exp(-Math.max(1, len) / 4.5)) / Math.max(1, len);
-const lift = (k, len) => (k + 1) * step(len) + th() - step(len); // Höhe des k-ten Steins über dem Feld
-const topY = (y, len) => y - lift(len - 1, len);
-function stack(s, x, y, o = {}) { if (!s.length) return; const k = o.s || 1; s.forEach((c, i) => tile(c, x, y - lift(i, s.length) * k, k)); const ty = y - lift(s.length - 1, s.length) * k;
-  if (save.sym) glyph(ctx, C.top(s), x, ty + R * .0 - R * .42 * k, R * .13 * k);
-  if (!o.plain) { const pale = C.top(s) >= 5; ctx.font = `600 ${R * .5 * k}px Futura,"Century Gothic","Avenir Next",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const ny = ty + R * (save.sym ? .16 : .03) * k; ctx.fillStyle = pale ? 'rgba(255,255,255,.7)' : 'rgba(0,0,0,.5)'; ctx.fillText(C.run(s), x, ny + R * .035 * k); ctx.fillStyle = pale ? '#3a3027' : '#fbf5e8'; ctx.fillText(C.run(s), x, ny); } }
-function clasp(x, y) { ctx.lineCap = 'butt'; for (const [dx, dy] of [[1, .5], [1, -.5]]) { const a = .74 * R; for (const [w, c] of [[.17, '#7d5c22'], [.12, GOLD], [.03, '#f3dc9c']]) { ctx.strokeStyle = c; ctx.lineWidth = R * w; ctx.beginPath(); ctx.moveTo(x - a * dx, y - a * dy * 1.0); ctx.lineTo(x + a * dx, y + a * dy * 1.0); ctx.stroke(); } } hexPath(ctx, x, y, R * .2); ctx.fillStyle = '#f0d692'; ctx.fill(); }
-function lockArt(x, y, v) { ctx.strokeStyle = GOLD; ctx.fillStyle = GOLD; ctx.lineWidth = R * .07; ctx.beginPath(); ctx.arc(x, y - R * .27, R * .13, Math.PI, 0); ctx.stroke(); ctx.fillRect(x - R * .2, y - R * .27, R * .4, R * .27); ctx.font = `500 ${R * .36}px Futura,"Century Gothic","Avenir Next",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(v, x, y + R * .3); }
-function hinge(f) {
-  const e = f.p * f.p * (3 - 2 * f.p), a = Math.PI * e, co = Math.cos(a), si = Math.sin(a), dx = f.x1 - f.x0, dy = f.y1 - f.y0, dg = f.g1 - f.g0, mx = (f.x0 + f.x1) / 2, my = f.y0 + dy * e - (f.g0 + dg * e) + (f.g0 + f.g1) / 2; // Kante, dazu Höhe von Quelle nach Ziel
-  const len = Math.hypot(dx, dg / K), ux = dx / len, uy = dg / K / len, d = len / 2, Z = .86, w = R * 2.1;
-  // Fläche: Achse u (Laufrichtung) kippt um a, Achse v bleibt auf dem Tisch
-  const ax = co * ux, ay = co * uy * K - si * Z, bx = -uy, by = ux * K, cx0 = mx - co * d * ux, cy0 = my - co * d * uy * K - si * d * Z, tx1 = si * ux * th(), ty1 = si * uy * K * th() + co * th() * .9;
-  const top = ax * by - ay * bx > 0 ? 0 : 1, y0 = cy0 + e * th() * .9; // welche Seite man gerade sieht
-  // Dicke des Steins: Hülle um beide Sechsecke
-  const P = []; for (let q = 0; q < 6; q++) { const x = R * .9 * Math.cos(q * Math.PI / 3), y = R * .9 * Math.sin(q * Math.PI / 3), u = x * ux + y * uy, v = y * ux - x * uy, X = cx0 + u * ax + v * bx, Y = y0 + u * ay + v * by; P.push([X, Y], [X + tx1, Y + ty1]); }
-  P.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const half = l => { const h = []; for (const p of l) { while (h.length > 1 && (h[h.length - 1][0] - h[h.length - 2][0]) * (p[1] - h[h.length - 2][1]) <= (h[h.length - 1][1] - h[h.length - 2][1]) * (p[0] - h[h.length - 2][0])) h.pop(); h.push(p); } h.pop(); return h; };
-  const mark = f.c & C.MARK; ctx.beginPath(); [...half(P), ...half(P.reverse())].forEach((p, q) => q ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.closePath(); ctx.fillStyle = mark ? '#8a6a2c' : backs[f.c]; ctx.fill(); ctx.strokeStyle = mark ? '#dcb866' : backs[f.c]; ctx.lineWidth = R * .035; ctx.lineJoin = 'round'; ctx.stroke();
-  ctx.save(); ctx.transform(ax, ay, bx, by, cx0 + tx1 * top, y0 + ty1 * top); ctx.rotate(-Math.atan2(uy, ux)); ctx.drawImage(faces[f.c], -w / 2, -w / 2, w, w); ctx.restore();
-}
-let need = false; const tick = new Set(); function dirty() { if (!need) { need = true; requestAnimationFrame(frame); } }
-function frame(now) { need = false; for (const f of [...tick]) f(now); if ($('#game').hidden || !L) return; draw(); if (tick.size || sparks.length || pops.length || hintAt) dirty(); }
-let boardC = $('#b') /* ruhende Ebene unter den Steinen */, boardK = '', orderC = [];
-function board(order) { const k = [n, W, H, D, view.lock.map(v => v ? 1 : 0).join('')].join(); if (k === boardK) return; boardK = k; boardC.width = cv.width; boardC.height = cv.height; const g = boardC.getContext('2d'); g.scale(D, D);
-  const r = R * .95, v = (k, x, y, q = r) => [x + q * Math.cos(k * Math.PI / 3), y + q * K * Math.sin(k * Math.PI / 3)];
-  for (const i of order) { const x = cx(i), y = cy(i), deep = R * 1.5, lock = view.lock[i];
-    [[3, 2, '#2c2825'], [2, 1, '#211e1c'], [1, 0, '#151312']].forEach(([a, b, c]) => { const A = v(a, x, y), B = v(b, x, y), q = g.createLinearGradient(0, y, 0, y + r + deep); q.addColorStop(.2, c); q.addColorStop(1, '#161514'); g.fillStyle = q; g.beginPath(); g.moveTo(...A); g.lineTo(...B); g.lineTo(B[0], B[1] + deep); g.lineTo(A[0], A[1] + deep); g.fill(); });
-    hexPath(g, x, y, r); g.fillStyle = '#3d3833'; g.fill(); hexPath(g, x, y + R * .025, r * .965); g.fillStyle = '#26231f'; g.fill(); // Kante
-    const q = g.createLinearGradient(0, y - r * K, 0, y + r * K); q.addColorStop(0, lock ? '#0e0d0c' : '#171513'); q.addColorStop(.45, lock ? '#171513' : '#25221f'); q.addColorStop(1, lock ? '#1b1917' : '#2d2926'); hexPath(g, x, y + R * .02, r * .87); g.fillStyle = q; g.fill(); } } // Mulde
-function draw() {
-  const now = performance.now(); ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, H);
-  const aim = drag && drag.cell >= 0 ? drag.cell : (sel >= 0 && cur >= 0 && C.canPlace(st, cur) ? cur : -1), held = drag ? drag.t : sel, hs = held >= 0 ? C.trayStack(L, st, held) : null;
-  const order = orderC;
-  board(order);
-  for (const i of order) { const x = cx(i), y = cy(i); if (i === aim || i === cur && kb || hintAt && hintAt.i === i) hexPath(ctx, x, y, R * .93);
-    if (i === aim) { ctx.fillStyle = 'rgba(211,170,85,.28)'; ctx.fill(); ctx.strokeStyle = GOLD; ctx.lineWidth = 2.5; ctx.stroke(); }
-    if (i === cur && kb) { ctx.strokeStyle = '#f3dc9c'; ctx.lineWidth = 2; ctx.stroke(); }
-    if (hintAt && hintAt.i === i) { ctx.strokeStyle = GOLD; ctx.lineWidth = 3; ctx.globalAlpha = calm ? 1 : .6 + .4 * Math.sin(now / 260); ctx.stroke(); ctx.globalAlpha = 1; }
-    if (view.lock[i]) lockArt(x, y, Math.max(1, view.lock[i] - view.total)); }
-  for (const i of order) { const s = view.cells[i], x = cx(i), y = cy(i) + (land && land.i === i ? land.dy : 0);
-    if (clearing && clearing.i === i) { s.slice(0, clearing.base).forEach((c, k) => tile(c, x, y - lift(k, clearing.len))); for (let k = 0; k < clearing.n; k++) { const p = clearing.p * (clearing.n + 5) - (clearing.n - 1 - k), q = Math.max(0, Math.min(1, p / 5)); if (q >= 1) continue; const tx0 = x + (W / 2 - x) * q * q + Math.sin(q * 7 + k * .9) * R * .55 * Math.sin(Math.PI * q), ty0 = y - lift(clearing.base + k, clearing.len); ctx.globalAlpha = 1 - q * q; tile(p > -4 ? 7 : clearing.tiles[k], tx0, ty0 + (36 - ty0) * q * q, 1 - .7 * q); ctx.globalAlpha = 1; } continue; }
-    if (s.length) { ctx.drawImage(shadowS, x - R * 1.4, y - R * 1.25, R * 3, R * 3 * K); stack(s, x, y); cap(lay[i], x, topY(y, s.length)); if (view.frozen[i]) clasp(x, topY(y, s.length));
-      if (aim >= 0 && hs && G.nb[aim].includes(i) && !view.frozen[i] && C.top(s) === C.top(hs)) { hexPath(ctx, x, topY(y, s.length), R * .86); ctx.strokeStyle = '#fff6dc'; ctx.lineWidth = 3; ctx.stroke(); } } }
-  // Jeder Stein dreht sich um die Kante zwischen den Feldern. Hinten liegende zuerst zeichnen.
-  const up = fly.filter(f => f.p > 0 && f.p < 1); for (const f of [...up.filter(f => f.p < .5).reverse(), ...up.filter(f => f.p >= .5)]) hinge(f);
-  // Ablage und Vorschau
-  for (let t = 0; t < 3; t++) { const x = tx(t); hexPath(ctx, x, TY, R * .93); ctx.strokeStyle = sel === t || hintAt && hintAt.t === t ? GOLD : '#35312d'; ctx.lineWidth = sel === t || drag && drag.t === t || hintAt && hintAt.t === t ? 3 : 1.5; ctx.stroke(); const s = C.trayStack(L, st, t); if (s && !(drag && drag.t === t && drag.moved)) { ctx.drawImage(shadowS, x - R * 1.4, TY - R * 1.25, R * 3, R * 3 * K); const q = TY - (sel === t || drag && drag.t === t ? R * .18 : 0); stack(s, x, q); cap(layT[t], x, topY(q, s.length)); } }
-  for (let t = 0; t < 3; t++) { const s = C.streamAt(L, st.pos + t), k = .46; ctx.globalAlpha = .85; if (st.pos + t < st.moves + st.sup) s.forEach((c, i) => tile(c, tx(t), TY + R * 1.68 - lift(i, s.length) * k * 1.3, k)); ctx.globalAlpha = 1; }
-  if (drag && drag.moved) stack(C.trayStack(L, st, drag.t), drag.x, drag.y);
-  sparks = sparks.filter(s => now - s.t0 < s.len); for (const s of sparks) { const t = (now - s.t0) / s.len; ctx.globalAlpha = (1 - t) * .9; ctx.fillStyle = s.c; ctx.save(); ctx.translate(s.x + s.vx * t, s.y + s.vy * t + 46 * t * t); ctx.rotate(s.a + t * 4); ctx.fillRect(-s.r, -s.r / 2, s.r * 2, s.r * Math.abs(Math.cos(t * 9 + s.a))); ctx.restore(); } ctx.globalAlpha = 1;
-  pops = pops.filter(p => now - p.t0 < 1500); for (const p of pops) { const t = (now - p.t0) / 1500; ctx.globalAlpha = Math.min(1, 3 * (1 - t)); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#161514'; ctx.lineWidth = R * .16; const y = p.y - R * .7 * (1 - (1 - t) ** 3);
-    [[p.a, .62, '#f3dc9c', 0], [p.b, .3, '#efe8db', .5]].forEach(([w, z, c, d]) => { ctx.font = `600 ${R * z}px Futura,"Century Gothic","Avenir Next",sans-serif`; ctx.strokeText(w, p.x, y + R * d); ctx.fillStyle = c; ctx.fillText(w, p.x, y + R * d); }); } ctx.globalAlpha = 1;
-}
 // ---------- Schnee ----------
-let lay = [], layT = [0, 0, 0], caps = [];
-const cap = (v, x, y) => { if (v > .12 && caps.length && SCHNEE.on) { const w = R * 2.2; ctx.drawImage(caps[Math.min(5, Math.floor(v * 6))], x - w / 2, y - w / 2, w, w); } };
-function shake(i, dir) { if (lay[i] > .05) SCHNEE.shed(cx(i), topY(cy(i), Math.max(1, view.cells[i].length)), R, lay[i], dir); lay[i] = 0; }
-function shakeT(t, dir) { if (layT[t] > .05) SCHNEE.shed(tx(t), TY - R * .4, R, layT[t], dir); layT[t] = 0; }
+let lay = [],
+  layT = [0, 0, 0],
+  caps = [];
+const cap = (v, x, y) => {
+  if (v > 0.12 && caps.length && SCHNEE.on) {
+    const w = R * 2.2;
+    ctx.drawImage(caps[Math.min(5, Math.floor(v * 6))], x - w / 2, y - w / 2, w, w);
+  }
+};
+function shake(i, dir) {
+  if (lay[i] > 0.05) SCHNEE.shed(cx(i), topY(cy(i), Math.max(1, view.cells[i].length)), R, lay[i], dir);
+  lay[i] = 0;
+}
+function shakeT(t, dir) {
+  if (layT[t] > 0.05) SCHNEE.shed(tx(t), TY - R * 0.4, R, layT[t], dir);
+  layT[t] = 0;
+}
 // iPad über 30 Grad gekippt: der Schnee rutscht nach und nach von allen Stapeln
-SCHNEE.hooks.slide = dir => { if ($('#game').hidden || !L) return; const my = token0, later = f => setTimeout(() => { if (my === token0 && !$('#game').hidden) { f(); dirty(); } }, Math.random() * 280); lay.forEach((v, i) => { if (v > .05) later(() => view.cells[i] && shake(i, dir)); }); layT.forEach((v, t) => { if (v > .05) later(() => shakeT(t, dir)); }); };
-SCHNEE.hooks.targets = () => { if ($('#game').hidden || !L || !R) return null; const o = []; view.cells.forEach((s, i) => { if (s.length && lay[i] < 1) o.push({ i, y: topY(cy(i), s.length) - R * .1 }); }); st.tray.forEach((k, t) => { if (k >= 0 && layT[t] < 1) o.push({ t, y: TY - R * .45 }); }); if (!o.length) return null;
-  const q = o[Math.floor(Math.random() * o.length)]; q.x = (q.i >= 0 ? cx(q.i) : tx(q.t)) + (Math.random() - .5) * R; q.k = token0; return q; };
+SCHNEE.hooks.slide = dir => {
+  if ($('#game').hidden || !L) return;
+  const my = token0,
+    later = f =>
+      setTimeout(() => {
+        if (my === token0 && !$('#game').hidden) {
+          f();
+          dirty();
+        }
+      }, Math.random() * 280);
+  lay.forEach((v, i) => {
+    if (v > 0.05) later(() => view.cells[i] && shake(i, dir));
+  });
+  layT.forEach((v, t) => {
+    if (v > 0.05) later(() => shakeT(t, dir));
+  });
+};
+SCHNEE.hooks.targets = () => {
+  if ($('#game').hidden || !L || !R) return null;
+  const o = [];
+  view.cells.forEach((s, i) => {
+    if (s.length && lay[i] < 1) o.push({ i, y: topY(cy(i), s.length) - R * 0.1 });
+  });
+  st.tray.forEach((k, t) => {
+    if (k >= 0 && layT[t] < 1) o.push({ t, y: TY - R * 0.45 });
+  });
+  if (!o.length) return null;
+  const q = o[Math.floor(Math.random() * o.length)];
+  q.x = (q.i >= 0 ? cx(q.i) : tx(q.t)) + (Math.random() - 0.5) * R;
+  q.k = token0;
+  return q;
+};
 SCHNEE.hooks.busy = () => busy || !!drag;
-SCHNEE.hooks.land = q => { if (q.k !== token0 || $('#game').hidden) return; if (q.i >= 0) { if (!view.cells[q.i].length) return; lay[q.i] = Math.min(1, (lay[q.i] || 0) + .14); } else { if (st.tray[q.t] < 0) return; layT[q.t] = Math.min(1, layT[q.t] + .14); } dirty(); };
-const season = () => { const d = new Date(), m = d.getMonth(); return m === 11 || m === 0 && d.getDate() <= 6; }, snowOn = () => save.snow === undefined ? season() : save.snow;
+SCHNEE.hooks.land = q => {
+  if (q.k !== token0 || $('#game').hidden) return;
+  if (q.i >= 0) {
+    if (!view.cells[q.i].length) return;
+    lay[q.i] = Math.min(1, (lay[q.i] || 0) + 0.14);
+  } else {
+    if (st.tray[q.t] < 0) return;
+    layT[q.t] = Math.min(1, layT[q.t] + 0.14);
+  }
+  dirty();
+};
+const season = () => {
+    const d = new Date(),
+      m = d.getMonth();
+    return m === 11 || (m === 0 && d.getDate() <= 6);
+  },
+  snowOn = () => (save.snow === undefined ? season() : save.snow);
 // ---------- Ablauf eines Zuges ----------
-function tween(ms, fn) { const my = token; let p = 0, last = performance.now(); return new Promise(res => { const f = now => { if (my !== token) { tick.delete(f); return; } p = Math.min(1, p + Math.max(0, now - last) * speed / (calm ? ms * .4 : ms)); last = now; fn(p); if (p >= 1) { tick.delete(f); res(); } }; tick.add(f); dirty(); }); }
+function tween(ms, fn) {
+  const my = token;
+  let p = 0,
+    last = performance.now();
+  return new Promise(res => {
+    const f = now => {
+      if (my !== token) {
+        tick.delete(f);
+        return;
+      }
+      p = Math.min(1, p + (Math.max(0, now - last) * speed) / (calm ? ms * 0.4 : ms));
+      last = now;
+      fn(p);
+      if (p >= 1) {
+        tick.delete(f);
+        res();
+      }
+    };
+    tick.add(f);
+    dirty();
+  });
+}
 const over = () => C.won(L, st) || C.stuck(L, st);
 // Wer weiterspielt, während noch etwas wandert, sieht sofort das Ergebnis des vorigen Zugs.
-function settle() { if (!busy) return; token++; st.cells.forEach((s, i) => { if (s !== view.cells[i]) shake(i); }); fly = []; clearing = null; land = null; busy = false; speed = 1; view = C.clone(st); }
-async function play(t, i, fromDrag) {
-  if (over() || !C.canPlace(st, i) || st.tray[t] < 0) return; settle(); shakeT(t); lay[i] = 0; busy = true; hintAt = null; sel = -1; view.sup--; const ev = [], s = C.trayStack(L, st, t);
-  view.cells[i] = s; hist.push(st); st = C.place(L, st, t, i, ev); moves.push([t, i]); keep();
-  const isWon = C.won(L, st); if (isWon) { save.done[n] = Math.min(save.done[n] || 1e9, st.moves); save.game = null; } store(); hud(view);
-  note(0, .09, .35); await tween(70, p => { land = { i, dy: -R * .3 * (1 - p) * (1 - p) }; }); land = null;
-  for (const e of ev) { if (e.k === 'move') await flip(e); else if (e.k === 'joker') await turn(e); else await gild(e); }
-  view = C.clone(st); busy = false; speed = 1; hud(); dirty(); if (isWon) { const my = token; setTimeout(() => { if (my === token && !$('#game').hidden) cheer(my); }, calm ? 150 : 350); } else if (C.stuck(L, st)) lost();
+function settle() {
+  if (!busy) return;
+  token++;
+  st.cells.forEach((s, i) => {
+    if (s !== view.cells[i]) shake(i);
+  });
+  fly = [];
+  clearing = null;
+  land = null;
+  busy = false;
+  speed = 1;
+  view = C.clone(st);
+}
+async function play(t, i) {
+  if (over() || !C.canPlace(st, i) || st.tray[t] < 0) return;
+  settle();
+  shakeT(t);
+  lay[i] = 0;
+  busy = true;
+  hintAt = null;
+  sel = -1;
+  view.sup--;
+  const ev = [],
+    s = C.trayStack(L, st, t);
+  view.cells[i] = s;
+  hist.push(st);
+  st = C.place(L, st, t, i, ev);
+  moves.push([t, i]);
+  keep();
+  const isWon = C.won(L, st);
+  if (isWon) {
+    if (save.done[n]) delete save.side[n];
+    else save.game = null;
+    save.done[n] = Math.min(save.done[n] || 1e9, st.moves);
+  }
+  store();
+  hud(view);
+  note(0, 0.09, 0.35);
+  await tween(70, p => {
+    land = { i, dy: -R * 0.3 * (1 - p) * (1 - p) };
+  });
+  land = null;
+  for (const e of ev) {
+    if (e.k === 'move') await flip(e);
+    else if (e.k === 'joker') await turn(e);
+    else await gild(e);
+  }
+  view = C.clone(st);
+  busy = false;
+  speed = 1;
+  hud();
+  dirty();
+  if (isWon) {
+    const my = token;
+    setTimeout(
+      () => {
+        if (my === token && !$('#game').hidden) cheer(my);
+      },
+      calm ? 150 : 350,
+    );
+  } else if (C.stuck(L, st)) lost();
 }
 async function flip(e) {
-  shake(e.from); shake(e.to);
-  const A = view.cells[e.from], B = view.cells[e.to], stag = Math.min(48, 240 / e.n), dur = 270, total = dur + stag * (e.n - 1), played = new Set();
-  fly = [...Array(e.n)].map((_, k) => ({ c: e.tiles[k], p: 0, g0: cy(e.from), g1: cy(e.to), x0: cx(e.from), y0: cy(e.from) - lift(A.length - 1 - k, A.length), x1: cx(e.to), y1: cy(e.to) - lift(B.length + k, B.length + k + 1) }));
-  await tween(total, p => { let gone = 0, here = 0; fly.forEach((f, k) => { f.p = (p * total - k * stag) / dur; if (f.p > 0) gone++; if (f.p >= .999) { here++; if (!played.has(k)) { played.add(k); note(Math.min(12, B.length + k - 1), .055, .3); } } });
-    view.cells[e.from] = A.slice(0, A.length - gone); view.cells[e.to] = B.concat(e.tiles.slice(0, here)); }); fly = [];
+  shake(e.from);
+  shake(e.to);
+  const A = view.cells[e.from],
+    B = view.cells[e.to],
+    stag = Math.min(48, 240 / e.n),
+    dur = 270,
+    total = dur + stag * (e.n - 1),
+    played = new Set();
+  fly = [...Array(e.n)].map((_, k) => ({
+    c: e.tiles[k],
+    p: 0,
+    g0: cy(e.from),
+    g1: cy(e.to),
+    x0: cx(e.from),
+    y0: cy(e.from) - lift(A.length - 1 - k, A.length),
+    x1: cx(e.to),
+    y1: cy(e.to) - lift(B.length + k, B.length + k + 1),
+  }));
+  await tween(total, p => {
+    let gone = 0,
+      here = 0;
+    fly.forEach((f, k) => {
+      f.p = (p * total - k * stag) / dur;
+      if (f.p > 0) gone++;
+      if (f.p >= 0.999) {
+        here++;
+        if (!played.has(k)) {
+          played.add(k);
+          note(Math.min(12, B.length + k - 1), 0.055, 0.3);
+        }
+      }
+    });
+    view.cells[e.from] = A.slice(0, A.length - gone);
+    view.cells[e.to] = B.concat(e.tiles.slice(0, here));
+  });
+  fly = [];
 }
-async function turn(e) { shake(e.at); const x = cx(e.at), y = topY(cy(e.at), view.cells[e.at].length), now = performance.now(); [4, 7, 9].forEach((k, q) => note(k, .05, .4, q * .04));
-  if (!calm) for (let k = 0; k < 14; k++) { const a = Math.random() * 7, v = R * (.6 + Math.random()); sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .7 - R * .3, a, r: 1.5 + Math.random() * R * .05, c: COL[k % 6], t0: now, len: 500 }); }
-  await tween(110, p => { if (p > .5) view.cells[e.at] = view.cells[e.at].map(() => e.c); }); }
+async function turn(e) {
+  shake(e.at);
+  const x = cx(e.at),
+    y = topY(cy(e.at), view.cells[e.at].length),
+    now = performance.now();
+  [4, 7, 9].forEach((k, q) => note(k, 0.05, 0.4, q * 0.04));
+  if (!calm)
+    for (let k = 0; k < 14; k++) {
+      const a = Math.random() * 7,
+        v = R * (0.6 + Math.random());
+      sparks.push({
+        x,
+        y,
+        vx: Math.cos(a) * v,
+        vy: Math.sin(a) * v * 0.7 - R * 0.3,
+        a,
+        r: 1.5 + Math.random() * R * 0.05,
+        c: COL[k % 6],
+        t0: now,
+        len: 500,
+      });
+    }
+  await tween(110, p => {
+    if (p > 0.5) view.cells[e.at] = view.cells[e.at].map(() => e.c);
+  });
+}
 async function gild(e) {
   shake(e.at);
-  const s = view.cells[e.at], x = cx(e.at), y = cy(e.at); clearing = { i: e.at, base: s.length - e.n, n: e.n, len: s.length, tiles: s.slice(s.length - e.n), p: 0 };
-  [2, 5, 7, 9].forEach((k, q) => note(k, .07, 1.1, q * .07)); const now = performance.now();
-  if (!calm) for (let k = 0; k < 26; k++) { const a = Math.random() * 7, v = R * (.6 + Math.random() * 1.6); sparks.push({ x, y: topY(y, s.length), vx: Math.cos(a) * v, vy: Math.sin(a) * v * .7 - R * .5, a, r: 1.5 + Math.random() * R * .06, c: Math.random() < .4 ? '#f3dc9c' : GOLD, t0: now, len: 700 + Math.random() * 600 }); }
+  const s = view.cells[e.at],
+    x = cx(e.at),
+    y = cy(e.at);
+  clearing = { i: e.at, base: s.length - e.n, n: e.n, len: s.length, tiles: s.slice(s.length - e.n), p: 0 };
+  [2, 5, 7, 9].forEach((k, q) => note(k, 0.07, 1.1, q * 0.07));
+  const now = performance.now();
+  if (!calm)
+    for (let k = 0; k < 26; k++) {
+      const a = Math.random() * 7,
+        v = R * (0.6 + Math.random() * 1.6);
+      sparks.push({
+        x,
+        y: topY(y, s.length),
+        vx: Math.cos(a) * v,
+        vy: Math.sin(a) * v * 0.7 - R * 0.5,
+        a,
+        r: 1.5 + Math.random() * R * 0.06,
+        c: Math.random() < 0.4 ? '#f3dc9c' : GOLD,
+        t0: now,
+        len: 700 + Math.random() * 600,
+      });
+    }
   pops.push({ x, y, t0: now, a: '+' + e.pts, b: (e.mult > 1 ? `×${e.mult}, ` : '') + `Vorrat +${e.gain}` });
-  await tween(300, p => { clearing.p = p; }); clearing = null; view.cells[e.at] = s.slice(0, s.length - e.n); view.marks -= e.marks; view.pts += e.pts; view.sup += e.gain; view.total += e.n; e.thaw.forEach(k => view.frozen[k] = false); e.open.forEach(k => view.lock[k] = 0); hud(view);
+  await tween(300, p => {
+    clearing.p = p;
+  });
+  clearing = null;
+  view.cells[e.at] = s.slice(0, s.length - e.n);
+  view.marks -= e.marks;
+  view.pts += e.pts;
+  view.sup += e.gain;
+  view.total += e.n;
+  e.thaw.forEach(k => (view.frozen[k] = false));
+  e.open.forEach(k => (view.lock[k] = 0));
+  hud(view);
 }
-function undo() { if (!hist.length || !undos) return; token++; undos--; st = hist.pop(); moves.pop(); st.cells.forEach((s, i) => { if (s !== view.cells[i]) shake(i); }); layT = [0, 0, 0]; keep(); store(); calmDown(); hud(); note(1, .05, .2); }
+function undo() {
+  if (!hist.length || !undos || C.won(L, st)) return;
+  token++;
+  undos--;
+  st = hist.pop();
+  moves.pop();
+  st.cells.forEach((s, i) => {
+    if (s !== view.cells[i]) shake(i);
+  });
+  layT = [0, 0, 0];
+  keep();
+  store();
+  calmDown();
+  hud();
+  note(1, 0.05, 0.2);
+}
 // Sprüche wie aus einem gemischten Stapel: keiner kommt wieder, bevor alle dran waren, auch nach einem Neustart.
 let praise = '';
-function nextPraise() { let b = (save.say || []).filter(i => i < SPRUECHE.length); if (!b.length) { b = SPRUECHE.map((_, i) => i); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } if (b[b.length - 1] === save.said) b.unshift(b.pop()); }
-  save.said = b.pop(); save.say = b; store(); return SPRUECHE[save.said]; }
-let endCheer = null, cheerT = 0;
-function cheer(my) { cheerT = performance.now(); praise = nextPraise(); [0, 2, 4, 5, 7, 9].forEach((k, i) => note(k, .08, 1.6, i * .1)); const el = $('#cheer'); el.innerHTML = `<div class="badge in${Math.floor(Math.random() * 4)}"><div class="rim"><p></p></div></div>`; el.querySelector('p').textContent = praise;
-  if (!calm) for (let k = 0; k < 26; k++) { const s = document.createElement('i'), a = k / 26 * Math.PI * 2 + Math.random() * .2, v = 210 + Math.random() * 230; s.style.cssText = `--s:${12 + Math.random() * 20}px;--c:${k % 2 ? COL[k % 6] : k % 4 ? GOLD : '#f3dc9c'};--x:${Math.cos(a) * v * 1.25}px;--y:${Math.sin(a) * v}px;--a:${Math.random() * 500 - 250}deg`; el.prepend(s); }
-  el.hidden = false; const id = setTimeout(() => endCheer(), 1300 + praise.length * 18);
-  endCheer = () => { clearTimeout(id); endCheer = null; el.hidden = true; el.textContent = ''; if (my === token) won(); }; }
-$('#cheer').addEventListener('click', () => { if (endCheer && performance.now() - cheerT > 300) endCheer(); }); // ein Tipp, der noch dem Spielfeld galt, zählt nicht
-addEventListener('keydown', e => { if (endCheer) { e.preventDefault(); e.stopPropagation(); endCheer(); } }, true);
-function won() { fresh = n; const m = st.moves; $('#winT').textContent = SCHMUCK.name(n); $('#winA').innerHTML = SCHMUCK.art(n);
-  $('#winS').textContent = praise; $('#winP').textContent = `Fertig für deine Sammlung, mit ${st.pts} Punkten. ` + (m === 1 ? 'Du hast 1 Stapel gebraucht. ' : `Du hast ${m} Stapel gebraucht. `) + (m < L.par ? `Der Computer brauchte ${L.par}. Du warst besser.` : m === L.par ? 'Genau so viele wie der Computer.' : `Der Computer brauchte ${L.par}.`);
-  $('#next').textContent = `Level ${after(n)} spielen`; $('#win').showModal(); }
-function lost() { const full = !st.cells.some((_, i) => C.canPlace(st, i)); $('#loseT').textContent = full ? 'Alle Felder sind belegt' : 'Dein Vorrat ist leer';
-  $('#loseP').textContent = `Es fehlen noch ${st.marks} ${st.marks === 1 ? 'Stein' : 'Steine'} mit Goldrand. ` + (undos ? `Du kannst noch ${undos === 1 ? 'einen Zug' : undos + ' Züge'} zurücknehmen oder neu beginnen.` : 'Beginn neu und plan anders. Die Stapel kommen in derselben Reihenfolge.'); $('#loseUndo').hidden = !undos; $('#loseNew').className = undos ? 'quiet' : 'main-btn'; $('#lose').showModal(); }
-function hint() { if (over() || !hints) return; $('#hint').disabled = true; $('#say').textContent = 'Ich überlege …'; const my = token; setTimeout(() => { $('#hint').disabled = !hints; if (my !== token) return;
+function nextPraise() {
+  let b = (save.say || []).filter(i => i < SPRUECHE.length);
+  if (!b.length) {
+    b = SPRUECHE.map((_, i) => i);
+    for (let i = b.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [b[i], b[j]] = [b[j], b[i]];
+    }
+    if (b[b.length - 1] === save.said) b.unshift(b.pop());
+  }
+  save.said = b.pop();
+  save.say = b;
+  store();
+  return SPRUECHE[save.said];
+}
+let endCheer = null,
+  cheerT = 0;
+function cheer(my) {
+  cheerT = performance.now();
+  praise = nextPraise();
+  [0, 2, 4, 5, 7, 9].forEach((k, i) => note(k, 0.08, 1.6, i * 0.1));
+  const el = $('#cheer');
+  el.innerHTML = `<div class="badge in${Math.floor(Math.random() * 4)}"><div class="rim"><p></p></div></div>`;
+  el.querySelector('p').textContent = praise;
+  if (!calm)
+    for (let k = 0; k < 26; k++) {
+      const s = document.createElement('i'),
+        a = (k / 26) * Math.PI * 2 + Math.random() * 0.2,
+        v = 210 + Math.random() * 230;
+      s.style.cssText = `--s:${12 + Math.random() * 20}px;--c:${k % 2 ? COL[k % 6] : k % 4 ? GOLD : '#f3dc9c'};--x:${Math.cos(a) * v * 1.25}px;--y:${Math.sin(a) * v}px;--a:${Math.random() * 500 - 250}deg`;
+      el.prepend(s);
+    }
+  el.hidden = false;
+  const id = setTimeout(() => endCheer(), 1300 + praise.length * 18);
+  endCheer = () => {
+    clearTimeout(id);
+    endCheer = null;
+    el.hidden = true;
+    el.textContent = '';
+    if (my === token) won();
+  };
+}
+$('#cheer').addEventListener('click', () => {
+  if (endCheer && performance.now() - cheerT > 300) endCheer();
+}); // ein Tipp, der noch dem Spielfeld galt, zählt nicht
+addEventListener(
+  'keydown',
+  e => {
+    if (endCheer) {
+      e.preventDefault();
+      e.stopPropagation();
+      endCheer();
+    }
+  },
+  true,
+);
+function won() {
+  fresh = n;
+  const m = st.moves;
+  $('#winT').textContent = SCHMUCK.name(n);
+  $('#winA').innerHTML = SCHMUCK.art(n);
+  $('#winS').textContent = praise;
+  $('#winP').textContent =
+    `Fertig für deine Sammlung, mit ${st.pts} Punkten. ` +
+    (m === 1 ? 'Du hast 1 Stapel gebraucht. ' : `Du hast ${m} Stapel gebraucht. `) +
+    (m < L.par
+      ? `Der Computer brauchte ${L.par}. Du warst besser.`
+      : m === L.par
+        ? 'Genau so viele wie der Computer.'
+        : `Der Computer brauchte ${L.par}.`);
+  $('#next').textContent = `Level ${after(n)} spielen`;
+  openDialog($('#win'));
+}
+function lost() {
+  const full = !st.cells.some((_, i) => C.canPlace(st, i));
+  $('#loseT').textContent = full ? 'Alle Felder sind belegt' : 'Dein Vorrat ist leer';
+  $('#loseP').textContent =
+    `Es fehlen noch ${st.marks} ${st.marks === 1 ? 'Stein' : 'Steine'} mit Goldrand. ` +
+    (undos
+      ? `Du kannst noch ${undos === 1 ? 'einen Zug' : undos + ' Züge'} zurücknehmen oder neu beginnen.`
+      : 'Beginn neu und plan anders. Die Stapel kommen in derselben Reihenfolge.');
+  $('#loseUndo').hidden = !undos;
+  $('#loseNew').className = undos ? 'quiet' : 'main-btn';
+  openDialog($('#lose'));
+}
+function hint() {
+  if (over() || !hints) return;
+  $('#hint').disabled = true;
+  $('#say').textContent = 'Ich überlege …';
+  const my = token;
+  setTimeout(() => {
+    $('#hint').disabled = !hints;
+    if (my !== token) return;
     const r = C.search(L, st, 40, 60);
-    if (!r.win) { $('#say').textContent = 'Von hier aus finde ich keinen Weg zum Ziel. Ein paar Züge zurück könnten helfen.'; return; }
-    hints--; keep(); store(); hud(); hintAt = { t: r.path[0][0], i: r.path[0][1] }; $('#say').textContent = 'Leg den markierten Stapel auf das markierte Feld.'; dirty(); }, 20); }
+    if (!r.win) {
+      $('#say').textContent = 'Von hier aus finde ich keinen Weg zum Ziel. Ein paar Züge zurück könnten helfen.';
+      return;
+    }
+    hints--;
+    keep();
+    store();
+    hud();
+    hintAt = { t: r.path[0][0], i: r.path[0][1] };
+    $('#say').textContent = 'Leg den markierten Stapel auf das markierte Feld.';
+    dirty();
+  }, 20);
+}
 // ---------- Eingabe ----------
-let kb = false; const pt = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-const cellAt = (x, y, lim = 1) => { let b = -1, d = lim * R; G.cells.forEach((_, i) => { const q = Math.hypot(x - cx(i), (y - cy(i)) / K); if (q < d) { d = q; b = i; } }); return b; };
-cv.addEventListener('pointerdown', e => { kb = false; if (over()) return; if (busy) speed = 2.5; /* wer weiterspielt, wartet nicht */ const [x, y] = pt(e);
-  for (let t = 0; t < 3; t++) if (st.tray[t] >= 0 && Math.abs(x - tx(t)) < R * 1.2 && y > TY - R * 2 && y < TY + R * 1.1) { drag = { t, sx: x, sy: y, dx: tx(t) - x, dy: TY - y - (e.pointerType === 'touch' ? R * .9 : 0), x: tx(t), y: TY, moved: false, cell: -1, was: sel === t }; shakeT(t); cv.setPointerCapture(e.pointerId); dirty(); return; }
-  if (sel >= 0) { const i = cellAt(x, y); if (i >= 0 && C.canPlace(st, i)) play(sel, i); else { sel = -1; dirty(); } } });
-cv.addEventListener('pointermove', e => { const [x, y] = pt(e); if (!drag) { if (sel >= 0 && e.pointerType === 'mouse') { cur = cellAt(x, y); dirty(); } return; } if (Math.hypot(x - drag.sx, y - drag.sy) > 7) drag.moved = true; drag.x = x + drag.dx; drag.y = y + drag.dy; const i = cellAt(drag.x, drag.y, 1.15); drag.cell = drag.moved && i >= 0 && C.canPlace(st, i) ? i : -1; dirty(); });
-cv.addEventListener('pointerup', () => { if (!drag) return; const d = drag; drag = null; if (d.moved) { if (d.cell >= 0) play(d.t, d.cell); else { sel = -1; note(0, .03, .15); } } else { sel = d.was ? -1 : d.t; cur = -1; } dirty(); });
-cv.addEventListener('pointercancel', () => { drag = null; dirty(); });
-cv.addEventListener('keydown', e => { const k = e.key; if ('123'.includes(k) && k.length === 1) { const t = +k - 1; if (!over() && st.tray[t] >= 0) { sel = t; kb = true; if (cur < 0 || !C.canPlace(st, cur)) cur = st.cells.findIndex((_, i) => C.canPlace(st, i)); } }
-  else if (k.startsWith('Arrow')) { e.preventDefault(); kb = true; if (cur < 0) cur = 0; const [ax, ay] = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k]; let b = -1, bd = 1e9; G.cells.forEach((c, i) => { const dx = c.x - G.cells[cur].x, dy = c.y - G.cells[cur].y, al = dx * ax + dy * ay, off = Math.abs(dx * ay) + Math.abs(dy * ax); if (i !== cur && al > .1 && al + off * 1.5 < bd) { bd = al + off * 1.5; b = i; } }); if (b >= 0) cur = b; }
-  else if (k === 'Enter' || k === ' ') { e.preventDefault(); if (sel >= 0 && cur >= 0) play(sel, cur); } else if (k === 'z' || k === 'Z') undo(); else return; dirty(); });
+let kb = false;
+const pt = e => {
+  const b = cv.getBoundingClientRect();
+  return [e.clientX - b.left, e.clientY - b.top];
+};
+const cellAt = (x, y, lim = 1) => {
+  let b = -1,
+    d = lim * R;
+  G.cells.forEach((_, i) => {
+    const q = Math.hypot(x - cx(i), (y - cy(i)) / K);
+    if (q < d) {
+      d = q;
+      b = i;
+    }
+  });
+  return b;
+};
+cv.addEventListener('pointerdown', e => {
+  kb = false;
+  if (over()) return;
+  if (drag && !e.isPrimary) return; // zweiter Finger oder Handballen
+  if (busy) speed = 2.5; // wer weiterspielt, wartet nicht
+  const [x, y] = pt(e);
+  for (let t = 0; t < 3; t++)
+    if (st.tray[t] >= 0 && Math.abs(x - tx(t)) < R * 1.2 && y > TY - R * 2 && y < TY + R * 1.1) {
+      drag = {
+        id: e.pointerId,
+        t,
+        sx: x,
+        sy: y,
+        dx: tx(t) - x,
+        dy: TY - y - (e.pointerType === 'touch' ? R * 0.9 : 0),
+        x: tx(t),
+        y: TY,
+        moved: false,
+        cell: -1,
+        was: sel === t,
+      };
+      shakeT(t);
+      cv.setPointerCapture(e.pointerId);
+      dirty();
+      return;
+    }
+  if (sel >= 0) {
+    const i = cellAt(x, y);
+    if (i >= 0 && C.canPlace(st, i)) play(sel, i);
+    else {
+      sel = -1;
+      dirty();
+    }
+  }
+});
+cv.addEventListener('pointermove', e => {
+  if (drag && drag.id !== e.pointerId) return;
+  const [x, y] = pt(e);
+  if (!drag) {
+    if (sel >= 0 && e.pointerType === 'mouse') {
+      cur = cellAt(x, y);
+      dirty();
+    }
+    return;
+  }
+  if (Math.hypot(x - drag.sx, y - drag.sy) > 7) drag.moved = true;
+  drag.x = x + drag.dx;
+  drag.y = y + drag.dy;
+  const i = cellAt(drag.x, drag.y, 1.15);
+  drag.cell = drag.moved && i >= 0 && C.canPlace(st, i) ? i : -1;
+  dirty();
+});
+cv.addEventListener('pointerup', e => {
+  if (!drag || drag.id !== e.pointerId) return;
+  const d = drag;
+  drag = null;
+  if (d.moved) {
+    if (d.cell >= 0) play(d.t, d.cell);
+    else {
+      sel = -1;
+      note(0, 0.03, 0.15);
+    }
+  } else {
+    sel = d.was ? -1 : d.t;
+    cur = -1;
+  }
+  dirty();
+});
+cv.addEventListener('pointercancel', e => {
+  if (!drag || drag.id !== e.pointerId) return;
+  drag = null;
+  dirty();
+});
+cv.addEventListener('keydown', e => {
+  const k = e.key;
+  if ('123'.includes(k) && k.length === 1) {
+    const t = +k - 1;
+    if (!over() && st.tray[t] >= 0) {
+      sel = t;
+      kb = true;
+      if (cur < 0 || !C.canPlace(st, cur)) cur = st.cells.findIndex((_, i) => C.canPlace(st, i));
+    }
+  } else if (k.startsWith('Arrow')) {
+    e.preventDefault();
+    kb = true;
+    if (cur < 0) cur = 0;
+    const [ax, ay] = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k];
+    let b = -1,
+      bd = 1e9;
+    G.cells.forEach((c, i) => {
+      const dx = c.x - G.cells[cur].x,
+        dy = c.y - G.cells[cur].y,
+        al = dx * ax + dy * ay,
+        off = Math.abs(dx * ay) + Math.abs(dy * ax);
+      if (i !== cur && al > 0.1 && al + off * 1.5 < bd) {
+        bd = al + off * 1.5;
+        b = i;
+      }
+    });
+    if (b >= 0) cur = b;
+  } else if (k === 'Enter' || k === ' ') {
+    e.preventDefault();
+    if (sel >= 0 && cur >= 0) play(sel, cur);
+  } else if (k === 'z' || k === 'Z') undo();
+  else return;
+  dirty();
+});
 // ---------- Knöpfe ----------
-const toMap = () => { token++; if (st && L) calmDown(); $('#game').hidden = true; $('#map').hidden = false; drawMap(); };
-$('#go').onclick = () => openLevel(nextLevel()); $('#back').onclick = toMap; $('#undo').onclick = undo; $('#hint').onclick = hint; $('#again').onclick = () => begin(n);
-$('#next').onclick = () => { $('#win').close(); begin(after(n)); }; $('#winMap').onclick = () => { $('#win').close(); toMap(); };
-$('#loseUndo').onclick = () => { $('#lose').close(); undo(); }; $('#loseNew').onclick = () => { $('#lose').close(); begin(n); };
-$('#win').addEventListener('cancel', e => { e.preventDefault(); $('#win').close(); toMap(); }); $('#lose').addEventListener('cancel', e => { e.preventDefault(); $('#lose').close(); undos ? undo() : begin(n); });
-document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => $('#' + b.dataset.open).showModal()); document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
-$('#reset').onclick = () => { const k = Object.keys(save.done).length; $('#sureP').textContent = (k ? `${k === 1 ? 'Dein Schmuckstück' : `Deine ${k} Schmuckstücke`} und das laufende Level werden gelöscht.` : 'Das laufende Level wird gelöscht.') + ' Du beginnst wieder bei Level 1. Das lässt sich nicht rückgängig machen.'; $('#sure').showModal(); };
-$('#sureNo').onclick = () => $('#sure').close(); $('#sureYes').onclick = () => { save.done = {}; save.game = null; store(); $('#sure').close(); $('#help').close(); toMap(); };
-$('#snd').checked = save.sound; $('#sym').checked = save.sym; $('#snd').onchange = e => { save.sound = e.target.checked; store(); note(5); }; $('#snw').checked = snowOn(); $('#snw').onchange = e => { save.snow = e.target.checked; store(); SCHNEE.set(save.snow); dirty(); };
-$('#sym').onchange = e => { save.sym = e.target.checked; store(); dirty(); };
+// Fenster öffnen immer oben, auch wenn der erste Schalter weiter unten den Fokus bekommt.
+function openDialog(d) {
+  d.showModal();
+  d.scrollTop = 0;
+}
+const toMap = () => {
+  token++;
+  if (st && L) calmDown();
+  $('#game').hidden = true;
+  $('#map').hidden = false;
+  drawMap();
+};
+$('#go').onclick = () => openLevel(nextLevel());
+$('#back').onclick = toMap;
+$('#undo').onclick = undo;
+$('#hint').onclick = hint;
+$('#again').onclick = () => {
+  begin(n);
+  cv.focus({ preventScroll: true });
+};
+$('#next').onclick = () => {
+  $('#win').close();
+  begin(after(n));
+};
+$('#winMap').onclick = () => {
+  $('#win').close();
+  toMap();
+};
+$('#loseUndo').onclick = () => {
+  $('#lose').close();
+  undo();
+};
+$('#loseNew').onclick = () => {
+  $('#lose').close();
+  begin(n);
+};
+$('#win').addEventListener('cancel', e => {
+  e.preventDefault();
+  $('#win').close();
+  toMap();
+});
+$('#lose').addEventListener('cancel', e => {
+  e.preventDefault();
+  $('#lose').close();
+  undos ? undo() : begin(n);
+});
+document.querySelectorAll('[data-open]').forEach(b => (b.onclick = () => openDialog($('#' + b.dataset.open))));
+document.querySelectorAll('[data-close]').forEach(b => (b.onclick = () => b.closest('dialog').close()));
+$('#reset').onclick = () => {
+  const k = Object.keys(save.done).length;
+  $('#sureP').textContent =
+    (k
+      ? `${k === 1 ? 'Dein Schmuckstück' : `Deine ${k} Schmuckstücke`} und das laufende Level werden gelöscht.`
+      : 'Das laufende Level wird gelöscht.') + ' Du beginnst wieder bei Level 1. Das lässt sich nicht rückgängig machen.';
+  openDialog($('#sure'));
+};
+$('#sureNo').onclick = () => $('#sure').close();
+$('#sureYes').onclick = () => {
+  save.done = {};
+  save.game = null;
+  save.side = {};
+  store();
+  $('#sure').close();
+  $('#help').close();
+  toMap();
+};
+$('#snd').checked = save.sound;
+$('#sym').checked = save.sym;
+$('#snd').onchange = e => {
+  save.sound = e.target.checked;
+  store();
+  note(5);
+};
+$('#snw').checked = snowOn();
+$('#snw').onchange = e => {
+  save.snow = e.target.checked;
+  store();
+  SCHNEE.set(save.snow);
+  dirty();
+};
+$('#sym').onchange = e => {
+  save.sym = e.target.checked;
+  store();
+  dirty();
+};
 SCHNEE.set(snowOn());
 // Neigung: iPad und iPhone fragen einmal um Erlaubnis, und zwar nur direkt nach einem Tippen. Ohne Erlaubnis fällt der Schnee wie immer.
-const needAsk = navigator.maxTouchPoints > 0 && typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function'; let asked = false;
-$('#tltL').hidden = !navigator.maxTouchPoints || SCHNEE.calm; $('#tlt').checked = save.tilt !== false;
-function askTilt() { asked = true; DeviceOrientationEvent.requestPermission().then(a => { save.tilt = a === 'granted'; store(); SCHNEE.tilt(save.tilt); $('#tlt').checked = save.tilt; $('#tltP').hidden = save.tilt; }).catch(() => { asked = false; }); }
-if (!needAsk) SCHNEE.tilt(save.tilt !== false); else addEventListener('click', e => { if (!asked && SCHNEE.on && save.tilt !== false && !e.target.closest('#help')) askTilt(); });
-$('#tlt').onchange = e => { save.tilt = e.target.checked; store(); $('#tltP').hidden = true; if (save.tilt && needAsk) askTilt(); else SCHNEE.tilt(save.tilt); };
-addEventListener('resize', () => { if (!$('#game').hidden) resize(); else drawMap(); });
+const needAsk =
+  navigator.maxTouchPoints > 0 &&
+  typeof DeviceOrientationEvent !== 'undefined' &&
+  typeof DeviceOrientationEvent.requestPermission === 'function';
+let asked = false;
+$('#tltL').hidden = !navigator.maxTouchPoints || SCHNEE.calm;
+$('#tlt').checked = save.tilt !== false;
+function askTilt() {
+  asked = true;
+  DeviceOrientationEvent.requestPermission()
+    .then(a => {
+      save.tilt = a === 'granted';
+      store();
+      SCHNEE.tilt(save.tilt);
+      $('#tlt').checked = save.tilt;
+      $('#tltP').hidden = save.tilt;
+    })
+    .catch(() => {
+      asked = false;
+    });
+}
+if (!needAsk) SCHNEE.tilt(save.tilt !== false);
+else
+  addEventListener('click', e => {
+    if (!asked && SCHNEE.on && save.tilt !== false && !e.target.closest('#help')) askTilt();
+  });
+$('#tlt').onchange = e => {
+  save.tilt = e.target.checked;
+  store();
+  $('#tltP').hidden = true;
+  if (save.tilt && needAsk) askTilt();
+  else SCHNEE.tilt(save.tilt);
+};
+watchSize();
 drawMap();
+
 </script>
 <script>
 // Neue Version: im Hintergrund laden, auf der Startseite sofort zeigen, mitten im Level erst danach.
-if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; let fresh = false; const show = () => { if (fresh && !$('#map').hidden) location.reload(); };
+if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; let fresh = false; const show = () => { if (fresh && !$('#map').hidden && !document.querySelector('dialog[open]')) location.reload(); };
+  document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', () => setTimeout(show, 0)));
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); }));
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) { fresh = true; show(); } }); $('#back').addEventListener('click', () => setTimeout(show, 0)); $('#winMap').addEventListener('click', () => setTimeout(show, 0)); }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
