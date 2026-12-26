@@ -758,10 +758,11 @@ h2:focus {
     <li>Die kleinen Stapel ganz unten kommen als Nächstes.</li>
   </ul>
   <label><input type="checkbox" id="snd"> Töne</label>
+  <label><input type="checkbox" id="air"> Leise Hintergrundstimmung</label>
   <label><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 15</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 16</span></div>
   <div class="links"><button class="quiet reset" id="move">Fortschritt mitnehmen</button><button class="quiet reset" id="reset">Fortschritt zurücksetzen</button></div>
 </dialog>
 <dialog id="carry">
@@ -2305,39 +2306,291 @@ const after = n => {
 const nextLevel = () => (save.game ? save.game.n : after(0));
 const running = k => (save.game && save.game.n === k ? save.game : save.side[k]); // angefangener Stand von Level k
 const playLabel = k => `Level ${k} ${(running(k) || { m: [] }).m.length ? 'fortsetzen' : 'spielen'}`;
-// ---------- Töne ----------
-let ac;
-// Nach einem Anruf oder App-Wechsel hält iPadOS den Ton an, manchmal als "interrupted". Der nächste Tipp weckt ihn wieder.
-const wake = () => ac && ac.state !== 'running' && ac.resume().catch(() => {});
-for (const e of ['pointerup', 'keydown']) addEventListener(e, wake, true);
-const SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28];
-function note(i, vol = 0.1, len = 0.5, delay = 0) {
-  if (!save.sound) return;
+
+// ---------- Klänge ----------
+// Alles entsteht hier im Spiel: Beim Laden werden wenige Klangkörper samt Nachhall einmal berechnet und danach nur noch abgespielt.
+// Alle Töne stammen aus derselben Fünftonleiter, darum passt immer alles zusammen, auch wenn schnell gespielt wird.
+const KLANG = (() => {
+  const RATE = 44100,
+    BASE = 523.25, // die Klangkörper sind auf c'' gestimmt
+    SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28],
+    VOICES = 22;
+  const body = {};
+  let ac = null,
+    out = null,
+    air = null,
+    voices = [],
+    lastTick = 0,
+    timer = 0,
+    bar = 0;
+  const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  function hall(c, len, damp) {
+    const n = Math.round(len * RATE),
+      b = c.createBuffer(2, n, RATE);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = b.getChannelData(ch);
+      let low = 0;
+      for (let i = 0; i < n; i++) {
+        low += (Math.random() * 2 - 1 - low) * (damp * (1 - i / n) + 0.04); // nach hinten immer dunkler
+        d[i] = low * Math.exp((-5.5 * i) / n) * Math.min(1, i / 600);
+      }
+    }
+    return b;
+  }
+  // parts: [Vielfaches, Stärke, Ausklang in Sekunden]
+  function build(name, len, wet, tone, parts, o = {}) {
+    if (!Offline) return;
+    const c = new Offline(2, Math.round(len * RATE), RATE),
+      sum = c.createGain(),
+      lp = c.createBiquadFilter(),
+      dry = c.createGain(),
+      send = c.createGain(),
+      rev = c.createConvolver();
+    lp.frequency.value = tone;
+    lp.Q.value = 0.3;
+    rev.buffer = hall(c, Math.min(len, 2.6), 0.32);
+    send.gain.value = wet;
+    sum.connect(lp);
+    lp.connect(dry).connect(c.destination);
+    lp.connect(send).connect(rev).connect(c.destination);
+    const rise = o.rise || 0.003;
+    for (const [m, v, fall] of parts) {
+      const s = c.createOscillator(),
+        g = c.createGain();
+      s.frequency.value = (o.base || BASE) * m;
+      if (o.drop) s.frequency.exponentialRampToValueAtTime((o.base || BASE) * m * o.drop, 0.07);
+      g.gain.setValueAtTime(0, 0);
+      g.gain.linearRampToValueAtTime(v, rise);
+      if (o.hold) g.gain.setValueAtTime(v, rise + o.hold);
+      g.gain.exponentialRampToValueAtTime(0.0001, rise + (o.hold || 0) + fall);
+      s.connect(g).connect(sum);
+      s.start(0);
+      s.stop(Math.min(len, rise + (o.hold || 0) + fall + 0.02));
+    }
+    if (o.touch) {
+      // das leise Geräusch des Anschlags
+      const n = Math.round(0.03 * RATE),
+        b = c.createBuffer(1, n, RATE),
+        d = b.getChannelData(0),
+        s = c.createBufferSource(),
+        g = c.createGain();
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp((-7 * i) / n);
+      s.buffer = b;
+      g.gain.value = o.touch;
+      s.connect(g).connect(sum);
+      s.start(0);
+    }
+    c.oncomplete = e => (body[name] = e.renderedBuffer);
+    const p = c.startRendering();
+    if (p && p.catch) p.catch(() => {});
+  }
   try {
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-    wake();
-    const t = ac.currentTime + delay,
-      f = 262 * 2 ** (SCALE[Math.min(i, SCALE.length - 1)] / 12),
-      g = ac.createGain();
-    g.connect(ac.destination);
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(vol, t + 0.008);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-    [
-      [1, 'sine', 1],
-      [2.01, 'sine', 0.25],
-    ].forEach(([m, type, v]) => {
-      const o = ac.createOscillator(),
-        q = ac.createGain();
-      o.type = type;
-      o.frequency.value = f * m;
-      q.gain.value = v;
-      o.connect(q).connect(g);
-      o.start(t);
-      o.stop(t + len);
-    });
+    build(
+      'kalimba',
+      1.7,
+      0.5,
+      3400,
+      [
+        [1, 0.8, 1.1],
+        [2, 0.1, 0.5],
+        [3.01, 0.05, 0.3],
+        [5.42, 0.07, 0.12],
+      ],
+      { touch: 0.05 },
+    );
+    build(
+      'glocke',
+      3.4,
+      0.7,
+      4200,
+      [
+        [1, 0.55, 2.6],
+        [1.003, 0.25, 2.8],
+        [2.0, 0.2, 1.8],
+        [2.76, 0.1, 1.1],
+        [5.4, 0.04, 0.5],
+      ],
+      { rise: 0.006 },
+    );
+    build(
+      'holz',
+      0.5,
+      0.35,
+      900,
+      [
+        [1, 0.8, 0.16],
+        [2.4, 0.18, 0.07],
+      ],
+      { base: 172, drop: 0.72, touch: 0.16 },
+    );
+    build(
+      'schritt',
+      0.35,
+      0.5,
+      1300,
+      [
+        [1, 0.4, 0.07],
+        [2.7, 0.12, 0.04],
+      ],
+      { base: 290, drop: 0.8, touch: 0.2 },
+    );
+    build(
+      'luft',
+      13,
+      0.8,
+      1500,
+      [
+        [1, 0.32, 5.5],
+        [1.004, 0.28, 5.5],
+        [0.997, 0.28, 5.5],
+        [2.001, 0.12, 4.5],
+        [3, 0.02, 3.5],
+      ],
+      { base: 261.63, rise: 3.6, hold: 1.8 },
+    );
   } catch (e) {}
-}
+  // Nach einem Anruf oder App-Wechsel hält iPadOS den Ton an, manchmal als "interrupted". Der nächste Tipp weckt ihn wieder.
+  const wake = () => {
+    if (ac && ac.state !== 'running') ac.resume().catch(() => {});
+  };
+  // Darf erst nach einer Berührung laufen, vorher erlaubt Safari keinen Ton.
+  function start(given) {
+    if (ac && !given) return wake();
+    if (!given && !save.sound && save.air === false) return;
+    try {
+      ac = given || new (window.AudioContext || window.webkitAudioContext)();
+      out = ac.createGain();
+      out.gain.value = 0.9;
+      out.connect(ac.destination);
+      air = ac.createGain();
+      air.gain.value = 0.0001;
+      air.connect(ac.destination);
+      voices = [];
+      wake();
+      mood();
+    } catch (e) {
+      ac = null;
+    }
+  }
+  function sound(name, rate, vol, delay = 0, pan = 0, to = out) {
+    if (!ac || !body[name] || (ac.state && ac.state === 'interrupted')) return;
+    const t = ac.currentTime + delay,
+      s = ac.createBufferSource(),
+      g = ac.createGain();
+    s.buffer = body[name];
+    s.playbackRate.value = rate;
+    g.gain.value = vol;
+    let end = s.connect(g);
+    if (pan && ac.createStereoPanner) {
+      const p = ac.createStereoPanner();
+      p.pan.value = Math.max(-0.6, Math.min(0.6, pan));
+      end = g.connect(p);
+    }
+    end.connect(to);
+    s.start(t);
+    if (to !== out) return;
+    // Nie zu viele Stimmen auf einmal: Die älteste klingt rasch aus.
+    const v = { s, g };
+    voices.push(v);
+    s.onended = () => (voices = voices.filter(x => x !== v));
+    if (voices.length > VOICES) {
+      const old = voices.shift();
+      old.g.gain.setTargetAtTime(0, ac.currentTime, 0.03);
+      old.s.stop(ac.currentTime + 0.15);
+    }
+  }
+  const pitch = i => 2 ** ((SCALE[Math.max(0, Math.min(i, SCALE.length - 1))] - 12) / 12);
+  const human = v => v * (0.85 + Math.random() * 0.3);
+  const on =
+    f =>
+    (...a) => {
+      if (save.sound) f(...a);
+    };
+  const kal = (i, v, d = 0, p = 0) => sound('kalimba', pitch(i), human(v), d, p),
+    bell = (i, v, d = 0, p = 0) => sound('glocke', pitch(i), human(v), d, p);
+  // ---------- Hintergrundstimmung ----------
+  // Weiche Flächen, die ineinander übergehen, dazu selten ein ferner Ton. Nachts tiefer und sparsamer, tagsüber heller.
+  const NIGHT = [
+      [-15, -8, 0],
+      [-19, -12, -3],
+      [-12, -5, 4],
+      [-17, -10, -5],
+    ], // Halbtöne um c'
+    DAY = [
+      [-12, -5, 4],
+      [-7, 0, 9],
+      [-3, 4, 12],
+      [-5, 2, 7],
+    ];
+  const wanted = () => save.air !== false && !document.hidden;
+  function chord() {
+    timer = 0;
+    if (!ac || !wanted()) return;
+    timer = setTimeout(chord, 7200);
+    if (ac.state !== 'running' || !body.luft) return;
+    const day = HIMMEL.mood() > 0.5;
+    (day ? DAY : NIGHT)[bar++ % 4].forEach((n, k) => sound('luft', 2 ** (n / 12), 0.3 - k * 0.06, k * 0.5, (k - 1) * 0.4, air));
+    const far = Math.random() < (day ? 0.75 : 0.45) ? 1 + Math.floor(Math.random() * 3) : 0;
+    for (let k = 0, t = 1 + Math.random() * 2; k < far; k++, t += 0.5 + Math.random() * 1.1)
+      sound(
+        day ? 'kalimba' : 'glocke',
+        pitch(Math.floor(Math.random() * 6) + (day ? 4 : 2)),
+        0.05 + Math.random() * 0.04,
+        t,
+        Math.random() - 0.5,
+        air,
+      );
+  }
+  function mood() {
+    if (!ac) return;
+    air.gain.setTargetAtTime(wanted() ? 0.3 : 0.0001, ac.currentTime, wanted() ? 1.2 : 0.25);
+    if (wanted() && !timer) timer = setTimeout(chord, 300);
+  }
+  for (const e of ['pointerup', 'keydown']) addEventListener(e, () => start(), true);
+  document.addEventListener('visibilitychange', () => {
+    if (!ac) return;
+    if (document.hidden) ac.suspend().catch(() => {});
+    else wake();
+    mood();
+  });
+  return {
+    start,
+    mood,
+    body,
+    get voices() {
+      return voices.length;
+    },
+    // Stapel abgelegt: Holz auf Filz, dazu ein Ton je Farbe
+    place: on((c, pan) => {
+      sound('holz', 0.95 + Math.random() * 0.1, 0.5, 0, pan);
+      kal(c % 6, 0.2, 0.01, pan);
+    }),
+    // Ein Stein ist hinübergeklappt. Bei hohem Tempo klingt nicht jeder, das bleibt klar statt matschig.
+    tick: on((i, pan) => {
+      const now = ac ? ac.currentTime : 0;
+      if (now - lastTick < 0.042) return;
+      lastTick = now;
+      kal(i, 0.24, 0, pan);
+    }),
+    joker: on(pan => [4, 7, 9].forEach((k, q) => kal(k, 0.2, q * 0.07, pan))),
+    gold: on(pan => {
+      [0, 4, 7].forEach((k, q) => bell(k, 0.2, q * 0.05, pan));
+      [5, 7, 9, 12].forEach((k, q) => kal(k, 0.14, 0.12 + q * 0.08, pan));
+    }),
+    back: on(() => [3, 1].forEach((k, q) => kal(k, 0.18, q * 0.09))),
+    drop: on(() => sound('holz', 1.15, 0.25)),
+    win: on(() => {
+      [0, 2, 4, 5, 7, 9].forEach((k, q) => kal(k, 0.24, q * 0.13));
+      [2, 5, 9].forEach((k, q) => bell(k, 0.2, 0.82 + q * 0.05));
+    }),
+    lose: on(() => [4, 3, 1].forEach((k, q) => kal(k, 0.18, q * 0.24))),
+    step: on(k => sound('schritt', k % 2 ? 1.12 : 1, human(0.16))),
+    arrive: on(() => {
+      bell(4, 0.1);
+      bell(7, 0.09, 0.14);
+    }),
+  };
+})();
 
 // ---------- Karte: ein Weg aus Türmen und Treppen, der mit jedem Level weiterwächst ----------
 let fresh = 0; // zuletzt geschafftes Level: sein Schmuckstück steigt auf der Karte empor
@@ -2496,9 +2749,10 @@ function moveHero(cur) {
     const t = Math.min(1, Math.max(0, (now - t0) / len)),
       p = from + far * (t * t * (3 - 2 * t));
     placeHero(t < 1 ? p : cur, t < 1 ? Math.abs(Math.sin(p * Math.PI * 6)) * 5 : 0);
-    const k = Math.floor((p - from) * 3); // leise Schritte
-    if (k > floor) note(((floor = k) % 10) + 2, 0.025, 0.35);
+    const k = Math.floor((p - from) * 6); // leise Schritte
+    if (k > floor) KLANG.step((floor = k));
     if (t < 1) walk = requestAnimationFrame(go);
+    else KLANG.arrive();
   };
   placeHero(from);
   walk = requestAnimationFrame(go);
@@ -3202,7 +3456,7 @@ let n = 0,
   token0 = 0;
 function openLevel(k) {
   const g = running(k) || { m: [] };
-  note(0, 0.0002, 0.05);
+  KLANG.start();
   $('#map').hidden = true;
   $('#game').hidden = false;
   HIMMEL.show('spiel');
@@ -3419,7 +3673,7 @@ async function play(t, i) {
   }
   store();
   hud(view);
-  note(0, 0.09, 0.35);
+  KLANG.place(C.top(s), side(cx(i)));
   await tween(70, p => {
     land = { i, dy: -R * 0.3 * (1 - p) * (1 - p) };
   });
@@ -3444,6 +3698,7 @@ async function play(t, i) {
     );
   } else if (C.stuck(L, st)) lost();
 }
+const side = x => (x / W - 0.5) * 0.9; // wo es auf dem Feld klingt
 async function flip(e) {
   shake(e.from);
   shake(e.to);
@@ -3473,7 +3728,7 @@ async function flip(e) {
         here++;
         if (!played.has(k)) {
           played.add(k);
-          note(Math.min(12, B.length + k - 1), 0.055, 0.3);
+          KLANG.tick(Math.min(12, B.length + k - 1), side(f.x1));
         }
       }
     });
@@ -3487,7 +3742,7 @@ async function turn(e) {
   const x = cx(e.at),
     y = topY(cy(e.at), view.cells[e.at].length),
     now = performance.now();
-  [4, 7, 9].forEach((k, q) => note(k, 0.05, 0.4, q * 0.04));
+  KLANG.joker(side(x));
   if (!calm)
     for (let k = 0; k < 14; k++) {
       const a = Math.random() * 7,
@@ -3514,7 +3769,7 @@ async function gild(e) {
     x = cx(e.at),
     y = cy(e.at);
   clearing = { i: e.at, base: s.length - e.n, n: e.n, len: s.length, tiles: s.slice(s.length - e.n), p: 0 };
-  [2, 5, 7, 9].forEach((k, q) => note(k, 0.07, 1.1, q * 0.07));
+  KLANG.gold(side(x));
   const now = performance.now();
   if (!calm)
     for (let k = 0; k < 26; k++) {
@@ -3560,7 +3815,7 @@ function undo() {
   store();
   calmDown();
   hud();
-  note(1, 0.05, 0.2);
+  KLANG.back();
 }
 // Sprüche wie aus einem gemischten Stapel: keiner kommt wieder, bevor alle dran waren, auch nach einem Neustart.
 let praise = '';
@@ -3591,7 +3846,7 @@ function cheer(my) {
   const el = $('#cheer'),
     since = performance.now();
   praise = nextPraise();
-  [0, 2, 4, 5, 7, 9].forEach((k, i) => note(k, 0.08, 1.6, i * 0.1));
+  KLANG.win();
   el.innerHTML = `<div class="badge in${Math.floor(Math.random() * 4)}"><div class="rim"><div class="plate"><svg class="piece" viewBox="0 0 100 100" aria-hidden="true">${SCHMUCK.art(n)}</svg><p class="praise"></p><p class="fact"></p><button class="main-btn">Weiter</button></div></div></div>`;
   el.querySelector('.praise').textContent = praise;
   el.querySelector('.fact').textContent = result();
@@ -3645,6 +3900,7 @@ $('#map').addEventListener(
   true,
 );
 function lost() {
+  KLANG.lose();
   const full = !st.cells.some((_, i) => C.canPlace(st, i));
   $('#loseT').textContent = full ? 'Alle Felder sind belegt' : 'Dein Vorrat ist leer';
   $('#loseP').textContent =
@@ -3756,7 +4012,7 @@ cv.addEventListener('pointerup', e => {
     if (d.cell >= 0) play(d.t, d.cell);
     else {
       sel = -1;
-      note(0, 0.03, 0.15);
+      KLANG.drop();
     }
   } else {
     sel = d.was ? -1 : d.t;
@@ -3863,7 +4119,15 @@ $('#sym').checked = save.sym;
 $('#snd').onchange = e => {
   save.sound = e.target.checked;
   store();
-  note(5);
+  KLANG.start();
+  KLANG.back();
+};
+$('#air').checked = save.air !== false;
+$('#air').onchange = e => {
+  save.air = e.target.checked;
+  store();
+  KLANG.start();
+  KLANG.mood();
 };
 $('#snw').checked = snowOn();
 $('#snw').onchange = e => {
@@ -3926,8 +4190,8 @@ const checksum = s => {
 function exportCode() {
   const top = last(),
     done = Array.from({ length: top }, (_, i) => save.done[i + 1] || 0), // Stapel je Level, 0 heißt noch offen
-    { sound, sym, snow, game, side } = save;
-  const body = btoa(JSON.stringify({ done, sound, sym, snow, game, side }))
+    { sound, air, sym, snow, game, side } = save;
+  const body = btoa(JSON.stringify({ done, sound, air, sym, snow, game, side }))
     .replace(/\+/g, '-')
     .replace(/\//g, '_')
     .replace(/=+$/, '');
@@ -3945,7 +4209,15 @@ function readCode(text) {
       side = {};
     d.done.forEach((x, i) => x && (done[i + 1] = x));
     for (const k in d.side) if (level(d.side[k])) side[k] = d.side[k];
-    return { done, side, game: level(d.game) ? d.game : null, sound: d.sound !== false, sym: !!d.sym, snow: d.snow };
+    return {
+      done,
+      side,
+      game: level(d.game) ? d.game : null,
+      sound: d.sound !== false,
+      air: d.air !== false,
+      sym: !!d.sym,
+      snow: d.snow,
+    };
   } catch (e) {
     return null;
   }
