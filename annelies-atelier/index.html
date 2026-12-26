@@ -172,6 +172,10 @@ h1 {
 .cell.now text {
   fill: var(--gold-hi);
 }
+.shaft {
+  fill: transparent;
+  cursor: pointer;
+}
 .cell .hit {
   fill: transparent;
 }
@@ -784,6 +788,7 @@ h2:focus {
     <li>Zieh einen Stapel von unten auf ein freies Feld. Oder tippe erst den Stapel an, dann das Feld. Du musst nicht warten, bis alles fertig gewandert ist.</li>
     <li>Liegen oben gleiche Farben nebeneinander, wandern sie zusammen. Der Stapel mit weniger Farben nimmt auf. Bei Gleichstand ist es der, den du gerade gelegt hast.</li>
     <li>Ab zehn gleichen Steinen wird der Stapel zu Gold. Liegt nichts mehr darunter, wird das Feld frei. Dein Vorrat wächst um zwei Stapel. Jeder weitere Goldstapel im selben Zug bringt drei.</li>
+    <li>In der Sammlung: Tippe oben auf einen Turm, um das Level zu spielen. Tippst du unten auf den Turm, läuft die Goldschmiedin hin. Steht sie schon dort, zeigt sie dir das Schmuckstück.</li>
     <li>Für jeden Goldstapel gibt es Punkte. Mehrere im selben Zug zählen mehr.</li>
     <li>Der bunte Joker passt zu allem. Neben anderen Stapeln nimmt er die Farbe an, die am meisten bringt. Liegt er allein, wartet er.</li>
     <li>Felder mit einem Schloss sind gesperrt. Die Zahl zeigt, wie viele Steine noch zu Gold werden müssen, bis sie sich öffnen.</li>
@@ -798,7 +803,7 @@ h2:focus {
   <label id="snwL"><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 17</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 18</span></div>
   <div class="links"><button class="quiet reset" id="move">Fortschritt mitnehmen</button><button class="quiet reset" id="reset">Fortschritt zurücksetzen</button></div>
 </dialog>
 <dialog id="carry">
@@ -2371,12 +2376,8 @@ const last = () => {
   for (const k in save.done) m = Math.max(m, +k);
   return m;
 };
-const after = n => {
-  do n++;
-  while (save.done[n]);
-  return n;
-};
-const nextLevel = () => (save.game ? save.game.n : after(0));
+// Weiter geht es immer ganz oben, auch wenn unterwegs ein Level übersprungen wurde oder weiter unten noch eins offen ist.
+const nextLevel = () => (save.game && save.game.n > last() ? save.game.n : last() + 1);
 const running = k => (save.game && save.game.n === k ? save.game : save.side[k]); // angefangener Stand von Level k
 const playLabel = k => `Level ${k} ${(running(k) || { m: [] }).m.length ? 'fortsetzen' : 'spielen'}`;
 
@@ -2767,14 +2768,20 @@ function stepSvg(i, cur, end) {
     hill = `${-TILE * 2 * UX},0 0,${-TILE * 2 * UY} ${TILE * 2 * UX},0 0,${TILE * 2 * UY}`;
   return (
     `<g ${pos}>${body}${done ? `<use href="#lamp${s}"/>` : ''}</g>` +
+    `<path class="shaft" data-n="${i}" d="M-63 58L0 94L63 58V310H-63Z" ${pos} aria-hidden="true"/>` + // unten: hinlaufen, oben: spielen
     `<g class="cell ${done ? 'done' : i === cur ? 'now' : ''}" data-n="${i}" tabindex="0" role="button" aria-label="Level ${i}${done ? ', ' + SCHMUCK.name(i) : ''}" ${pos}>` +
-    `<path class="hit" d="M-63 0V46L0 82L63 46V0L36 -76H-36Z"/><polygon class="f" points="${hill}"/>${num}` +
+    `<path class="hit" d="M-63 0V58L0 94L63 58V0L36 -76H-36Z"/><polygon class="f" points="${hill}"/>${num}` +
     (done
       ? `<use href="#plinth"/><g class="${i === fresh ? 'rise' : ''}"><ellipse cy="-8" rx="19" ry="7" fill="#000" opacity=".5"/><g transform="translate(-32 -70) scale(.64)">${SCHMUCK.art(i)}</g></g>`
       : '') +
     '</g>'
   );
 }
+// Türme, deren Plattform im Bild liegt
+const inView = () => {
+  const y = mapH - stair.scrollTop;
+  return [Math.ceil((y - mapV) / mapS / RISE - FOOT / RISE + 1), Math.floor(y / mapS / RISE - FOOT / RISE + 1)];
+};
 const shown = new Map(); // Türme, die gerade gezeichnet sind
 let spot = 0; // Turm, auf dem die Tastatur steht
 // Gezeichnet wird nur, was gerade zu sehen ist. So bleibt der Weg auch mit Hunderten Stücken flott.
@@ -2819,43 +2826,67 @@ function drawSteps() {
 // ---------- Die Goldschmiedin ----------
 hero.innerHTML =
   '<circle cx="15" cy="-20" r="46" fill="url(#lg)"/><ellipse rx="13" ry="6" fill="#000" opacity=".45"/><g id="body"><path d="M-12 0Q-9 -26 -3 -34H3Q9 -26 12 0Q0 6 -12 0Z" fill="#8c2f35"/><path d="M2 -34Q9 -26 12 0Q6 3 3 2.6Z" fill="#5e1f28"/><circle cy="-39" r="7.2" fill="#ecd2b4"/><path d="M-8 -37Q-10 -49 0 -49Q9 -49 7 -42Q-1 -44 -4 -38Q-5 -28 -9 -27Z" fill="#3a231d"/><path d="M7 -24L15 -27V-22" stroke="#e6bd72" stroke-width="2" fill="none"/><rect x="11" y="-22" width="8" height="11" rx="2.5" fill="#ffe2a0" stroke="#b98a3e" stroke-width="1.5"/></g>';
-let heroAt = 0, // Turm, auf dem sie zuletzt zu sehen war
+let heroAt = 0, // Turm, zu dem sie gehört oder gerade läuft
+  heroP = 0, // wo sie gerade ist, zwischen zwei Türmen mit Bruchteil
+  heroV = 0, // Tempo in Türmen je Sekunde, negativ heißt hinab
   walk = 0;
 const aside = i => (save.done[i] ? way(i) * 27 : 0); // liegt auf dem Turm schon ein Schmuckstück, steht sie daneben
-function placeHero(p, hop = 0) {
+function placeHero(p, hop = 0, dir = 1) {
   const i = Math.floor(p),
     f = p - i,
     a = stairAt(i),
     b = stairAt(i + 1),
     x = (a.x + aside(i)) * (1 - f) + (b.x + aside(i + 1)) * f,
     y = a.y + (b.y - a.y) * f + 4,
-    s = f && way(i) < 0 ? -1 : 1;
+    s = f && way(i) * dir < 0 ? -1 : 1; // sie schaut, wohin sie geht
   hero.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(1.35)`);
   $('#body').setAttribute('transform', `translate(0 ${(-hop).toFixed(1)}) scale(${s} 1)`);
   putGlow(lantern, x + 20 * s, y - 22 - hop);
 }
-// Seit dem letzten Mal geschaffte Level steigt sie sichtbar hinauf.
-function moveHero(cur) {
+function putHero(i) {
   cancelAnimationFrame(walk);
-  const from = Math.max(heroAt, cur - 4),
-    far = cur - from,
-    climb = heroAt && far > 0 && !calm;
-  heroAt = cur;
-  if (!climb) return placeHero(cur);
-  const t0 = performance.now() + 550, // erst erscheint das neue Schmuckstück
-    len = 600 + far * 800;
-  let floor = 0;
+  walk = heroV = 0;
+  heroAt = heroP = i;
+}
+// Sie läuft zum Turm. Ein neues Ziel unterwegs lenkt sie weich um, weil Ort und Tempo erhalten bleiben.
+function moveHero(to, wait = 0, top = 2.4) {
+  if (!heroP || calm) {
+    putHero(to);
+    return placeHero(to);
+  }
+  heroAt = to;
+  // Außerhalb des Bildes muss niemand zusehen: Sie kommt vom Rand
+  const [lo, hi] = inView();
+  heroP = Math.max(Math.min(lo - 1, to), Math.min(Math.max(hi + 1, to), heroP));
+  const fast = Math.max(top, Math.abs(to - heroP) / 1.6),
+    end = last() + 2;
+  let t0 = performance.now() + (walk ? 0 : wait),
+    foot = Math.floor(heroP * 6),
+    count = 0;
+  cancelAnimationFrame(walk);
   const go = now => {
-    if ($('#map').hidden) return placeHero(cur);
-    const t = Math.min(1, Math.max(0, (now - t0) / len)),
-      p = from + far * (t * t * (3 - 2 * t));
-    placeHero(t < 1 ? p : cur, t < 1 ? Math.abs(Math.sin(p * Math.PI * 6)) * 5 : 0);
-    const k = Math.floor((p - from) * 6); // leise Schritte
-    if (k > floor) KLANG.step((floor = k));
-    if (t < 1) walk = requestAnimationFrame(go);
-    else KLANG.arrive();
+    if ($('#map').hidden) return putHero(heroAt);
+    const dt = Math.min(0.05, Math.max(0, (now - t0) / 1000));
+    t0 = Math.max(t0, now);
+    const d = to - heroP,
+      want = Math.sign(d) * Math.min(fast, Math.sqrt(4 * fast * Math.abs(d)) + 0.05), // rechtzeitig bremsen
+      dv = want - heroV,
+      acc = fast * 5 * dt;
+    heroV += Math.max(-acc, Math.min(acc, dv));
+    const next = Math.max(1, Math.min(end, heroP + heroV * dt));
+    if (Math.abs(d) < 0.004 || (Math.sign(to - next) !== Math.sign(d) && Math.abs(heroV) < 0.8)) {
+      putHero(to);
+      placeHero(to);
+      return KLANG.arrive();
+    }
+    heroP = next;
+    placeHero(heroP, Math.abs(Math.sin(heroP * Math.PI * 6)) * 5, heroV < 0 ? -1 : 1);
+    const f = Math.floor(heroP * 6); // leise Schritte
+    if (f !== foot) KLANG.step(++count);
+    foot = f;
+    walk = requestAnimationFrame(go);
   };
-  placeHero(from);
+  placeHero(heroP);
   walk = requestAnimationFrame(go);
 }
 // ---------- Glimmen ----------
@@ -2925,22 +2956,33 @@ function drawMap(follow = true) {
   HIMMEL.show('start');
   stair.scrollTop = mapH - (follow ? FOOT + (cur - 1) * RISE - 40 : mid) * mapS - vh / 2;
   drawSteps();
+  if (follow || !heroP)
+    moveHero(cur, fresh ? 550 : 200, 1.3); // erst erscheint das neue Schmuckstück
+  else placeHero(heroP);
   fresh = 0;
-  if (follow || heroAt !== cur) moveHero(cur);
-  else placeHero(cur);
   $('#go').textContent = playLabel(cur);
 }
 stair.addEventListener('scroll', drawSteps, { passive: true });
 comb.addEventListener('click', e => {
-  const g = e.target.closest('.cell');
-  if (g) pick(+g.dataset.n);
+  const g = e.target.closest('.cell'),
+    s = e.target.closest('.shaft');
+  if (g) openLevel(+g.dataset.n);
+  else if (s) visit(+s.dataset.n);
 });
+// Unten auf den Turm getippt: Sie läuft hin. Steht sie schon dort, zeigt sie das Schmuckstück.
+function visit(k) {
+  if (heroAt === k && !walk) return save.done[k] && pick(k);
+  moveHero(k);
+  const y = mapH - (FOOT + (k - 1) * RISE) * mapS - stair.scrollTop; // Oberkante des Turms im Bild
+  if (y < 130 * mapS || y > mapV - 60)
+    stair.scrollTo({ top: stair.scrollTop + y - mapV * 0.4, behavior: calm ? 'auto' : 'smooth' });
+}
 addEventListener('keydown', e => {
   if ($('#map').hidden || document.querySelector('dialog[open]') || e.metaKey || e.ctrlKey || e.altKey) return;
   const g = e.target.closest('.cell');
   if (g && (e.key === 'Enter' || e.key === ' ')) {
     e.preventDefault();
-    pick(+g.dataset.n);
+    openLevel(+g.dataset.n);
   } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
     // Mit den Pfeiltasten von Turm zu Turm, die Tabulatortaste führt weiter zu den Knöpfen
     e.preventDefault();
@@ -2948,11 +2990,10 @@ addEventListener('keydown', e => {
     spot = i;
     stair.scrollTop = mapH - (FOOT + (i - 1) * RISE) * mapS - mapV / 2;
     drawSteps();
-    steps.querySelector(`[data-n="${i}"]`).focus({ preventScroll: true });
+    steps.querySelector(`.cell[data-n="${i}"]`).focus({ preventScroll: true });
   }
 });
 function pick(k) {
-  if (!save.done[k]) return openLevel(k);
   $('#pieceA').innerHTML = SCHMUCK.art(k);
   $('#pieceT').textContent = SCHMUCK.name(k);
   $('#pieceP').textContent = `Aus Level ${k}, mit ${save.done[k]} Stapeln geschafft.`;
@@ -3594,6 +3635,7 @@ let n = 0,
 function openLevel(k) {
   const g = running(k) || { m: [] };
   KLANG.start();
+  putHero(k); // von diesem Turm läuft sie danach weiter
   $('#map').hidden = true;
   $('#game').hidden = false;
   HIMMEL.show('spiel');
