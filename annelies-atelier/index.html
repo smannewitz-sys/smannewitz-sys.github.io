@@ -228,40 +228,126 @@ h1 {
   width: 100%;
   height: 100%;
 }
+/* Glimmende Lichter */
+#stair {
+  position: relative;
+}
+#glows,
+#lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.glow {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.glow::after {
+  content: '';
+  position: absolute;
+  left: -46px;
+  top: -62px;
+  width: 92px;
+  height: 124px;
+  background: radial-gradient(closest-side, rgba(255, 206, 120, 0.62), rgba(255, 190, 96, 0.2) 48%, rgba(255, 190, 96, 0));
+  opacity: 0.4;
+  animation: glimmer 7.3s linear var(--d, 0s) infinite;
+  will-change: opacity;
+}
+.glow.f1::after {
+  animation-duration: 9.1s;
+}
+.glow.f2::after {
+  animation-duration: 6.1s;
+  animation-direction: reverse;
+}
+.glow.lantern::after {
+  left: -64px;
+  top: -64px;
+  width: 128px;
+  height: 128px;
+  background: radial-gradient(closest-side, rgba(255, 226, 160, 0.95), rgba(255, 200, 110, 0.38) 26%, rgba(255, 190, 96, 0));
+  animation: lantern 4.7s linear infinite;
+}
+@keyframes glimmer {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  9% {
+    opacity: 0.7;
+  }
+  17% {
+    opacity: 0.45;
+  }
+  31% {
+    opacity: 0.95;
+  }
+  38% {
+    opacity: 0.6;
+  }
+  52% {
+    opacity: 0.15;
+  }
+  61% {
+    opacity: 0.55;
+  }
+  70% {
+    opacity: 0.3;
+  }
+  84% {
+    opacity: 0.85;
+  }
+}
+@keyframes lantern {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  7% {
+    opacity: 0.9;
+  }
+  13% {
+    opacity: 0.65;
+  }
+  26% {
+    opacity: 1;
+  }
+  34% {
+    opacity: 0.5;
+  }
+  39% {
+    opacity: 0.78;
+  }
+  55% {
+    opacity: 0.35;
+  }
+  63% {
+    opacity: 0.85;
+  }
+  71% {
+    opacity: 0.6;
+  }
+  88% {
+    opacity: 0.95;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow::after,
+  .glow.lantern::after {
+    animation: none;
+  }
+}
 #snow {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-}
-/* Fenster nach dem Level: das Lob groß, darunter das Schmuckstück */
-#win {
-  width: min(500px, 90vw);
-  text-align: center;
-  animation: arrive 0.28s cubic-bezier(0.2, 1.3, 0.4, 1) both;
-}
-#win .praise {
-  margin-bottom: 14px;
-  text-wrap: balance;
-  font:
-    500 clamp(27px, 5vw, 34px)/1.18 Futura,
-    'Century Gothic',
-    'Avenir Next',
-    sans-serif;
-  color: var(--gold-hi);
-}
-#win h2 {
-  font-size: 21px;
-}
-#win .row {
-  justify-content: center;
-}
-@keyframes arrive {
-  from {
-    transform: scale(0.92);
-    opacity: 0;
-  }
 }
 .reset {
   padding: 0;
@@ -310,7 +396,7 @@ h1 {
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: 20px;
+  gap: 14px;
   width: min(560px, 88vw);
   min-height: 210px;
   padding: 30px 54px 26px;
@@ -328,7 +414,7 @@ h1 {
       right/46px 100% no-repeat,
     linear-gradient(#000 0 0) center/calc(100% - 84px) 100% no-repeat;
 }
-#cheer p {
+#cheer .praise {
   text-align: center;
   text-wrap: balance;
   font:
@@ -337,6 +423,31 @@ h1 {
     'Avenir Next',
     sans-serif;
   color: var(--gold-hi);
+}
+#cheer .piece {
+  width: min(180px, 21vh);
+  height: min(180px, 21vh);
+  margin: 0;
+}
+#cheer .fact {
+  max-width: 30em;
+  text-align: center;
+  text-wrap: balance;
+  color: #d9cdb8;
+}
+@media (max-width: 559px) {
+  #cheer .fact {
+    font-size: 15px;
+  }
+}
+@media (max-height: 500px) {
+  #cheer .plate {
+    gap: 8px;
+    padding: 14px 54px;
+  }
+  #cheer .piece {
+    display: none;
+  }
 }
 #cheer i {
   width: var(--s);
@@ -400,7 +511,6 @@ h1 {
 }
 @media (prefers-reduced-motion: reduce) {
   #cheer,
-  #win,
   #cheer .badge {
     animation: none;
   }
@@ -553,56 +663,6 @@ input {
 h2:focus {
   outline: 0;
 }
-/* Telefon hoch: Knöpfe bleiben ohne Blättern sichtbar */
-@media (max-width: 559px) and (max-height: 760px) {
-  #win {
-    padding: 16px 20px 14px;
-    max-height: 94%;
-  }
-  #win .piece {
-    width: min(130px, 17vh);
-    height: min(130px, 17vh);
-    margin-bottom: 8px;
-  }
-  #win .praise {
-    margin-bottom: 8px;
-    font-size: 24px;
-  }
-  #win h2 {
-    font-size: 18px;
-  }
-  #win p {
-    margin-bottom: 6px;
-    font-size: 15px;
-  }
-  #win .row {
-    margin-top: 10px;
-    gap: 0;
-  }
-}
-/* Telefon quer: alles im Fenster ohne Blättern */
-@media (max-height: 500px) {
-  #win {
-    width: min(660px, 90vw);
-    max-height: 94%;
-    padding: 10px 24px;
-  }
-  #win .piece {
-    width: min(84px, 19vh);
-    height: min(84px, 19vh);
-    margin-bottom: 4px;
-  }
-  #win .praise {
-    margin-bottom: 6px;
-    font-size: 24px;
-  }
-  #win p {
-    margin-bottom: 4px;
-  }
-  #win .row {
-    margin-top: 8px;
-  }
-}
 /* schmale Fenster und Telefone */
 @media (max-width: 559px) {
   #goals {
@@ -670,9 +730,10 @@ h2:focus {
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="au" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0" stop-color="#f6e2a8"/><stop offset=".45" stop-color="#d3aa55"/><stop offset="1" stop-color="#94692a"/></linearGradient><linearGradient id="ro" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0" stop-color="#f7d3c2"/><stop offset=".45" stop-color="#cf8f78"/><stop offset="1" stop-color="#8c5242"/></linearGradient><linearGradient id="we" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0" stop-color="#fbf8f1"/><stop offset=".45" stop-color="#c3bfb6"/><stop offset="1" stop-color="#7d7a74"/></linearGradient></defs></svg>
 <canvas id="sky" aria-hidden="true"></canvas>
+<div id="lights" aria-hidden="true"></div>
 <main id="map" class="view">
   <header><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="180 226 634 572"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="220" y1="230" x2="800" y2="780"><stop offset="0" stop-color="#e8cd8c"/><stop offset="1" stop-color="#bd9142"/></linearGradient><clipPath id="k"><rect x="0" y="236" width="1024" height="552"/></clipPath></defs><g fill="none" stroke="url(#g)" stroke-width="50" clip-path="url(#k)"><path d="M190 830L526 215"/><path d="M510 200V830"/><path d="M326 581H640"/><path d="M510 261H638a160 160 0 0 1 0 320"/><path d="M612 575L826 860"/></g></svg></span><h1>Annelies Atelier</h1></header>
-  <div id="stair"><svg id="comb" role="group" aria-label="Deine Sammlung"><defs id="parts"></defs><g id="steps"></g><g id="hero" aria-hidden="true"></g></svg></div>
+  <div id="stair"><svg id="comb" role="group" aria-label="Deine Sammlung"><defs id="parts"></defs><g id="steps"></g><g id="hero" aria-hidden="true"></g></svg><div id="glows" aria-hidden="true"></div></div>
   <footer><button class="main-btn" id="go"></button><button class="quiet" data-open="help">Spielregeln und Einstellungen</button></footer>
 </main>
 <section id="game" class="view" hidden>
@@ -700,7 +761,7 @@ h2:focus {
   <label><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 13</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 14</span></div>
   <div class="links"><button class="quiet reset" id="move">Fortschritt mitnehmen</button><button class="quiet reset" id="reset">Fortschritt zurücksetzen</button></div>
 </dialog>
 <dialog id="carry">
@@ -715,7 +776,6 @@ h2:focus {
 </dialog>
 <dialog id="sure"><h2>Alles zurücksetzen?</h2><p id="sureP"></p><div class="row"><button class="main-btn" id="sureNo" autofocus>Behalten</button><button class="warn" id="sureYes">Ja, alles löschen</button></div></dialog>
 <dialog id="piece"><svg class="piece" id="pieceA" viewBox="0 0 100 100" aria-hidden="true"></svg><h2 id="pieceT"></h2><p id="pieceP"></p><div class="row"><button class="main-btn" data-close>Zurück zur Sammlung</button><button class="quiet" id="pieceGo">Noch einmal spielen</button></div></dialog>
-<dialog id="win"><svg class="piece" id="winA" viewBox="0 0 100 100" aria-hidden="true"></svg><p id="winS" class="praise"></p><h2 id="winT"></h2><p id="winP"></p><div class="row"><button class="main-btn" id="next"></button><button class="quiet" id="winMap">Sammlung</button></div></dialog>
 <dialog id="lose"><h2 id="loseT"></h2><p id="loseP"></p><div class="row"><button class="main-btn" id="loseUndo">Zug zurück</button><button class="quiet" id="loseNew">Neu beginnen</button></div></dialog>
 <script>
 // Spielregeln ohne Darstellung. Läuft im Browser und in Node (Levelprüfung).
@@ -2016,7 +2076,8 @@ const HIMMEL = (() => {
     for (const s of [-1, 1]) {
       const wx = x + s * a * 0.5,
         wy = y + h * 0.5 + a * 0.85;
-      glow(wx, wy + a * 0.15, a * 0.6, 0.35);
+      glow(wx, wy + a * 0.15, a * 0.6, 0.3);
+      lights.push([wx, wy + a * 0.2, a / 82]);
       window_(wx, wy, a * 0.12, a * 0.42, -s * 0.577, '#f0c878');
     }
     const r = a * 0.5,
@@ -2066,6 +2127,8 @@ const HIMMEL = (() => {
     g.lineTo(x + e, w);
     g.stroke();
   }
+  let lights = []; // Fenster, die glimmen
+  const lightBox = document.querySelector('#lights');
   let key = '',
     view = 'start';
   function draw() {
@@ -2075,6 +2138,7 @@ const HIMMEL = (() => {
       k = [view, tone, W, H, D].join();
     if (k === key || !W || !H) return;
     key = k;
+    lights = [];
     c.width = Math.round(W * D);
     c.height = Math.round(H * D);
     g.setTransform(D, 0, 0, D, 0, 0);
@@ -2137,6 +2201,12 @@ const HIMMEL = (() => {
       [1, clear(m.sky[4], 0.92)],
     ]); // ruhiger Grund für die Knöpfe
     g.fillRect(0, H * 0.84, W, H * 0.16);
+    lightBox.innerHTML = lights
+      .map(
+        ([x, y, s], i) =>
+          `<i class="glow f${i % 3}" style="--d:-${i * 2.3}s;transform:translate(${x}px,${y}px) scale(${s})"></i>`,
+      )
+      .join('');
     if (!home) {
       g.fillStyle = clear(m.sky[0], 0.2);
       g.fillRect(0, 0, W, H);
@@ -2355,6 +2425,7 @@ function parts() {
   );
 }
 $('#parts').innerHTML = parts();
+const doorSide = i => (i > 1 && way(i - 1) > 0 ? 1 : -1); // die Wand, an der keine Treppe ankommt
 function stepSvg(i, cur, end) {
   const { x, y } = stairAt(i),
     done = save.done[i],
@@ -2362,8 +2433,7 @@ function stepSvg(i, cur, end) {
     pos = `transform="translate(${x} ${y})"`,
     body = (i < end + 2 ? `<use href="#up${way(i)}"/>` : '') + '<use href="#tower"/>';
   if (ghost) return `<g ${pos} opacity="${i === end + 1 ? 0.45 : 0.18}" aria-hidden="true">${body}</g>`;
-  // Die Nummer steht auf der Wand, an der keine Treppe ankommt.
-  const s = i > 1 && way(i - 1) > 0 ? 1 : -1,
+  const s = doorSide(i),
     num = `<text transform="matrix(.866 ${-0.5 * s} 0 1 ${(s * TILE * UX).toFixed(1)} ${(TILE * UY + 33).toFixed(1)})">${i}</text>`,
     hill = `${-TILE * 2 * UX},0 0,${-TILE * 2 * UY} ${TILE * 2 * UX},0 0,${TILE * 2 * UY}`;
   return (
@@ -2390,24 +2460,25 @@ function drawSteps() {
   let h = '';
   for (let i = hi; i >= lo; i--) h += stepSvg(i, cur, end); // hinten zuerst
   steps.innerHTML = h;
+  drawGlows(lo, hi);
 }
 // ---------- Die Goldschmiedin ----------
 hero.innerHTML =
   '<circle cx="15" cy="-20" r="46" fill="url(#lg)"/><ellipse rx="13" ry="6" fill="#000" opacity=".45"/><g id="body"><path d="M-12 0Q-9 -26 -3 -34H3Q9 -26 12 0Q0 6 -12 0Z" fill="#8c2f35"/><path d="M2 -34Q9 -26 12 0Q6 3 3 2.6Z" fill="#5e1f28"/><circle cy="-39" r="7.2" fill="#ecd2b4"/><path d="M-8 -37Q-10 -49 0 -49Q9 -49 7 -42Q-1 -44 -4 -38Q-5 -28 -9 -27Z" fill="#3a231d"/><path d="M7 -24L15 -27V-22" stroke="#e6bd72" stroke-width="2" fill="none"/><rect x="11" y="-22" width="8" height="11" rx="2.5" fill="#ffe2a0" stroke="#b98a3e" stroke-width="1.5"/></g>';
 let heroAt = 0, // Turm, auf dem sie zuletzt zu sehen war
   walk = 0;
+const aside = i => (save.done[i] ? way(i) * 27 : 0); // liegt auf dem Turm schon ein Schmuckstück, steht sie daneben
 function placeHero(p, hop = 0) {
   const i = Math.floor(p),
     f = p - i,
     a = stairAt(i),
     b = stairAt(i + 1),
-    front = save.done[nextLevel()] ? 15 : 0; // steht dort schon ein Schmuckstück, tritt sie davor
-  const s = way(i) * (f < 1 && f > 0 ? 1 : 0) < 0 ? -1 : 1;
-  hero.setAttribute(
-    'transform',
-    `translate(${(a.x + (b.x - a.x) * f).toFixed(1)} ${(a.y + (b.y - a.y) * f + front + 4).toFixed(1)}) scale(1.35)`,
-  );
+    x = (a.x + aside(i)) * (1 - f) + (b.x + aside(i + 1)) * f,
+    y = a.y + (b.y - a.y) * f + 4,
+    s = f && way(i) < 0 ? -1 : 1;
+  hero.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(1.35)`);
   $('#body').setAttribute('transform', `translate(0 ${(-hop).toFixed(1)}) scale(${s} 1)`);
+  putGlow(lantern, x + 20 * s, y - 22 - hop);
 }
 // Seit dem letzten Mal geschaffte Level steigt sie sichtbar hinauf.
 function moveHero(cur) {
@@ -2417,17 +2488,49 @@ function moveHero(cur) {
     climb = heroAt && far > 0 && !calm;
   heroAt = cur;
   if (!climb) return placeHero(cur);
-  const t0 = performance.now() + 350,
-    len = 700 + far * 700;
+  const t0 = performance.now() + 550, // erst erscheint das neue Schmuckstück
+    len = 600 + far * 800;
+  let floor = 0;
   const go = now => {
+    if ($('#map').hidden) return placeHero(cur);
     const t = Math.min(1, Math.max(0, (now - t0) / len)),
       p = from + far * (t * t * (3 - 2 * t));
-    placeHero(p, Math.abs(Math.sin(p * Math.PI * 8)) * 4 * (t < 1 ? 1 : 0));
-    if (t < 1 && !$('#map').hidden) walk = requestAnimationFrame(go);
-    else placeHero(cur);
+    placeHero(t < 1 ? p : cur, t < 1 ? Math.abs(Math.sin(p * Math.PI * 6)) * 5 : 0);
+    const k = Math.floor((p - from) * 3); // leise Schritte
+    if (k > floor) note(((floor = k) % 10) + 2, 0.025, 0.35);
+    if (t < 1) walk = requestAnimationFrame(go);
   };
   placeHero(from);
   walk = requestAnimationFrame(go);
+}
+// ---------- Glimmen ----------
+// Jeder Schein ist ein eigenes Element, dessen Deckkraft allein die Grafikeinheit ändert. Türme und Himmel werden dafür nicht neu gezeichnet.
+const glows = new Map(),
+  lantern = document.createElement('i');
+lantern.className = 'glow lantern';
+$('#glows').append(lantern);
+function putGlow(el, x, y) {
+  el.style.transform = `translate(${(mapW / 2 + x * mapS).toFixed(1)}px, ${(mapH + (y - FOOT) * mapS).toFixed(1)}px) scale(${mapS.toFixed(3)})`;
+}
+function drawGlows(lo, hi) {
+  for (const [i, el] of glows)
+    if (i < lo || i > hi || !save.done[i]) {
+      el.remove();
+      glows.delete(i);
+    }
+  for (let i = lo; i <= hi; i++) {
+    if (!save.done[i]) continue;
+    let el = glows.get(i);
+    if (!el) {
+      el = document.createElement('i');
+      el.className = 'glow f' + (i % 3);
+      el.style.setProperty('--d', `-${(i * 1.7) % 9}s`);
+      glows.set(i, el);
+      $('#glows').append(el);
+    }
+    const { x, y } = stairAt(i);
+    putGlow(el, x + doorSide(i) * TILE * UX, y + TILE * UY + 104);
+  }
 }
 function paintTowers() {
   const m = HIMMEL.colors();
@@ -2467,6 +2570,7 @@ function drawMap(follow = true) {
   drawSteps();
   fresh = 0;
   if (follow || heroAt !== cur) moveHero(cur);
+  else placeHero(cur);
   $('#go').textContent = playLabel(cur);
 }
 stair.addEventListener('scroll', drawSteps, { passive: true });
@@ -3475,6 +3579,12 @@ function nextPraise() {
   store();
   return SPRUECHE[save.said];
 }
+// Was neu in der Sammlung ist, dazu Punkte und Vergleich
+function result() {
+  const m = st.moves,
+    versus = m < L.par ? `, ${L.par - m} weniger als der Computer` : m === L.par ? ', genau wie der Computer' : '';
+  return `${SCHMUCK.name(n)}. ${st.pts} Punkte mit ${m} ${m === 1 ? 'Stapel' : 'Stapeln'}${versus}.`;
+}
 // Die Plakette bleibt stehen, bis sie weggetippt wird. Tipps, die noch dem letzten Zug galten, zählen kurz nicht.
 let endCheer = null;
 function cheer(my) {
@@ -3482,8 +3592,9 @@ function cheer(my) {
     since = performance.now();
   praise = nextPraise();
   [0, 2, 4, 5, 7, 9].forEach((k, i) => note(k, 0.08, 1.6, i * 0.1));
-  el.innerHTML = `<div class="badge in${Math.floor(Math.random() * 4)}"><div class="rim"><div class="plate"><p></p><button class="main-btn">Weiter</button></div></div></div>`;
-  el.querySelector('p').textContent = praise;
+  el.innerHTML = `<div class="badge in${Math.floor(Math.random() * 4)}"><div class="rim"><div class="plate"><svg class="piece" viewBox="0 0 100 100" aria-hidden="true">${SCHMUCK.art(n)}</svg><p class="praise"></p><p class="fact"></p><button class="main-btn">Weiter</button></div></div></div>`;
+  el.querySelector('.praise').textContent = praise;
+  el.querySelector('.fact').textContent = result();
   if (!calm)
     for (let k = 0; k < 26; k++) {
       const s = document.createElement('i'),
@@ -3508,7 +3619,7 @@ addEventListener(
   'keydown',
   e => {
     if (!endCheer) {
-      if (e.repeat && $('#win').open && e.key !== 'Tab') e.preventDefault(); // gehaltene Taste überspringt das Fenster nicht
+      if (e.repeat && !$('#map').hidden && ['Enter', ' '].includes(e.key)) e.preventDefault(); // gehaltene Taste startet nicht gleich das nächste Level
       return;
     }
     e.preventDefault();
@@ -3517,25 +3628,22 @@ addEventListener(
   },
   true,
 );
-let wonAt = 0;
+// Vom Spruch geht es zur Startseite. Dort steigt die Goldschmiedin zum nächsten Turm, das nächste Level lässt sich sofort starten.
+let wonAt = -1e9;
 function won() {
   wonAt = performance.now();
   fresh = n;
-  const m = st.moves;
-  $('#winT').textContent = SCHMUCK.name(n);
-  $('#winA').innerHTML = SCHMUCK.art(n);
-  $('#winS').textContent = praise;
-  $('#winP').textContent =
-    `Fertig für deine Sammlung, mit ${st.pts} Punkten. ` +
-    (m === 1 ? 'Du hast 1 Stapel gebraucht. ' : `Du hast ${m} Stapel gebraucht. `) +
-    (m < L.par
-      ? `Der Computer brauchte ${L.par}. Du warst besser.`
-      : m === L.par
-        ? 'Genau so viele wie der Computer.'
-        : `Der Computer brauchte ${L.par}.`);
-  $('#next').textContent = playLabel(after(n));
-  openDialog($('#win'));
+  toMap();
+  $('#go').focus({ preventScroll: true });
 }
+// Ein Doppeltipp auf die Plakette soll nicht gleich die Startseite dahinter bedienen.
+$('#map').addEventListener(
+  'click',
+  e => {
+    if (performance.now() - wonAt < 350) e.stopPropagation();
+  },
+  true,
+);
 function lost() {
   const full = !st.cells.some((_, i) => C.canPlace(st, i));
   $('#loseT').textContent = full ? 'Alle Felder sind belegt' : 'Dein Vorrat ist leer';
@@ -3707,6 +3815,7 @@ const toMap = () => {
   $('#game').hidden = true;
   $('#map').hidden = false;
   drawMap();
+  document.dispatchEvent(new Event('sammlung'));
 };
 $('#go').onclick = () => openLevel(nextLevel());
 $('#back').onclick = toMap;
@@ -3716,22 +3825,6 @@ $('#again').onclick = () => {
   begin(n);
   cv.focus({ preventScroll: true });
 };
-// Ein Doppeltipp auf die Plakette soll nicht gleich das Fenster dahinter bedienen.
-$('#win').addEventListener(
-  'click',
-  e => {
-    if (performance.now() - wonAt < 350) e.stopPropagation();
-  },
-  true,
-);
-$('#next').onclick = () => {
-  $('#win').close();
-  openLevel(after(n)); // samt angefangenem Stand
-};
-$('#winMap').onclick = () => {
-  $('#win').close();
-  toMap();
-};
 $('#loseUndo').onclick = () => {
   $('#lose').close();
   undo();
@@ -3740,12 +3833,6 @@ $('#loseNew').onclick = () => {
   $('#lose').close();
   begin(n);
 };
-$('#win').addEventListener('cancel', e => {
-  e.preventDefault();
-  if (performance.now() - wonAt < 350) return;
-  $('#win').close();
-  toMap();
-});
 $('#lose').addEventListener('cancel', e => {
   e.preventDefault();
   $('#lose').close();
@@ -3913,7 +4000,7 @@ $('#codeTake').onclick = () => {
 if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; let fresh = false; const show = () => { if (fresh && !$('#map').hidden && !document.querySelector('dialog[open]')) location.reload(); };
   document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', () => setTimeout(show, 0)));
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); }));
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) { fresh = true; show(); } }); $('#back').addEventListener('click', () => setTimeout(show, 0)); $('#winMap').addEventListener('click', () => setTimeout(show, 0)); }
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) { fresh = true; show(); } }); document.addEventListener('sammlung', () => setTimeout(show, 3500)); /* erst, wenn die Figur oben ist */ }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
 </script>
 </body>
