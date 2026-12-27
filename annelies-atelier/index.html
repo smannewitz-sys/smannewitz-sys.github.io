@@ -1160,7 +1160,7 @@ body:not(.party) .hut {
   <label id="snwL"><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 23</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 24</span></div>
   <div class="links"><button class="quiet reset" id="move">Fortschritt mitnehmen</button><button class="quiet reset" id="reset">Fortschritt zurücksetzen</button></div>
 </dialog>
 <dialog id="carry">
@@ -4927,7 +4927,8 @@ const cx = i => OX + G.cells[i].x * R,
 const tx = t => OX + (t - 1) * R * 2.5;
 function hexPath(c, x, y, r, k = K, round = 0.16, into) {
   const p = [...Array(6)].map((_, i) => [x + r * Math.cos((i * Math.PI) / 3), y + r * k * Math.sin((i * Math.PI) / 3)]);
-  if (into) c = into; // Teil eines größeren Pfads
+  if (into)
+    c = into; // Teil eines größeren Pfads
   else c.beginPath();
   p.forEach((a, i) => {
     const b = p[(i + 1) % 6],
@@ -5302,7 +5303,7 @@ function shine(now) {
   return Math.min(1, t * 9, (1 - t) * 4) * (calm ? 1 : 0.8 + 0.2 * Math.cos(t * Math.PI * 4));
 }
 // Schein um den ganzen Stapel, hinter den Steinen
-function halo(x, y, s, a) {
+function halo(x, y, s, a, col = '#ffd873') {
   const r = R * 0.95,
     top = topY(y, s.length),
     low = y + th(),
@@ -5313,7 +5314,7 @@ function halo(x, y, s, a) {
   );
   ctx.closePath();
   ctx.lineJoin = 'round';
-  ctx.strokeStyle = '#ffd873';
+  ctx.strokeStyle = col;
   for (const [w, b] of [
     [0.62, 0.13],
     [0.42, 0.2],
@@ -5323,6 +5324,42 @@ function halo(x, y, s, a) {
     ctx.globalAlpha = a * b;
     ctx.lineWidth = R * w;
     ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+// ---------- Tipp ----------
+// Goldene Ränder gibt es auf dem Feld überall, darum leuchtet der Tipp fast weiß und liegt über Nebel und hohen Stapeln.
+const HINTC = '#fff3cf',
+  HINTGO = 2000; // so lange braucht der Schattenstapel je Durchgang
+const glowing = now => (pulsing(now) ? 0.8 + 0.2 * Math.sin(now / 200) : 1);
+function hintCell(now) {
+  const x = cx(hintAt.i),
+    y = cy(hintAt.i),
+    a = glowing(now);
+  hexPath(ctx, x, y, R * 0.9);
+  ctx.globalAlpha = 0.34 * a;
+  ctx.fillStyle = HINTC;
+  ctx.fill();
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = HINTC;
+  for (const [w, b] of [
+    [0.5, 0.14],
+    [0.3, 0.28],
+    [0.11, 1],
+  ]) {
+    ctx.globalAlpha = a * b;
+    ctx.lineWidth = R * w;
+    ctx.stroke();
+  }
+  // Der Stapel zieht als Schatten von der Ablage zum Feld und zeigt so, was gemeint ist
+  const s = C.trayStack(L, st, hintAt.t);
+  if (s && !drag && (calm || pulsing(now))) {
+    const p = calm ? 1 : ((now - hintAt.since) % HINTGO) / HINTGO,
+      q = Math.min(1, p / 0.6),
+      e = q * q * (3 - 2 * q),
+      x0 = tx(hintAt.t);
+    ctx.globalAlpha = calm ? 0.55 : 0.7 * Math.min(1, p * 8, (1 - p) * 6);
+    s.forEach((c, k) => tile(c, x0 + (x - x0) * e, TY + (y - TY) * e - Math.sin(Math.PI * e) * R * 0.5 - lift(k, s.length)));
   }
   ctx.globalAlpha = 1;
 }
@@ -5568,7 +5605,7 @@ function draw() {
   for (const i of order) {
     const x = cx(i),
       y = cy(i);
-    if (i === aim || (i === cur && kb) || (hintAt && hintAt.i === i)) hexPath(ctx, x, y, R * 0.93);
+    if (i === aim || (i === cur && kb)) hexPath(ctx, x, y, R * 0.93);
     if (i === aim) {
       ctx.fillStyle = 'rgba(211,170,85,.28)';
       ctx.fill();
@@ -5580,13 +5617,6 @@ function draw() {
       ctx.strokeStyle = '#f3dc9c';
       ctx.lineWidth = 2;
       ctx.stroke();
-    }
-    if (hintAt && hintAt.i === i) {
-      ctx.strokeStyle = GOLD;
-      ctx.lineWidth = 3;
-      ctx.globalAlpha = pulsing(now) ? 0.6 + 0.4 * Math.sin(now / 260) : 1;
-      ctx.stroke();
-      ctx.globalAlpha = 1;
     }
     if (view.lock[i]) lockArt(x, y, Math.max(1, view.lock[i] - view.total));
   }
@@ -5649,13 +5679,14 @@ function draw() {
   for (let t = 0; t < 3; t++) {
     const x = tx(t);
     hexPath(ctx, x, TY, R * 0.93);
-    ctx.strokeStyle = sel === t || (hintAt && hintAt.t === t) ? GOLD : 'rgba(239,232,219,.2)';
-    ctx.lineWidth = sel === t || (drag && drag.t === t) || (hintAt && hintAt.t === t) ? 3 : 1.5;
+    ctx.strokeStyle = sel === t ? GOLD : 'rgba(239,232,219,.2)';
+    ctx.lineWidth = sel === t || (drag && drag.t === t) ? 3 : 1.5;
     ctx.stroke();
     const s = C.trayStack(L, st, t);
     if (s && !(drag && drag.t === t && drag.moved)) {
       ctx.drawImage(shadowS, x - R * 1.4, TY - R * 1.25, R * 3, R * 3 * K);
       const q = TY - (sel === t || (drag && drag.t === t) ? R * 0.18 : 0);
+      if (hintAt && hintAt.t === t) halo(x, q, s, glowing(now), HINTC);
       stack(s, x, q);
       cap(layT[t], x, topY(q, s.length));
       if (save.sym && layT[t] > 0.12) sign(s, x, topY(q, s.length));
@@ -5668,6 +5699,7 @@ function draw() {
     if (st.pos + t < st.moves + st.sup) s.forEach((c, i) => tile(c, tx(t), TY + R * 1.68 - lift(i, s.length) * k * 1.3, k));
     ctx.globalAlpha = 1;
   }
+  if (hintAt) hintCell(now);
   if (drag && drag.moved) stack(C.trayStack(L, st, drag.t), drag.x, drag.y);
   flares = flares.filter(f => now - f.t0 < f.len);
   for (const f of flares) {
@@ -5912,7 +5944,7 @@ function hud(v = st) {
   if (st.twin && G.twin.some(i => C.waits(G, st, i))) s = 'Der erste Sockel ist bereit und wartet auf den zweiten.';
   if (!s && v === st) s = orderLine();
   if (seeking) s = 'Ich überlege …';
-  else if (hintAt) s = 'Leg den markierten Stapel auf das markierte Feld.';
+  else if (hintAt) s = 'Leg den leuchtenden Stapel auf das leuchtende Feld.';
   if (unsaved) s = 'Dein Gerät kann den Fortschritt gerade nicht speichern. Vielleicht ist der Speicher voll.';
   $('#say').textContent = s;
 }
@@ -6416,7 +6448,7 @@ function hint() {
     }
     hud(busy ? view : st);
     $('#say').textContent = path
-      ? 'Leg den markierten Stapel auf das markierte Feld.'
+      ? 'Leg den leuchtenden Stapel auf das leuchtende Feld.'
       : !r.done || !moves.length
         ? 'Das ist gerade sehr verzwickt, ich finde auf die Schnelle keinen Tipp. Er bleibt dir erhalten.'
         : 'Von hier aus finde ich keinen Weg zum Ziel. Ein paar Züge zurück könnten helfen.';
