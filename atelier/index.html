@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Vorschau: noch nicht für Suchmaschinen. Zum Veröffentlichen diese Zeile entfernen. -->
+<meta name="robots" content="noindex,nofollow">
+<title>Annelies Atelier: ein Knobelspiel aus Stein und Gold</title>
+<meta name="description" content="Bring gleiche Farben zusammen, mach sie zu Gold und fülle deine Schmucksammlung. Ohne Werbung, ohne Zeitdruck, ohne Anmeldung.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Annelies Atelier">
+<meta property="og:description" content="Ein Knobelspiel aus Stein und Gold. Ohne Werbung, ohne Zeitdruck, ohne Anmeldung.">
+<meta property="og:image" content="https://smannewitz-sys.github.io/atelier/bilder/vorschau.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1116">
+<link rel="icon" type="image/png" sizes="192x192" href="bilder/symbol-192.png">
+<link rel="apple-touch-icon" href="bilder/symbol-180.png">
+<link rel="preload" href="jost.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// Wie im Spiel: tagsüber Dämmerung, abends und nachts dunkel. Die Uhr des Geräts entscheidet.
+(function () { var h = new Date().getHours(); if (h >= 7 && h < 20) document.documentElement.className = 'abend'; })();
+</script>
+<style>
+@font-face { font-family: Jost; src: url(jost.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+:root {
+  --himmel: #0f1116; --grund: #14120f; --stein: #211e1a; --kante: #4a4136;
+  --gold: #d3aa55; --gold-hell: #f3dc9c; --text: #efe8db; --leise: #b8ae9f;
+  --held: url(bilder/held-nacht.webp); --held-hoch: url(bilder/held-nacht-hoch.webp);
+}
+.abend {
+  --himmel: #1c1a2c; --grund: #2d2029; --stein: #3b2b38; --kante: #71545f;
+  --gold: #e6bd72; --gold-hell: #fbeccb; --text: #f5ebe0; --leise: #cdb9b8;
+  --held: url(bilder/held-abend.webp); --held-hoch: url(bilder/held-abend-hoch.webp);
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--himmel); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--grund); color: var(--text); font: 400 19px/1.55 Jost, 'Avenir Next', 'Century Gothic', sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--gold-hell); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--gold-hell); outline-offset: 4px; border-radius: 4px; }
+h1, h2, h3 { font-weight: 400; text-wrap: balance; }
+h2 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.08; letter-spacing: -.015em; color: var(--gold); }
+h3 { font-size: 26px; line-height: 1.2; color: var(--gold); }
+p { text-wrap: pretty; }
+.breite { width: min(1120px, 100% - 48px); margin-inline: auto; }
+.leise { color: var(--leise); }
+
+/* Knöpfe in der Form der Spielknöpfe: längliches Sechseck mit runden Ecken */
+.knopf { display: inline-grid; place-items: center; position: relative; min-height: 56px; padding: 0 38px; border: 0; background: none; color: #1b1610; font: 500 19px/1 Jost, 'Avenir Next', sans-serif; text-decoration: none; cursor: pointer; isolation: isolate; }
+.knopf svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible;  fill: var(--gold); stroke: var(--gold); stroke-width: 8; stroke-linejoin: round; transition: fill .15s, stroke .15s; }
+.knopf:hover svg { fill: var(--gold-hell); stroke: var(--gold-hell); }
+.knopf[disabled] { cursor: default; opacity: .45; }
+
+/* Auftakt */
+.held { position: relative; min-height: min(100svh, 1000px); display: grid; align-items: start; background: var(--himmel) var(--held) 50% 100% / cover no-repeat; }
+.held::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--himmel) 14%, transparent 48%); opacity: .9; }
+.held > div { position: relative; padding-block: clamp(48px, 12svh, 130px) 120px; }
+.held h1 { font-size: clamp(54px, 7.2vw, 104px); line-height: .94; letter-spacing: -.03em; color: var(--gold); max-width: 5em; }
+.held p { max-width: 17.5em; margin-top: 28px; font-size: 23px; line-height: 1.4; }
+.held .tun { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 30px; margin-top: 36px; }
+.held .leise { max-width: none; font-size: 18px; margin-top: 26px; color: var(--text); }
+@media (max-width: 860px) {
+  .held { min-height: 0; background: var(--himmel); display: block; }
+  .held::before { display: none; }
+  .held > div { padding-block: 56px 0; }
+  .held p { max-width: 24em; font-size: 21px; margin-top: 20px; }
+  .held::after { content: ''; display: block; margin-top: 8px; aspect-ratio: 960 / 1440; max-height: 820px; width: 100%; background: var(--held-hoch) 50% 100% / cover no-repeat; -webkit-mask: linear-gradient(transparent, #000 18%); mask: linear-gradient(transparent, #000 18%); }
+}
+
+@media (min-width: 600px) and (max-width: 860px) { .held::after { aspect-ratio: 5 / 4; background-image: var(--held); background-position: 42% 100%; } }
+
+/* Zum Ausprobieren */
+.probe { padding-block: 110px 120px; }
+.probe .breite { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px 72px; align-items: center; }
+.probe p { margin-top: 22px; max-width: 30em; }
+.probe .knopf { margin-top: 30px; }
+#sag { min-height: 6.2em; }
+#brett { width: 100%; height: auto; overflow: visible; }
+#brett g { transition: transform .42s cubic-bezier(.3, .7, .3, 1), opacity .5s; }
+#brett polygon { transition: fill .35s, stroke .35s; }
+#brett text { font: 500 32px Jost, 'Avenir Next', sans-serif; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: rgba(0,0,0,.35); stroke-width: 4px; }
+
+/* iPad */
+.ipad { border-radius: 4.4% / 3.1%; padding: 2.1%; background: #060505; box-shadow: 0 0 0 1.5px var(--kante), 0 40px 70px -30px #000; }
+.ipad img { border-radius: 2.6% / 1.8%; width: 100%; }
+.sammlung { padding-block: 20px 130px; }
+.sammlung .breite { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 72px; }
+.sammlung .text { align-self: center; }
+.sammlung .text p { margin-top: 22px; max-width: 28em; }
+.sammlung .zwei { margin-top: 150px; }
+.sammlung .zwei + .text { margin-top: 150px; }
+
+/* Himmel nach Uhrzeit: zwei gleiche Bilder, dazwischen ein Regler */
+.uhr { position: relative; }
+.uhr .nacht { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--t, 50%)) 0 0); }
+.uhr picture, .uhr img { width: 100%; }
+.uhr img { height: min(78vh, 58vw); min-height: 420px; object-fit: cover; object-position: 50% 60%; }
+.uhr::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--t, 50%); width: 2px; margin-left: -1px; background: var(--gold); }
+.regler { position: relative; padding-block: 34px 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 24px 72px; align-items: start; }
+.regler p { margin-top: 16px; max-width: 32em; }
+.regler label { display: block; padding-top: 14px; }
+.regler span { display: flex; justify-content: space-between; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: none; cursor: ew-resize; }
+input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: var(--gold); }
+input[type=range]::-moz-range-track { height: 3px; border-radius: 2px; background: var(--gold); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -14.5px; border: 0; border-radius: 50%; background: #f6e6bd; box-shadow: 0 0 24px #d9b87399; }
+input[type=range]::-moz-range-thumb { width: 32px; height: 32px; border: 0; border-radius: 50%; background: #f6e6bd; box-shadow: 0 0 24px #d9b87399; }
+
+/* Ideen */
+.ideen { padding-block: 130px; }
+.ideen > .breite > p { margin-top: 22px; max-width: 34em; }
+.idee { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 64px; align-items: center; margin-top: 56px; }
+.idee:nth-of-type(even) img { order: 2; }
+.idee:nth-of-type(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.idee img { width: 100%; border-radius: 28px; }
+.idee p { margin-top: 12px; max-width: 26em; }
+
+.tag { background: var(--stein); }
+.tag .breite { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 72px; align-items: center; padding-block: 90px; }
+.tag p { margin-top: 22px; max-width: 28em; }
+.tag img { width: 100%; max-width: 480px; border-radius: 28px; justify-self: end; }
+
+.ruhe { padding-block: 130px 110px; }
+.ruhe dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 72px; margin-top: 52px; }
+.ruhe dt { font-size: 23px; color: var(--gold-hell); }
+.ruhe dd { margin: 6px 0 0; max-width: 27em; }
+
+.holen { padding-block: 20px 130px; }
+.holen .breite { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 40px 72px; align-items: start; }
+.holen img { width: 180px; border-radius: 40px; }
+.holen ol { margin: 26px 0 34px; padding-left: 1.3em; max-width: 34em; }
+.holen li { padding-left: .4em; margin-top: 12px; }
+.holen li::marker { color: var(--gold); font-weight: 500; }
+
+footer { border-top: 1px solid var(--kante); }
+footer .breite { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; padding-block: 26px max(34px, env(safe-area-inset-bottom)); font-size: 17px; }
+footer a { color: inherit; padding: 8px 0; display: inline-block; }
+footer nav { display: flex; gap: 28px; }
+
+@media (max-width: 860px) {
+  body { font-size: 18px; }
+  .probe { padding-block: 72px 84px; }
+  .probe .breite, .sammlung .breite, .regler, .idee, .idee:nth-of-type(even), .tag .breite { grid-template-columns: minmax(0, 1fr); }
+  .probe svg#brett { order: 2; }
+  .sammlung { padding-bottom: 90px; }
+  .sammlung .breite { gap: 36px; }
+  .sammlung .text { order: 1; } .sammlung .ipad { order: 2; }
+  .sammlung .zwei { margin-top: 0; order: 4; } .sammlung .zwei + .text { margin-top: 50px; order: 3; }
+  .idee:nth-of-type(even) img { order: 0; }
+  .ideen, .ruhe { padding-block: 90px; }
+  .tag .breite { padding-block: 72px; } .tag img { justify-self: start; }
+  .ruhe dl { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .holen .breite { grid-template-columns: minmax(0, 1fr); } .holen img { width: 120px; border-radius: 27px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #brett g, #brett polygon { transition: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="form" viewBox="0 0 200 56" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M18 4H182L196 28L182 52H18L4 28Z"/></symbol></svg>
+
+<header class="held"><div class="breite">
+  <h1>Annelies Atelier</h1>
+  <p>Ein Knobelspiel aus Stein und Gold. Bring gleiche Farben zusammen, mach sie zu Gold und fülle Stufe für Stufe deine Schmucksammlung.</p>
+  <div class="tun"><a class="knopf" href="../annelies-atelier/"><svg aria-hidden="true"><use href="#form"/></svg>Jetzt spielen</a><a href="#holen">Aufs iPad holen</a></div>
+  <p class="leise">Kostenlos, ohne Werbung und ohne Anmeldung.</p>
+</div></header>
+
+<main>
+<section class="probe"><div class="breite">
+  <div>
+    <h2>Zwei Züge, und es glänzt</h2>
+    <p id="sag" aria-live="polite">Links liegt ein Stapel: oben grüne Steine, darunter rote mit Goldrand. Alle Steine mit Goldrand müssen weg. Leg den grünen Stapel daneben.</p>
+    <button class="knopf" id="zug"><svg aria-hidden="true"><use href="#form"/></svg><b style="font-weight:500" id="zugT">Grünen Stapel legen</b></button>
+  </div>
+  <svg id="brett" viewBox="0 0 560 470" role="img" aria-label="Spielfeld mit drei Feldern, darunter der Vorrat"></svg>
+</div></section>
+
+<section class="sammlung"><div class="breite">
+  <div class="ipad"><img src="bilder/sammlung-nacht.webp" width="1100" height="1575" alt="Startseite des Spiels: Eine Goldschmiedin mit Laterne steht auf einem hohen Turm mit Treppen. Auf den Stufen darunter liegen Schmuckstücke." loading="lazy"></div>
+  <div class="text">
+    <h2>Jedes Level ein Schmuckstück</h2>
+    <p>Für jedes geschaffte Level wächst deine Sammlung: Ringe, Ohrhänger, Ketten, Armreife. Die Goldschmiedin trägt ihre Laterne eine Stufe höher, und oben wartet schon die nächste.</p>
+    <p>Tippe auf einen Turm, und sie läuft hin. So kannst du jedes Stück noch einmal ansehen und deinen Rekord verbessern.</p>
+  </div>
+  <div class="ipad zwei"><img src="bilder/spiel-abend.webp" width="1100" height="1575" alt="Ein laufendes Level in der Abenddämmerung: farbige Sechseckstapel auf dem Feld, einige mit Schneehaube, darunter drei Stapel zum Legen." loading="lazy"></div>
+  <div class="text">
+    <h2>Zum Abschalten, aber knifflig</h2>
+    <p>Du ziehst Stapel auf freie Felder. Gleiche Farben wandern zusammen, ab zehn werden sie zu Gold. Darunter kommt die nächste Farbe hervor, und mit etwas Planung löst ein Zug gleich den nächsten aus.</p>
+    <p>Verklickt? Du kannst Züge zurücknehmen und dir Tipps holen.</p>
+  </div>
+</div></section>
+
+<section aria-labelledby="uhrT">
+  <div class="uhr" id="uhr">
+    <img src="bilder/held-abend.webp" width="2000" height="1250" alt="Die Turmstadt in violetter Dämmerung" loading="lazy">
+    <img class="nacht" src="bilder/held-nacht.webp" width="2000" height="1250" alt="Dieselbe Stadt bei Nacht, mit Mond und beleuchteten Fenstern" loading="lazy">
+  </div>
+  <div class="breite regler">
+    <div><h2 id="uhrT">Der Himmel kennt die Uhrzeit</h2>
+    <p>Tagsüber liegt die Stadt in der Dämmerung, abends wird es Nacht. Auch diese Seite richtet sich danach.</p></div>
+    <label><span><b style="font-weight:400">Nacht</b><b style="font-weight:400">Dämmerung</b></span><input type="range" id="zeit" min="0" max="100" value="50" aria-label="Zwischen Nacht und Dämmerung wechseln"></label>
+  </div>
+</section>
+
+<section class="ideen"><div class="breite">
+  <h2>Immer wieder eine neue Idee</h2>
+  <p>Je höher du kommst, desto mehr hat sich das Atelier einfallen lassen. Alles Neue wird vor dem ersten Level kurz erklärt.</p>
+  <article class="idee"><img src="bilder/nebel.webp" width="900" height="564" alt="Vier graue Stapel im Nebel mit Fragezeichen zwischen farbigen Stapeln" loading="lazy"><div><h3>Nebelfelder</h3><p>Welche Farben im Nebel stecken, siehst du erst, wenn direkt daneben ein Stapel zu Gold wird.</p></div></article>
+  <article class="idee"><img src="bilder/ofen.webp" width="900" height="564" alt="Ein glühendes Ofenfeld am unteren Rand des Spielfelds" loading="lazy"><div><h3>Schmelzofen</h3><p>Das glühende Feld schmilzt nach jedem Zug den obersten Stein. Gut für alles, was stört. Schlecht für gute Stapel.</p></div></article>
+  <article class="idee"><img src="bilder/guss.webp" width="900" height="564" alt="Zwei goldene Sockel, auf dem rechten wartet ein fertiger grüner Stapel" loading="lazy"><div><h3>Doppelguss</h3><p>Zwei goldene Sockel gehören zusammen. Der erste fertige Stapel wartet auf den zweiten, dann werden beide im selben Zug zu Gold.</p></div></article>
+</div></section>
+
+<section class="tag"><div class="breite">
+  <div><h2>Jeden Tag ein neuer Stein</h2>
+  <p>Die Tagesaufgabe hat jeden Tag ein eigenes Muster. Wer sie schafft, bekommt einen Tagesstein, sonntags einen besonders bunten.</p>
+  <p>Lässt du einen Tag aus, geht nichts verloren.</p></div>
+  <img src="bilder/tag.webp" width="900" height="780" alt="Fenster der Tagesaufgabe mit den gesammelten Tagessteinen der Woche" loading="lazy">
+</div></section>
+
+<section class="ruhe"><div class="breite">
+  <h2>Was es hier nicht gibt</h2>
+  <dl>
+    <div><dt>Keine Werbung</dt><dd>Nichts unterbricht dich, und es gibt nichts zu kaufen.</dd></div>
+    <div><dt>Kein Zeitdruck</dt><dd>Keine Uhr läuft mit. Ein angefangenes Level wartet, bis du weiterspielst.</dd></div>
+    <div><dt>Kein Konto</dt><dd>Dein Fortschritt bleibt auf deinem Gerät. Mit einem Code nimmst du ihn auf ein anderes mit.</dd></div>
+    <div><dt>Kein Netz nötig</dt><dd>Einmal geladen, läuft das Spiel auch ohne Internet.</dd></div>
+    <div><dt>Kein Rätselraten bei Farben</dt><dd>Auf Wunsch tragen die Steine Zeichen, damit sie leichter zu unterscheiden sind.</dd></div>
+    <div><dt>Kein Muss bei Ton und Schnee</dt><dd>Töne, Hintergrundstimmung und Schneefall schaltest du einzeln ein und aus.</dd></div>
+  </dl>
+</div></section>
+
+<section class="holen" id="holen"><div class="breite">
+  <img src="bilder/symbol-180.png" width="180" height="180" alt="Symbol des Spiels: ein goldener Stapel mit den Buchstaben AR vor dem Mond">
+  <div>
+    <h2>So kommt es aufs iPad</h2>
+    <ol>
+      <li>Öffne das Spiel in Safari.</li>
+      <li>Tippe auf das Teilen-Symbol und wähle „Zum Home-Bildschirm“.</li>
+      <li>Bestätige mit „Hinzufügen“. Danach startet das Spiel über sein eigenes Symbol.</li>
+    </ol>
+    <a class="knopf" href="../annelies-atelier/"><svg aria-hidden="true"><use href="#form"/></svg>Spiel öffnen</a>
+    <p class="leise" style="margin-top:22px">Es läuft auch auf dem iPhone und im Browser am Computer.</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="breite leise"><p style="padding:8px 0">Annelies Atelier</p><nav aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav></div></footer>
+
+<script>
+(function () {
+  // Regler: links Nacht, rechts Dämmerung
+  var zeit = document.getElementById('zeit'), uhr = document.getElementById('uhr');
+  zeit.addEventListener('input', function () { uhr.style.setProperty('--t', zeit.value + '%'); });
+
+  // Kleine Kostprobe mit den echten Regeln: gleiche Farben wandern zum Stapel mit weniger Farben, bei Gleichstand zum gerade gelegten.
+  var NS = 'http://www.w3.org/2000/svg', brett = document.getElementById('brett'), sag = document.getElementById('sag'), knopf = document.getElementById('zug'), knopfT = document.getElementById('zugT');
+  var R = 76, K = .84, D = 11, ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var GRUEN = ['#8fab3f', '#6d842b', '#a9c257', '#35420f'], ROT = ['#cf5a4a', '#a5402f', '#e27a69', '#561c14'], GOLD = ['#d3aa55', '#a87d36', '#f3dc9c', '#5f4114'];
+  var FELD = [[150, 150], [280, 215], [410, 150]], VORRAT = [[200, 400], [370, 400]];
+  var lauf = 0, stufe = 0, A, B, X;
+  function ecken(r, dy) { var o = []; for (var i = 0; i < 6; i++) o.push((r * Math.cos(i * Math.PI / 3)).toFixed(1) + ',' + (r * K * Math.sin(i * Math.PI / 3) + dy).toFixed(1)); return o.join(' '); }
+  function teil(g, r, dy, w) { var p = document.createElementNS(NS, 'polygon'); p.setAttribute('points', ecken(r, dy)); p.setAttribute('stroke-width', w); p.setAttribute('stroke-linejoin', 'round'); g.appendChild(p); return p; }
+  function farbe(s, f) { // dunkle Unterkante, Seite (bei Pflichtsteinen mit Goldband), obere Fläche, Glanz
+    var p = s.g.children, a = [[f[3], f[3]], s.rand ? [GOLD[0], GOLD[0]] : [f[1], f[1]], [f[1], f[1]], [f[0], s.rand ? GOLD[0] : f[2]], [f[2], f[2]]];
+    a.forEach(function (c, i) { p[i].style.fill = c[0]; p[i].style.stroke = c[1]; }); p[4].style.opacity = .35;
+  }
+  function stein(f, rand) { var g = document.createElementNS(NS, 'g'), s = { g: g, rand: rand }; teil(g, R - 6, D, 12); teil(g, R - 6, D - 3, 12); teil(g, R - 6, D - 6, 12); teil(g, R - 6, 0, rand ? 5 : 2.5); teil(g, R - 24, 0, 10); s.t = document.createElementNS(NS, 'text'); s.t.setAttribute('y', 11); g.appendChild(s.t); farbe(s, f); brett.appendChild(g); return s; }
+  function setz(s, ort, i, vor) { if (vor) brett.appendChild(s.g); s.g.getBoundingClientRect(); s.g.style.transform = 'translate(' + ort[0] + 'px,' + (ort[1] - i * D) + 'px)'; }
+  function stapel(ort, liste) { return liste.map(function (z, i) { var s = stein(z[0], z[1]); s.t.textContent = z[2]; s.g.style.transition = 'none'; setz(s, ort, i); s.g.getBoundingClientRect(); s.g.style.transition = ''; return s; }); }
+  function mal(n, f, rand) { var o = []; for (var i = 1; i <= n; i++) o.push([f, rand, i]); return o; }
+  function warte(ms) { return new Promise(function (r) { setTimeout(r, ruhig ? 0 : ms); }); }
+  function neu() {
+    lauf++; brett.textContent = '';
+    FELD.forEach(function (o) { var g = document.createElementNS(NS, 'g'), p = teil(g, R - 4, D, 8); p.style.fill = 'rgba(0,0,0,.34)'; p.style.stroke = 'var(--kante)'; p.setAttribute('stroke-width', 2); g.style.transform = 'translate(' + o[0] + 'px,' + o[1] + 'px)'; brett.appendChild(g); });
+    A = stapel(FELD[0], mal(3, ROT, 1).concat(mal(6, GRUEN)));
+    B = stapel(VORRAT[0], mal(4, GRUEN)); X = stapel(VORRAT[1], mal(7, ROT)); stufe = 0;
+  }
+  async function ziehe(st, quelle, n) { // st auf das mittlere Feld legen, n Steine aus quelle nachholen, dann alles zu Gold
+    var ich = lauf, i, s;
+    st.forEach(function (s, i) { setz(s, FELD[1], i, true); }); await warte(560); if (ich !== lauf) return false;
+    for (i = 0; i < n; i++) { s = quelle.pop(); st.push(s); s.t.textContent = st.length; setz(s, FELD[1], st.length - 1, true); await warte(110); if (ich !== lauf) return false; }
+    await warte(420); if (ich !== lauf) return false;
+    for (i = st.length - 1; i >= 0; i--) { st[i].rand = 0; farbe(st[i], GOLD); await warte(45); }
+    await warte(750); if (ich !== lauf) return false;
+    st.forEach(function (s) { s.g.style.opacity = 0; }); await warte(500);
+    st.forEach(function (s) { s.g.remove(); }); return ich === lauf;
+  }
+  knopf.addEventListener('click', async function () {
+    if (knopf.getAttribute('aria-disabled') === 'true') return;
+    if (stufe === 2) { neu(); sag.textContent = 'Alle Steine mit Goldrand müssen weg. Leg zuerst den grünen Stapel daneben.'; knopfT.textContent = 'Grünen Stapel legen'; return; }
+    knopf.setAttribute('aria-disabled', 'true'); knopf.style.opacity = .45;
+    if (stufe === 0) {
+      if (await ziehe(B, A, 6)) { stufe = 1; sag.textContent = 'Vier und sechs sind zehn, und zehn gleiche werden zu Gold. Jetzt liegen die roten frei. Drei sind da, sieben hast du noch.'; knopfT.textContent = 'Roten Stapel legen'; }
+    } else if (await ziehe(X, A, 3)) { stufe = 2; sag.textContent = 'Kein Goldrand mehr da, das Feld ist leer. Im Spiel wäre das Level jetzt geschafft und ein neues Schmuckstück in deiner Sammlung.'; knopfT.textContent = 'Noch einmal'; }
+    knopf.removeAttribute('aria-disabled'); knopf.style.opacity = '';
+  });
+  neu();
+})();
+</script>
+</body>
+</html>
