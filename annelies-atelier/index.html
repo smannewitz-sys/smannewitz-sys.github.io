@@ -879,6 +879,9 @@ h2:focus {
   height: 62px;
 }
 /* Snoopy */
+body:not(.party) .hut {
+  display: none;
+}
 #dog {
   cursor: pointer;
 }
@@ -1157,7 +1160,7 @@ h2:focus {
   <label id="snwL"><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 22</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 23</span></div>
   <div class="links"><button class="quiet reset" id="move">Fortschritt mitnehmen</button><button class="quiet reset" id="reset">Fortschritt zurücksetzen</button></div>
 </dialog>
 <dialog id="carry">
@@ -1176,7 +1179,7 @@ h2:focus {
 <dialog id="auf"><svg id="aufA" viewBox="-22 -64 44 46" aria-hidden="true"></svg><h2 id="aufT" tabindex="-1" autofocus></h2><p id="aufP"></p><p id="aufW"></p><p class="quiet">Ein Zusatzziel. Das Level schaffst du auch ohne.</p><div class="row"><button class="main-btn" data-close>Gern!</button></div></dialog>
 <dialog id="vit"><h2 tabindex="-1" autofocus>Deine Vitrine</h2><p id="vitN" class="quiet"></p><div id="vitB"></div><div class="row"><button class="main-btn" data-close>Zurück zum Turm</button></div></dialog>
 <dialog id="piece"><svg class="piece" id="pieceA" viewBox="0 0 100 100" aria-hidden="true"></svg><h2 id="pieceT"></h2><p id="pieceP"></p><div class="row"><button class="main-btn" data-close>Schließen</button><button class="pill" id="pieceWear">Tragen</button><button class="quiet" id="pieceGo">Noch einmal spielen</button></div></dialog>
-<dialog id="lose"><svg id="loseA" viewBox="-52 -106 104 110" aria-hidden="true"></svg><h2 id="loseT"></h2><p id="loseP"></p><div class="row"><button class="main-btn" id="loseUndo">Zug zurück</button><button class="quiet" id="loseNew">Neuer Versuch</button><button class="quiet" id="loseMap">Sammlung</button></div></dialog>
+<dialog id="lose"><svg id="loseA" viewBox="-54 -128 114 132" aria-hidden="true"></svg><h2 id="loseT"></h2><p id="loseP"></p><div class="row"><button class="main-btn" id="loseUndo">Zug zurück</button><button class="quiet" id="loseNew">Neuer Versuch</button><button class="quiet" id="loseMap">Sammlung</button></div></dialog>
 <script>
 // Spielregeln ohne Darstellung. Läuft im Browser und in Node (Levelprüfung).
 const CORE = (() => {
@@ -3061,6 +3064,7 @@ const FEST = (() => {
       on: [12, 31],
       title: 'Heute ist Silvester.',
       name: 'Feuerwerksbrosche',
+      fire: true,
       art: () =>
         ray(14, 31, 0, 6, 4) +
         ray(14, 40, 0.5, 6, 3) +
@@ -3070,30 +3074,37 @@ const FEST = (() => {
     },
     januar: {
       on: [1, 5],
-      title: 'Heute ist ein besonderer Tag.',
-      name: 'Winterstern',
+      title: 'Heute hat jemand Geburtstag, den du sehr gut kennst.',
+      name: 'Goldenes Geschenk',
       candles: true,
+      party: true,
       art: () =>
-        ring(1, 0, 6, (x, y, i) => {
-          const g = `<g transform="rotate(${i * 60} 50 50)">${gold('M50 50V12M50 30L40 21M50 30L60 21', 4.5)}</g>`;
-          return g;
-        }) +
-        ring(41, 0, 6, (x, y) => SCHMUCK.gem(x, y, 5.5, 2)) +
-        ring(24, 0.5, 6, (x, y) => SCHMUCK.gem(x, y, 4, 5)) +
-        SCHMUCK.gem(50, 50, 13, 2),
+        '<rect x="16" y="46" width="68" height="44" rx="6" fill="url(#au)"/><rect x="11" y="33" width="78" height="17" rx="6" fill="url(#au)" stroke="#94692a" stroke-width="1.5"/>' +
+        '<path d="M44 33H56V90H44Z" fill="#4365cd"/><path d="M44 33H48V90H44Z" fill="#7f98e2"/>' +
+        '<path d="M50 32Q26 34 24 20Q26 8 38 13Q48 19 50 32Q52 19 62 13Q74 8 76 20Q74 34 50 32Z" fill="none" stroke="#4365cd" stroke-width="7" stroke-linejoin="round"/>' +
+        SCHMUCK.gem(50, 32, 9, 5) +
+        SCHMUCK.gem(30, 69, 6.5, 1) +
+        SCHMUCK.gem(70, 69, 6.5, 1),
     },
     oktober: {
       on: [10, 16],
-      title: 'Heute ist ein besonderer Tag.',
-      name: 'Goldenes Herbstblatt',
+      title: 'Alles Gute zum Geburtstag, Annelie!',
+      name: 'Goldene Geburtstagstorte',
       candles: true,
+      party: true,
+      fire: true,
       art: () =>
-        '<path d="M50 8Q57 20 55 30Q68 20 80 22Q76 32 70 39Q84 38 93 47Q82 55 71 56Q76 63 76 72Q62 72 53 65L51 78H49L47 65Q38 72 24 72Q24 63 29 56Q18 55 7 47Q16 38 30 39Q24 32 20 22Q32 20 45 30Q43 20 50 8Z" fill="url(#au)" stroke="url(#au)" stroke-width="3" stroke-linejoin="round"/>' +
-        '<path d="M50 20V70M50 60L72 45M50 60L28 45M50 42L66 30M50 42L34 30" fill="none" stroke="#7a5320" stroke-width="2" stroke-linecap="round"/>' +
-        gold('M50 72Q51 86 60 93', 5) +
-        SCHMUCK.gem(50, 50, 10, 0) +
-        SCHMUCK.gem(76, 47, 5, 4) +
-        SCHMUCK.gem(24, 47, 5, 4),
+        [30, 50, 70]
+          .map(
+            x =>
+              `<path d="M${x} 16V32" stroke="#efe3cd" stroke-width="6" stroke-linecap="round"/><path d="M${x} 1Q${x + 6} 9 ${x} 14Q${x - 6} 9 ${x} 1Z" fill="#ffd27a"/>`,
+          )
+          .join('') +
+        '<rect x="22" y="31" width="56" height="28" rx="6" fill="url(#au)"/><rect x="10" y="56" width="80" height="32" rx="7" fill="url(#au)"/>' +
+        '<path d="M22 37Q29 48 36 39Q43 50 50 39Q57 50 64 39Q71 48 78 37V35Q78 31 72 31H28Q22 31 22 35Z" fill="#e6dbc9"/>' +
+        '<path d="M10 63Q18 74 26 65Q34 76 42 65Q50 76 58 65Q66 76 74 65Q82 74 90 63V62Q90 56 83 56H17Q10 56 10 62Z" fill="#cf5a4a"/>' +
+        gold('M6 91H94', 5) +
+        [0, 2, 3, 4].map((c, i) => SCHMUCK.gem(20 + i * 20, 80, 5, c)).join(''),
     },
   };
   // Der laufende besondere Tag oder null
@@ -4385,7 +4396,8 @@ const HUND = (() => {
           : `M0 ${y}V${y + 2}M-4.6 ${y + 1.6}Q-2.5 ${y + 4.4} 0 ${y + 2}Q2.5 ${y + 4.4} 4.6 ${y + 1.6}`,
         '#5b4338',
         1.1,
-      )
+      ) +
+      `<g class="hut"><path d="M-10 -19Q0 -24 10 -19L1.5 -43Q0 -45 -1.5 -43Z" fill="#9a72cf" stroke="#9a72cf" stroke-width="2" stroke-linejoin="round"/><path d="M-7.5 -26L7 -29M-4.5 -34.5L4 -36.5" stroke="#f0d692" stroke-width="2.6" stroke-linecap="round"/><circle cy="-45" r="4" fill="#f0d692"/></g>`
     );
   }
   const paw = (x, y, s = 1) =>
@@ -4671,6 +4683,7 @@ function drawFest() {
   const f = FEST.now(),
     el = $('#fest');
   el.hidden = !f;
+  document.body.classList.toggle('party', !!(f && f.party)); // Snoopy trägt an Geburtstagen einen Hut
   if (!f) return;
   const newYear = f.id === 'silvester' && new Date().getMonth() === 0;
   el.textContent =
@@ -4755,7 +4768,7 @@ function rocket() {
 }
 const partying = () => {
   const f = FEST.now();
-  return f && f.id === 'silvester';
+  return f && f.fire;
 };
 (function party() {
   setTimeout(
