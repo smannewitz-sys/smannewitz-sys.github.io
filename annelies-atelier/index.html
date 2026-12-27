@@ -818,8 +818,175 @@ input {
 h2:focus {
   outline: 0;
 }
+/* Besondere Tage */
+#map header {
+  flex-wrap: wrap;
+}
+#fest {
+  flex-basis: 100%;
+  padding: 0 20px;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 17px;
+  color: var(--gold-hi);
+}
+#rockets {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#rockets i {
+  position: absolute;
+}
+#rockets .tail {
+  width: 3px;
+  height: 46px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: linear-gradient(#ffe9b0, transparent);
+}
+#rockets .spark {
+  width: 11px;
+  height: 3.4px;
+  margin: -1.7px -5.5px;
+  border-radius: 2px;
+  background: var(--c);
+}
+#rockets .flash {
+  width: 260px;
+  height: 260px;
+  margin: -130px;
+  background: radial-gradient(closest-side, var(--c), transparent);
+}
+#cheer .extra p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 28em;
+  text-align: center;
+  text-wrap: balance;
+  font-weight: 600;
+  color: var(--gold-hi);
+}
+#cheer .extra:empty {
+  display: none;
+}
+#cheer .extra svg {
+  flex: none;
+  width: 62px;
+  height: 62px;
+}
+/* Snoopy */
+#dog {
+  cursor: pointer;
+}
+#loseA {
+  display: block;
+  width: 132px;
+  height: 140px;
+  margin: 0 auto 10px;
+}
+/* Kundenauftrag */
+#aufA {
+  display: block;
+  width: 150px;
+  height: 157px;
+  margin: 0 auto 12px;
+}
+#aufW {
+  font-weight: 600;
+  color: var(--gold-hi);
+}
+@media (max-height: 600px) {
+  #loseA,
+  #aufA {
+    display: none;
+  }
+}
+/* Vitrine */
+#vit {
+  width: min(720px, 94vw);
+}
+#vit h3 {
+  margin: 20px 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--gold-hi);
+}
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.shelf button {
+  position: relative;
+  padding: 10px 8px 6px;
+  border-radius: 16px;
+  background: radial-gradient(90% 70% at 50% 34%, #463b30, #1c1917 85%);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 118px;
+}
+.shelf button:hover {
+  background: radial-gradient(90% 70% at 50% 34%, #5a4a39, #1f1b18 85%);
+}
+.shelf button[aria-label$='wird getragen'] {
+  outline: 2px solid var(--gold);
+}
+.shelf svg {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 5px 3px rgba(0, 0, 0, 0.5));
+}
+.shelf span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #b9ab93;
+}
+.shelf .bow {
+  width: 21px;
+  filter: none;
+}
+.shelf .tw::after {
+  content: '';
+  position: absolute;
+  left: 56%;
+  top: 14%;
+  width: 26px;
+  height: 26px;
+  background: #fff8e0;
+  clip-path: polygon(50% 0, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0 50%, 44% 44%);
+  opacity: 0;
+  animation: twinkle 5s linear var(--d) infinite;
+}
+@keyframes twinkle {
+  0%,
+  78%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0);
+  }
+  88% {
+    opacity: 1;
+    transform: scale(1) rotate(35deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shelf .tw::after {
+    animation: none;
+  }
+}
 /* schmale Fenster und Telefone */
 @media (max-width: 559px) {
+  #fest {
+    font-size: 15px;
+    line-height: 1.35;
+  }
   #goals {
     font-size: 17px;
     flex-wrap: nowrap;
@@ -945,9 +1112,9 @@ h2:focus {
 <canvas id="sky" aria-hidden="true"></canvas>
 <div id="lights" aria-hidden="true"></div>
 <main id="map" class="view">
-  <header><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="180 226 634 572" xmlns:c2pa="http://c2pa.org/manifest"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="220" y1="230" x2="800" y2="780"><stop offset="0" stop-color="#e8cd8c"/><stop offset="1" stop-color="#bd9142"/></linearGradient><clipPath id="k"><rect x="0" y="236" width="1024" height="552"/></clipPath></defs><g fill="none" stroke="url(#g)" stroke-width="50" clip-path="url(#k)"><path d="M190 830L526 215"/><path d="M510 200V830"/><path d="M326 581H640"/><path d="M510 261H638a160 160 0 0 1 0 320"/><path d="M612 575L826 860"/></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1Mjk5NzViNi1iYjJlLTQ5NjgtYWFiYi03MTdiMzgzN2I4NjYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaL2og8E38adl/UWqRroBm/wAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1OGNlOGQyYS1iOWRiLTRkNjQtOTJiMS1hY2QxNzg0ZGRkMzZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoTxQYyvCAmA5nktwhSAP5bAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggJSV5wlVpaKd9nHNAkEPJIN08cXaxVn7Z6iSCdTOBKM2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDAR55I4JnF+/EDHUVmJzAYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIH6EA80Hl/PprU6sOUfMUD5x1QLjvD/CoHSUhi7xFZLaZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQJwZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjUyOTk3NWI2LWJiMmUtNDk2OC1hYWJiLTcxN2IzODM3Yjg2Ni9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjc2ODA0MjQ2LTQ0OWItNGZhZS04MmU3LWVjZGQ1NzEwMzQ5MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAlJXnCVWlop32cc0CQQ8kg3TxxdrFWftnqJIJ1M4EozaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggUDJavE/cVDkkdCFRe2l77QJYE9c74whGcQ4nwK8nIoGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg2qPVCGrRkQ6Oq6wbVPIjn9tKrJvWL4i0cIK7XbgyM110Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHQZeh/pESKiA0ItO5DKNftSi8Vihs4/MDZea3eKNwiw4S57VetFUzRghg9ZFGljpRYgrES4yD2QBoeUuDIKY9w=</c2pa:manifest></metadata></svg></span><h1>Annelies Atelier</h1></header>
+  <header><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="180 226 634 572" xmlns:c2pa="http://c2pa.org/manifest"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="220" y1="230" x2="800" y2="780"><stop offset="0" stop-color="#e8cd8c"/><stop offset="1" stop-color="#bd9142"/></linearGradient><clipPath id="k"><rect x="0" y="236" width="1024" height="552"/></clipPath></defs><g fill="none" stroke="url(#g)" stroke-width="50" clip-path="url(#k)"><path d="M190 830L526 215"/><path d="M510 200V830"/><path d="M326 581H640"/><path d="M510 261H638a160 160 0 0 1 0 320"/><path d="M612 575L826 860"/></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1Mjk5NzViNi1iYjJlLTQ5NjgtYWFiYi03MTdiMzgzN2I4NjYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaL2og8E38adl/UWqRroBm/wAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1OGNlOGQyYS1iOWRiLTRkNjQtOTJiMS1hY2QxNzg0ZGRkMzZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoTxQYyvCAmA5nktwhSAP5bAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggJSV5wlVpaKd9nHNAkEPJIN08cXaxVn7Z6iSCdTOBKM2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDAR55I4JnF+/EDHUVmJzAYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIH6EA80Hl/PprU6sOUfMUD5x1QLjvD/CoHSUhi7xFZLaZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQJwZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjUyOTk3NWI2LWJiMmUtNDk2OC1hYWJiLTcxN2IzODM3Yjg2Ni9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjc2ODA0MjQ2LTQ0OWItNGZhZS04MmU3LWVjZGQ1NzEwMzQ5MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAlJXnCVWlop32cc0CQQ8kg3TxxdrFWftnqJIJ1M4EozaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggUDJavE/cVDkkdCFRe2l77QJYE9c74whGcQ4nwK8nIoGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg2qPVCGrRkQ6Oq6wbVPIjn9tKrJvWL4i0cIK7XbgyM110Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHQZeh/pESKiA0ItO5DKNftSi8Vihs4/MDZea3eKNwiw4S57VetFUzRghg9ZFGljpRYgrES4yD2QBoeUuDIKY9w=</c2pa:manifest></metadata></svg></span><h1>Annelies Atelier</h1><p id="fest" role="status" hidden></p></header>
   <div id="stair"><svg id="comb" role="group" aria-label="Deine Sammlung"><defs id="parts"></defs><g id="steps"></g><g id="hero" aria-hidden="true"></g></svg><div id="glows" aria-hidden="true"></div></div>
-  <footer><button class="main-btn" id="go"></button><button id="dayGo" class="pill"></button><button class="quiet" data-open="help">Spielregeln und Einstellungen</button></footer>
+  <footer><button class="main-btn" id="go"></button><button id="dayGo" class="pill"></button><button id="vitGo" class="pill">Vitrine</button><button class="quiet" data-open="help">Spielregeln und Einstellungen</button></footer>
 </main>
 <section id="game" class="view" hidden>
   <canvas id="b" aria-hidden="true"></canvas>
@@ -968,6 +1135,10 @@ h2:focus {
     <li>Ab zehn gleichen Steinen wird der Stapel zu Gold. Liegt nichts mehr darunter, wird das Feld frei. Dein Vorrat wächst um zwei Stapel. Jeder weitere Goldstapel im selben Zug bringt drei.</li>
     <li>In der Sammlung: Tippe oben auf einen Turm, um das Level zu spielen. Tippst du unten auf den Turm, läuft die Goldschmiedin hin. Steht sie schon dort, zeigt sie dir das Schmuckstück.</li>
     <li>Jeden Tag gibt es eine Tagesaufgabe mit eigenem Muster. Lässt du einen Tag aus, geht nichts verloren.</li>
+    <li>Manchmal wartet auf einem Turm ein Kunde mit einem Wunsch. Das ist ein Zusatzziel, das Level schaffst du auch ohne. Erfüllte Aufträge bekommen in der Vitrine eine Schleife.</li>
+    <li>Snoopy begleitet die Goldschmiedin. Tippst du ihn an, freut er sich.</li>
+    <li>In der Vitrine liegen alle deine Schmuckstücke. Eins davon darf die Goldschmiedin tragen.</li>
+    <li>An besonderen Tagen bringt das erste geschaffte Level ein Schmuckstück, das es nur an diesem Tag gibt.</li>
     <li>Dein Rekord ist die kleinste Zahl an Stapeln, mit der du ein Level geschafft hast. Er steht am Turm.</li>
     <li>Für jeden Goldstapel gibt es Punkte. Mehrere im selben Zug zählen mehr.</li>
     <li>Der bunte Joker passt zu allem. Neben anderen Stapeln nimmt er die Farbe an, die am meisten bringt. Liegt er allein, wartet er.</li>
@@ -986,7 +1157,7 @@ h2:focus {
   <label id="snwL"><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 21</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 22</span></div>
   <div class="links"><button class="quiet reset" id="move">Fortschritt mitnehmen</button><button class="quiet reset" id="reset">Fortschritt zurücksetzen</button></div>
 </dialog>
 <dialog id="carry">
@@ -1002,8 +1173,10 @@ h2:focus {
 <dialog id="sure"><h2>Alles zurücksetzen?</h2><p id="sureP"></p><div class="row"><button class="main-btn" id="sureNo" autofocus>Behalten</button><button class="warn" id="sureYes">Ja, alles löschen</button></div></dialog>
 <dialog id="daily"><h2 tabindex="-1" autofocus>Tagesaufgabe</h2><p id="dayP"></p><ul id="week"></ul><p id="dayN" class="quiet"></p><div class="row"><button class="main-btn" id="dayPlay"></button><button class="quiet" data-close>Schließen</button></div></dialog>
 <dialog id="new"><p class="quiet neu">Neu in deinem Atelier</p><svg id="newA" viewBox="0 0 200 96" aria-hidden="true"></svg><h2 id="newT"></h2><p id="newP"></p><div class="row"><button class="main-btn" data-close>Los geht’s</button></div></dialog>
-<dialog id="piece"><svg class="piece" id="pieceA" viewBox="0 0 100 100" aria-hidden="true"></svg><h2 id="pieceT"></h2><p id="pieceP"></p><div class="row"><button class="main-btn" data-close>Zurück zur Sammlung</button><button class="quiet" id="pieceGo">Noch einmal spielen</button></div></dialog>
-<dialog id="lose"><h2 id="loseT"></h2><p id="loseP"></p><div class="row"><button class="main-btn" id="loseUndo">Zug zurück</button><button class="quiet" id="loseNew">Neuer Versuch</button><button class="quiet" id="loseMap">Sammlung</button></div></dialog>
+<dialog id="auf"><svg id="aufA" viewBox="-22 -64 44 46" aria-hidden="true"></svg><h2 id="aufT" tabindex="-1" autofocus></h2><p id="aufP"></p><p id="aufW"></p><p class="quiet">Ein Zusatzziel. Das Level schaffst du auch ohne.</p><div class="row"><button class="main-btn" data-close>Gern!</button></div></dialog>
+<dialog id="vit"><h2 tabindex="-1" autofocus>Deine Vitrine</h2><p id="vitN" class="quiet"></p><div id="vitB"></div><div class="row"><button class="main-btn" data-close>Zurück zum Turm</button></div></dialog>
+<dialog id="piece"><svg class="piece" id="pieceA" viewBox="0 0 100 100" aria-hidden="true"></svg><h2 id="pieceT"></h2><p id="pieceP"></p><div class="row"><button class="main-btn" data-close>Schließen</button><button class="pill" id="pieceWear">Tragen</button><button class="quiet" id="pieceGo">Noch einmal spielen</button></div></dialog>
+<dialog id="lose"><svg id="loseA" viewBox="-52 -106 104 110" aria-hidden="true"></svg><h2 id="loseT"></h2><p id="loseP"></p><div class="row"><button class="main-btn" id="loseUndo">Zug zurück</button><button class="quiet" id="loseNew">Neuer Versuch</button><button class="quiet" id="loseMap">Sammlung</button></div></dialog>
 <script>
 // Spielregeln ohne Darstellung. Läuft im Browser und in Node (Levelprüfung).
 const CORE = (() => {
@@ -1967,6 +2140,15 @@ const ENDLOS = (LEVELS, VORRAT, CORE, NEU) => {
       a = NEU[s.set];
     return cache.get(key) || keep(key, dress(unpack(a[s.i % a.length]), n * 7919));
   }
+  // Woher Level n stammt: Name der Liste und Platz darin
+  function origin(n, ab = Infinity) {
+    if (n > ab) {
+      const s = slot(n - ab - 1);
+      if (s.set) return [s.set, s.i % NEU[s.set].length];
+      n = ab + 1 + s.old;
+    }
+    return n <= base ? ['level', n - 1] : ['vorrat', source(n)];
+  }
   function plain(n) {
     if (n <= base) return LEVELS[n - 1];
     if (cache.has(n)) return cache.get(n);
@@ -1994,7 +2176,7 @@ const ENDLOS = (LEVELS, VORRAT, CORE, NEU) => {
     cache.set(n, L);
     return L;
   }
-  return { level, slot, daily, source, unpack, MIX, PMIX, WELLE };
+  return { level, origin, slot, daily, source, unpack, MIX, PMIX, WELLE };
 };
 if (typeof module !== 'undefined') module.exports = ENDLOS;
 
@@ -2191,7 +2373,13 @@ const SCHMUCK = (() => {
       ? 'Krone mit allen Steinen'
       : `${w}${neu ? ' aus ' + m[1] : ''} mit ${NAME[a]}` + (b !== undefined ? ` und ${NAME[b]}` : '');
   };
-  return { art, name, gem, NAME };
+  // Für den Wunsch eines Kunden: einen Ring, eine Halskette, Ohrstecker
+  const wish = n => {
+    const w = name(n),
+      f = w.split(' ')[0];
+    return (/^(Ohr)/.test(f) ? '' : /(brosche|kette|Krone)$/.test(f) ? 'eine ' : f === 'Diadem' ? 'ein ' : 'einen ') + w;
+  };
+  return { art, name, gem, wish, kind: n => piece(n).l[0], NAME };
 })();
 if (typeof module !== 'undefined') module.exports = SCHMUCK;
 
@@ -2853,6 +3041,89 @@ const MUTMACHER = [
 
 </script>
 <script>
+// ---------- Besondere Tage: ein eigenes Schmuckstück für das erste geschaffte Level des Tages, dazu Feuerwerk oder Kerzen ----------
+// Ein besonderer Tag dauert bis vier Uhr morgens, damit Silvester nicht um Mitternacht endet.
+const FEST = (() => {
+  const ray = (r0, r1, k, n, w) =>
+      Array.from({ length: n }, (_, i) => {
+        const a = ((i + k) / n) * Math.PI * 2;
+        return `<path d="M${(50 + r0 * Math.sin(a)).toFixed(1)} ${(50 - r0 * Math.cos(a)).toFixed(1)}L${(50 + r1 * Math.sin(a)).toFixed(1)} ${(50 - r1 * Math.cos(a)).toFixed(1)}" stroke="url(#au)" stroke-width="${w}" stroke-linecap="round"/>`;
+      }).join(''),
+    ring = (r, k, n, f) =>
+      Array.from({ length: n }, (_, i) => {
+        const a = ((i + k) / n) * Math.PI * 2;
+        return f(+(50 + r * Math.sin(a)).toFixed(1), +(50 - r * Math.cos(a)).toFixed(1), i);
+      }).join(''),
+    gold = (d, w) =>
+      `<path d="${d}" fill="none" stroke="url(#au)" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const DAYS = {
+    silvester: {
+      on: [12, 31],
+      title: 'Heute ist Silvester.',
+      name: 'Feuerwerksbrosche',
+      art: () =>
+        ray(14, 31, 0, 6, 4) +
+        ray(14, 40, 0.5, 6, 3) +
+        ring(37, 0, 6, (x, y, i) => SCHMUCK.gem(x, y, 6.5, i)) +
+        ring(45, 0.5, 6, (x, y) => `<circle cx="${x}" cy="${y}" r="3.4" fill="url(#au)"/>`) +
+        SCHMUCK.gem(50, 50, 13, 5),
+    },
+    januar: {
+      on: [1, 5],
+      title: 'Heute ist ein besonderer Tag.',
+      name: 'Winterstern',
+      candles: true,
+      art: () =>
+        ring(1, 0, 6, (x, y, i) => {
+          const g = `<g transform="rotate(${i * 60} 50 50)">${gold('M50 50V12M50 30L40 21M50 30L60 21', 4.5)}</g>`;
+          return g;
+        }) +
+        ring(41, 0, 6, (x, y) => SCHMUCK.gem(x, y, 5.5, 2)) +
+        ring(24, 0.5, 6, (x, y) => SCHMUCK.gem(x, y, 4, 5)) +
+        SCHMUCK.gem(50, 50, 13, 2),
+    },
+    oktober: {
+      on: [10, 16],
+      title: 'Heute ist ein besonderer Tag.',
+      name: 'Goldenes Herbstblatt',
+      candles: true,
+      art: () =>
+        '<path d="M50 8Q57 20 55 30Q68 20 80 22Q76 32 70 39Q84 38 93 47Q82 55 71 56Q76 63 76 72Q62 72 53 65L51 78H49L47 65Q38 72 24 72Q24 63 29 56Q18 55 7 47Q16 38 30 39Q24 32 20 22Q32 20 45 30Q43 20 50 8Z" fill="url(#au)" stroke="url(#au)" stroke-width="3" stroke-linejoin="round"/>' +
+        '<path d="M50 20V70M50 60L72 45M50 60L28 45M50 42L66 30M50 42L34 30" fill="none" stroke="#7a5320" stroke-width="2" stroke-linecap="round"/>' +
+        gold('M50 72Q51 86 60 93', 5) +
+        SCHMUCK.gem(50, 50, 10, 0) +
+        SCHMUCK.gem(76, 47, 5, 4) +
+        SCHMUCK.gem(24, 47, 5, 4),
+    },
+  };
+  // Der laufende besondere Tag oder null
+  function now() {
+    const d = new Date(Date.now() - 4 * 36e5);
+    for (const id in DAYS)
+      if (DAYS[id].on[0] === d.getMonth() + 1 && DAYS[id].on[1] === d.getDate())
+        return { id, key: `${id}-${d.getFullYear()}`, year: d.getFullYear(), ...DAYS[id] };
+    return null;
+  }
+  // Ein gewonnenes Stück, zum Beispiel silvester-2026
+  const split = key => /^([a-z]+)-(\d{4})$/.exec(key) || [];
+  return {
+    now,
+    valid: key => !!DAYS[split(key)[1]],
+    art: key => DAYS[split(key)[1]].art(),
+    name: key => `${DAYS[split(key)[1]].name} ${split(key)[2]}`,
+    day: key => {
+      const [, id, y] = split(key),
+        [m, d] = DAYS[id].on;
+      return new Date(Date.UTC(+y, m - 1, d)).toLocaleDateString('de-DE', {
+        timeZone: 'UTC',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      });
+    },
+  };
+})();
+
 'use strict';
 const $ = s => document.querySelector(s),
   C = CORE;
@@ -2914,9 +3185,10 @@ const UNDOS = 3,
 // ---------- Spielstand ----------
 const KEY = 'annelies-atelier-2';
 // done: fertige Level mit Zahl der Stapel, game: das laufende Level, side: angefangene Wiederholungen und andere offene Level
+// auf: erfüllte Kundenaufträge je Level, fest: Schmuck von besonderen Tagen, wear: Stück, das die Goldschmiedin trägt
 // tag: geschaffte Tagesaufgaben mit Zahl der Stapel, day: angefangene Tagesaufgabe
 const GAME = 5; // Nummer der Levelfassung, bei geänderten Leveln erhöhen
-let save = { done: {}, sound: true, sym: false, game: null, side: {}, tag: {}, day: null };
+let save = { done: {}, sound: true, sym: false, game: null, side: {}, tag: {}, day: null, auf: {}, fest: {}, wear: null };
 try {
   save = Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}'));
 } catch (e) {}
@@ -2932,9 +3204,14 @@ const goodLevel = (g, n) =>
 function tidy(d) {
   const done = {},
     side = {},
-    tag = {};
+    tag = {},
+    auf = {},
+    fest = {};
   for (const k in d.done || {}) if (whole(+k, 1, 99999) && whole(d.done[k], 1)) done[k] = d.done[k];
   for (const k in d.tag || {}) if (whole(+k, DAY0, 2 * DAY0) && whole(d.tag[k], 1)) tag[k] = d.tag[k];
+  for (const k in d.auf || {}) if (done[k]) auf[k] = 1;
+  for (const k in d.fest || {}) if (FEST.valid(k)) fest[k] = 1;
+  const wear = done[d.wear] || fest[d.wear] ? String(d.wear) : null;
   for (const k in d.side || {}) if (goodLevel(d.side[k], +k)) side[k] = d.side[k];
   const game = goodLevel(d.game) && d.game.n < DAY0 ? d.game : null,
     day = goodLevel(d.day) && isDay(d.day.n) ? d.day : null;
@@ -2949,7 +3226,7 @@ function tidy(d) {
       : Math.max(25, ...[...Object.keys(done), ...Object.keys(side), game ? game.n : 0].map(Number)),
     seen = typeof d.seen === 'string' ? d.seen : '';
   for (const k of ['say', 'mut']) if (!Array.isArray(d[k])) d[k] = []; // Sprüche, die noch nicht dran waren
-  return Object.assign(d, { done, side, game, tag, day, ab, seen });
+  return Object.assign(d, { done, side, game, tag, day, ab, seen, auf, fest, wear });
 }
 tidy(save);
 let unsaved = false; // der Speicher des Geräts nimmt nichts an
@@ -3281,6 +3558,16 @@ const KLANG = (() => {
       sound('schritt', 0.55, 0.3, 0, pan);
       kal(0, 0.09, 0.03, pan);
     }),
+    // Feuerwerk in der Ferne: weicher Schlag, dann feines Glitzern
+    firework: on(pan => {
+      sound('holz', 0.5, human(0.16), 0, pan);
+      [8, 10, 12].forEach((k, q) => bell(k, 0.025, 0.12 + q * 0.09, pan));
+    }),
+    // Snoopy freut sich: zwei kurze, weiche Wuff
+    woof: on(() => {
+      sound('holz', 1.75, 0.4);
+      sound('holz', 1.5, 0.45, 0.17);
+    }),
     // Neuer Rekord: kurzer Glockenlauf nach oben
     record: on(() => [4, 7, 9, 12].forEach((n, k) => bell(n, 0.16, 0.75 + k * 0.11, (k - 1.5) * 0.2))),
     // Stapel abgelegt: Holz auf Filz, dazu ein Ton je Farbe
@@ -3358,6 +3645,213 @@ $('#dayGo').onclick = () => {
   openDialog($('#daily'));
 };
 document.addEventListener('visibilitychange', () => document.hidden || drawDay()); // nach Mitternacht gilt der neue Tag
+
+// Von gen_auftrag.js erzeugt
+const WUENSCHE = {"level":[[0,1,1,21],[1,2,1,13],[0,2,2,16],[0,1,1,18],[1,2,2,14],[1,3,3,11],[2,3,1,19],[0,1,2,11],[1,2,2,15],[3,3,2,18],[1,2,3,10],[0,2,2,19],[0,2,2,11],[0,2,3,12],[0,3,2,15],[0,2,3,14],[0,3,2,15],[0,3,2,17],[2,3,2,13],[4,3,2,12],[3,3,1,17],[0,2,1,13],[2,5,2,17],[0,2,2,12],[3,3,2,17],[0,3,2,14],[0,3,2,13],[2,3,1,16],[1,3,2,13],[1,3,2,14]],"vorrat":[[2,2,1,13],[0,2,1,13],[0,3,2,14],[4,2,1,21],[3,4,2,13],[2,2,2,14],[3,2,1,14],[2,3,2,14],[1,2,2,12],[1,2,2,13],[1,3,2,15],[0,2,2,16],[0,1,2,17],[3,2,1,19],[0,2,2,17],[0,3,2,14],[0,2,2,13],[0,2,2,12],[3,2,1,12],[0,2,2,12],[0,2,1,16],[0,2,1,18],[2,2,2,16],[0,2,2,19],[1,3,2,14],[0,2,2,16],[0,2,2,13],[1,3,2,16],[1,2,1,12],[0,2,3,17],[1,3,2,14],[0,1,2,13],[0,2,1,13],[2,3,2,11],[4,3,2,14],[1,2,1,12],[3,2,1,12],[0,2,2,15],[0,2,1,13],[2,3,1,18],[2,4,1,13],[1,3,2,20],[3,2,1,13],[1,2,2,11],[0,1,2,14],[0,2,2,13],[0,3,1,12],[1,4,2,23],[2,2,1,18],[2,2,2,13],[0,1,1,14],[3,3,1,15],[3,4,2,15],[0,2,2,14],[0,2,3,18],[0,2,2,19],[1,3,1,14],[0,3,3,13],[0,3,2,17],[0,2,2,16],[2,2,1,14],[3,4,2,14],[0,1,2,17],[2,2,2,12],[2,4,2,14],[2,3,2,14],[0,3,2,17],[0,2,3,12],[1,2,1,16],[0,2,1,13],[1,4,2,13],[2,3,2,13],[0,1,1,13],[0,2,2,14],[0,1,1,15],[2,3,1,21],[0,3,2,12],[1,3,2,13],[0,2,2,19],[1,2,2,23],[1,2,2,11],[0,2,1,13],[0,3,2,13],[0,2,2,14],[1,2,1,11],[0,2,1,12],[2,2,2,15],[0,2,1,13],[3,3,2,12],[1,3,2,14],[0,2,1,14],[2,2,1,14],[2,3,1,12],[0,4,2,14],[0,3,2,14],[2,2,2,19],[1,2,2,22],[1,2,1,17],[0,3,2,16],[0,2,2,13],[0,2,1,18],[0,3,2,15],[0,2,2,16],[0,2,2,17],[2,3,2,17],[0,3,2,13],[1,5,2,12],[0,2,2,17],[0,1,2,23],[1,2,2,12],[2,3,1,14],[0,2,2,11],[2,3,3,17],[0,2,2,14],[0,1,1,12],[1,2,2,16],[0,3,2,14],[0,2,2,12],[0,2,1,21],[0,3,3,13],[0,3,2,17],[0,1,1,16],[0,4,2,13],[0,2,1,19],[0,2,1,21],[0,3,2,17],[0,2,2,12],[2,2,2,14],[0,2,1,19],[0,2,2,13],[0,3,2,17],[0,3,2,19],[0,1,1,13],[0,2,1,19],[1,2,2,11],[1,2,1,19],[1,2,1,13],[0,3,2,15],[0,1,1,20],[0,2,1,16],[0,2,2,13],[0,2,1,15],[2,3,2,15],[1,2,1,13],[1,3,2,19],[2,2,1,12],[2,2,1,18],[2,4,1,18],[1,3,2,21],[1,2,1,19],[1,2,1,13],[2,2,1,12],[0,3,1,23],[3,3,2,21],[2,4,2,13],[0,3,2,14],[0,3,2,15],[0,2,2,16],[0,2,2,14],[0,3,2,12],[4,3,1,21],[0,3,2,16],[1,2,2,18],[2,3,1,15],[1,3,1,12],[0,2,2,18],[0,3,2,13],[3,4,2,13],[0,2,2,12],[0,2,3,19],[1,2,1,21],[1,3,1,19],[2,3,2,15],[2,3,2,12],[0,2,1,13],[1,2,1,19],[0,2,2,16],[2,3,1,21],[1,2,2,13],[2,3,2,14],[0,2,2,14],[0,2,1,21],[2,3,1,14],[0,3,3,14],[0,4,2,15],[5,3,2,13],[0,2,2,14],[0,2,2,12],[0,3,2,15],[2,4,2,16],[0,3,2,16],[2,3,2,12],[0,2,2,16],[0,2,1,15],[0,2,2,12],[1,2,1,13],[0,2,2,19],[5,3,2,13],[1,4,2,17],[1,2,2,16],[0,3,2,15],[0,3,2,12],[0,3,2,22],[0,3,2,17],[3,2,2,13],[0,3,3,20],[0,2,1,14],[0,2,2,15],[0,3,2,14],[0,3,2,16],[3,2,2,14],[4,3,1,16],[1,2,2,12],[0,2,1,14],[4,3,2,13],[0,3,2,12],[1,2,1,13],[0,2,1,13],[0,3,2,15],[0,2,2,14],[2,2,1,17],[0,3,3,12],[0,3,2,12],[0,3,2,23],[1,4,3,18],[0,2,2,15],[1,3,2,19],[0,3,2,24],[0,1,1,16],[2,3,2,20],[2,3,2,13],[2,3,1,16],[2,2,2,16],[2,4,2,14],[1,2,1,16],[1,3,2,13],[5,2,1,13],[0,2,1,20],[2,3,1,14],[2,3,2,16],[1,2,1,12],[1,3,2,19],[1,3,1,16],[3,3,2,20],[0,3,3,19],[4,3,1,14],[1,2,2,14],[0,2,2,12],[0,2,2,14],[3,4,1,16],[4,3,1,13],[4,3,2,13],[0,2,2,12],[0,3,2,14],[0,2,1,11],[0,2,2,15],[0,4,2,14],[2,3,2,16],[0,2,1,11],[0,2,1,19],[1,3,2,17],[1,2,1,23],[4,4,2,15],[0,3,2,14],[0,2,1,13],[0,2,2,12],[1,3,1,16],[3,4,2,17],[0,2,2,21],[3,3,2,13]],"nebel":[[1,1,1,14],[0,2,1,19],[1,2,1,14],[0,2,2,18],[2,3,2,15],[3,4,2,13],[1,3,2,13],[2,3,4,16]],"ofen":[[0,1,2,11],[2,2,2,12],[2,3,2,13],[1,2,2,12],[0,2,1,12],[2,2,1,17],[4,2,2,13],[4,2,2,11]],"guss":[[0,2,2,18],[2,2,2,22],[0,2,4,22],[0,2,3,20],[1,1,2,12],[3,2,3,13],[1,2,2,25],[1,2,2,25]],"mix":[[3,3,1,14],[0,3,4,24],[0,1,3,19],[0,1,2,14],[0,2,2,13],[4,2,2,19],[4,2,2,34],[0,2,2,25],[4,2,2,12],[0,2,2,13],[0,2,2,40],[0,2,3,16],[0,1,2,21],[1,2,2,14],[0,3,1,14],[3,2,2,19],[1,2,2,13],[3,3,2,22],[3,2,2,14],[1,3,3,13],[1,2,3,34],[0,3,1,19],[5,2,2,27],[0,2,3,20],[1,3,2,11],[0,2,4,16],[2,2,2,13],[1,2,2,21],[0,1,2,30],[1,3,2,13],[3,2,2,21],[0,2,2,11],[2,3,3,31],[0,1,3,18],[0,2,1,16],[3,3,2,12],[1,2,1,17],[3,2,3,31],[4,2,2,17],[2,2,1,17],[1,2,2,13],[0,3,3,21],[2,2,3,18],[0,1,2,29],[0,3,2,14],[3,3,1,15],[2,2,3,25],[0,2,1,19],[0,1,3,20],[1,2,1,13],[2,3,2,11],[4,3,2,27],[1,2,2,12],[1,2,2,19],[0,1,1,16],[2,3,1,12],[3,2,2,32],[0,2,1,18],[4,3,3,18],[2,2,4,22],[0,3,2,11],[3,2,3,27],[0,3,2,21],[1,2,3,17],[0,1,3,17],[0,2,2,11],[2,2,2,29],[0,2,1,12],[0,2,3,15],[0,1,3,18],[4,3,2,12],[0,2,1,16]]};
+
+// ---------- Kundenaufträge: Leute aus der Stadt wünschen sich das Schmuckstück eines Levels, mit einem kleinen Zusatzziel ----------
+// Erfüllbar ist jeder Wunsch sicher, weil er zur geprüften Lösung des Levels passt (wuensche.js).
+const KUNDEN = [
+  {
+    wer: 'Die Bäckerin',
+    von: 'der Bäckerin',
+    c: ['#d8c7a8', '#a8946f', '#8a5a34'],
+    hut: 'haube',
+    text: 'Damit mein Sonntagskleid nach etwas aussieht und nicht nur nach Mehl.',
+    dank: 'Die Bäckerin strahlt und stellt dir warme Zimtschnecken hin.',
+  },
+  {
+    wer: 'Der Nachtwächter',
+    von: 'des Nachtwächters',
+    c: ['#3c5570', '#273a4f', '#2c2320'],
+    hut: 'kappe',
+    text: 'Nachts sieht mich ja keiner. Funkeln soll es trotzdem.',
+    dank: 'Der Nachtwächter lässt heute Nacht deine Laterne ganz besonders hell brennen.',
+  },
+  {
+    wer: 'Die Sternguckerin',
+    von: 'der Sternguckerin',
+    c: ['#5d4a86', '#40325f', '#c9a15a'],
+    hut: 'spitz',
+    text: 'So hell wie mein Lieblingsstern, wenn es geht.',
+    dank: 'Die Sternguckerin hat einen Stern nach dir benannt. Er ist der kleine freche links.',
+  },
+  {
+    wer: 'Der Uhrmacher',
+    von: 'des Uhrmachers',
+    c: ['#5b5046', '#3d352e', '#b9b2a6'],
+    hut: 'zylinder',
+    text: 'Ich hole es auf die Minute genau ab. Also ungefähr.',
+    dank: 'Der Uhrmacher sagt: Das hier ist zeitlos.',
+  },
+  {
+    wer: 'Die Kapitänin',
+    von: 'der Kapitänin',
+    c: ['#2f6f73', '#1f4d51', '#7a3b22'],
+    hut: 'marine',
+    text: 'Damit man mich auch bei Nebel erkennt.',
+    dank: 'Die Kapitänin tauft ihr nächstes Beiboot auf deinen Namen.',
+  },
+  {
+    wer: 'Der Zauberer',
+    von: 'des Zauberers',
+    c: ['#6e3352', '#4b2138', '#e6dbc9'],
+    hut: 'spitz',
+    text: 'Diesmal lasse ich es ganz bestimmt nicht verschwinden.',
+    dank: 'Der Zauberer hat das Stück schon wieder verlegt. Aber er ist begeistert.',
+  },
+  {
+    wer: 'Die Gärtnerin',
+    von: 'der Gärtnerin',
+    c: ['#6f8a3a', '#4c6126', '#a5602f'],
+    hut: 'kranz',
+    text: 'Meine Rosen sind jetzt schon neidisch.',
+    dank: 'Die Gärtnerin lässt dir einen Strauß da, größer als die Tür.',
+  },
+  {
+    wer: 'Der Musiker',
+    von: 'des Musikers',
+    c: ['#8f4a2c', '#65311b', '#231b19'],
+    hut: 'barett',
+    text: 'Beim Schlussapplaus soll es blitzen.',
+    dank: 'Der Musiker spielt heute Abend ein Lied nur für dich.',
+  },
+  {
+    wer: 'Die Bibliothekarin',
+    von: 'der Bibliothekarin',
+    c: ['#7d5a62', '#573c44', '#4a4039'],
+    hut: 'dutt',
+    text: 'Psst, es soll eine Überraschung werden.',
+    dank: 'Die Bibliothekarin hat laut gejubelt. In der Bibliothek!',
+  },
+  {
+    wer: 'Der Koch',
+    von: 'des Kochs',
+    c: ['#cfc8bd', '#9c958a', '#5a3a26'],
+    hut: 'koch',
+    text: 'Nach all den Töpfen möchte ich endlich etwas Feines in der Hand halten.',
+    dank: 'Der Koch lädt dich ein. Es gibt drei Nachspeisen.',
+  },
+];
+const FARBE = ['roten', 'türkisen', 'blauen', 'violetten', 'grünen', 'perlweißen'];
+// Figur im selben Bau wie die Goldschmiedin, Füße bei 0, etwa 50 hoch
+function kunde(k) {
+  const {
+      c: [a, b, h],
+      hut,
+    } = k,
+    hats = {
+      haube:
+        '<path d="M-8 -42Q-12 -53 -3 -53Q1 -57 6 -52Q12 -50 8 -42Z" fill="#f1e8d8"/><path d="M-8 -42H8" stroke="#cdbfa8" stroke-width="1.6" stroke-linecap="round"/>',
+      kappe:
+        '<path d="M-8 -42Q-8 -50 0 -50Q8 -50 8 -42Z" fill="#23303d"/><path d="M-1 -42H12" stroke="#1a232d" stroke-width="2.4" stroke-linecap="round"/>',
+      spitz: `<path d="M-9 -42Q-3 -47 1 -62Q5 -49 9 -42Z" fill="${b}" stroke="${b}" stroke-width="1.5" stroke-linejoin="round"/><circle cx="1" cy="-61" r="2" fill="#f0d692"/><path d="M-10 -42H10" stroke="${a}" stroke-width="2.6" stroke-linecap="round"/>`,
+      zylinder:
+        '<path d="M-6 -44V-56H6V-44Z" fill="#2a2523" stroke="#2a2523" stroke-width="1.5" stroke-linejoin="round"/><path d="M-6 -46.500H6" stroke="#b98a3e" stroke-width="2"/><path d="M-10 -43.500H10" stroke="#2a2523" stroke-width="2.6" stroke-linecap="round"/>',
+      marine:
+        '<path d="M-9 -45Q-10 -52 0 -52Q10 -52 9 -45Z" fill="#f1e8d8"/><path d="M-7.5 -44H7.5" stroke="#1f3b4a" stroke-width="3"/><circle cx="3" cy="-46.5" r="1.7" fill="#e6bd72"/>',
+      kranz:
+        '<path d="M-7.5 -43Q0 -50 7.5 -43" fill="none" stroke="#6f8a3a" stroke-width="2.6" stroke-linecap="round"/><circle cx="-5" cy="-45.5" r="2" fill="#cf5a4a"/><circle cx="0" cy="-47.5" r="2" fill="#e6dbc9"/><circle cx="5" cy="-45.5" r="2" fill="#cf5a4a"/>',
+      barett:
+        '<path d="M-9 -43Q-14 -51 -2 -52Q9 -52 8 -44Z" fill="#7a2a2f"/><path d="M-2 -52V-55" stroke="#7a2a2f" stroke-width="1.8" stroke-linecap="round"/>',
+      dutt: `<circle cx="-1" cy="-50.5" r="4.2" fill="${h}"/>`,
+      koch: '<path d="M-7 -44V-49Q-12 -55 -5 -57Q0 -62 5 -57Q12 -55 7 -49V-44Z" fill="#f6efe2"/><path d="M-7 -45H7" stroke="#cdbfa8" stroke-width="1.6"/>',
+    };
+  return (
+    '<ellipse rx="13" ry="6" fill="#000" opacity=".45"/>' +
+    `<path d="M-12 0Q-9 -26 -3 -34H3Q9 -26 12 0Q0 6 -12 0Z" fill="${a}"/><path d="M2 -34Q9 -26 12 0Q6 3 3 2.6Z" fill="${b}"/>` +
+    '<circle cy="-39" r="7.2" fill="#ecd2b4"/>' +
+    `<path d="M-7.3 -37Q-9 -47 0 -47Q9 -47 7.3 -38Q5 -43 0 -43Q-5 -43 -7.3 -37Z" fill="${h}"/>` +
+    hats[hut] +
+    '<circle cx="-2.2" cy="-39" r=".9" fill="#2a1d18"/><circle cx="3.2" cy="-39" r=".9" fill="#2a1d18"/><path d="M-1.3 -35.800Q.6 -34.4 2.5 -35.8" fill="none" stroke="#8a5a44" stroke-width=".9" stroke-linecap="round"/>'
+  );
+}
+// Der Auftrag zu Level k oder null. Jedes vierte Level hat einen, ab Level 6.
+const orders = new Map();
+function orderOf(k) {
+  if (isDay(k) || k < 6 || k % 4 !== 2) return null;
+  const key = k + '/' + save.ab;
+  if (orders.has(key)) return orders.get(key);
+  const [list, i] = E.origin(k, save.ab),
+    [c, times, mult, big] = WUENSCHE[list][i],
+    lv = LEVEL(k),
+    no = (k - 6) / 4,
+    can = [];
+  if (times > 1) can.push('farbe');
+  if (mult > 1) can.push('zugleich');
+  if (big > 11) can.push('gross');
+  can.push('sparsam');
+  const art = can[no % can.length],
+    o = { art, kunde: KUNDEN[no % KUNDEN.length] };
+  if (art === 'farbe') {
+    o.c = lv.pal ? lv.pal[c] : c;
+    o.need = Math.min(times, 3);
+    o.wish = `Mach dafür ${o.need === 2 ? 'zwei' : 'drei'} Goldstapel aus ${FARBE[o.c]} Steinen.`;
+  } else if (art === 'zugleich') {
+    o.need = 1;
+    o.wish = 'Lass dafür zwei Goldstapel im selben Zug entstehen.';
+  } else if (art === 'gross') {
+    o.need = 12;
+    o.wish = 'Mach dafür einen Goldstapel aus mindestens zwölf Steinen.';
+  } else {
+    o.need = lv.par + 2;
+    o.wish = `Schaff das Level mit höchstens ${o.need} Stapeln.`;
+  }
+  if (orders.size > 60) orders.clear();
+  orders.set(key, o);
+  return o;
+}
+// Wie weit der Auftrag im laufenden Level ist. Gerechnet wird aus den Zügen, so stimmt es auch nach einem Zug zurück.
+let ordK = '',
+  ordV = 0;
+function orderNow(o) {
+  const key = n + '|' + moves.join(';');
+  if (key === ordK) return ordV;
+  ordK = key;
+  ordV = 0;
+  let s = C.start(L);
+  for (const [t, i] of moves) {
+    const ev = [];
+    s = C.place(L, s, t, i, ev);
+    for (const e of ev)
+      if (e.k === 'clear') {
+        if (o.art === 'farbe' && e.c === o.c) ordV++;
+        if (o.art === 'zugleich' && e.mult > 1) ordV = 1;
+        if (o.art === 'gross') ordV = Math.max(ordV, e.n);
+      }
+  }
+  if (o.art === 'sparsam') ordV = moves.length;
+  return ordV;
+}
+const orderMet = o => (o.art === 'sparsam' ? orderNow(o) <= o.need : orderNow(o) >= o.need);
+// Kurzer Stand über dem Spielfeld
+function orderLine() {
+  const o = orderOf(n);
+  if (!o || save.auf[n]) return '';
+  const v = orderNow(o);
+  if (o.art !== 'sparsam' && v >= o.need) return `Auftrag ${o.kunde.von}: erfüllt. Jetzt noch das Level schaffen.`;
+  if (o.art === 'sparsam' && v > o.need) return '';
+  return (
+    `Auftrag ${o.kunde.von}: ` +
+    {
+      farbe: `${v} von ${o.need} Goldstapeln aus ${FARBE[o.c]} Steinen`,
+      zugleich: 'zwei Goldstapel im selben Zug',
+      gross: 'ein Goldstapel aus mindestens zwölf Steinen',
+      sparsam: `höchstens ${o.need} Stapel, bisher ${v}`,
+    }[o.art]
+  );
+}
+function showOrder() {
+  const o = orderOf(n);
+  if (!o || save.auf[n] || moves.length) return false;
+  $('#aufA').innerHTML = kunde(o.kunde);
+  $('#aufT').textContent = `Auftrag ${o.kunde.von}`;
+  $('#aufP').textContent = `„Ich wünsche mir ${SCHMUCK.wish(n)}. ${o.kunde.text}“`;
+  $('#aufW').textContent = o.wish;
+  $('#auf').onclose = () => $('#game').hidden || cv.focus({ preventScroll: true });
+  openDialog($('#auf'));
+  return true;
+}
 
 // ---------- Karte: ein Weg aus Türmen und Treppen, der mit jedem Level weiterwächst ----------
 let fresh = 0; // zuletzt geschafftes Level: sein Schmuckstück steigt auf der Karte empor
@@ -3445,9 +3939,14 @@ function parts() {
   );
 }
 $('#parts').innerHTML = parts();
+// Kerzen auf dem Turm an besonderen Tagen
+const candle = (x, y, h) =>
+  `<g transform="translate(${x} ${y})"><circle cy="${-h - 5}" r="17" fill="url(#lg)"/><ellipse rx="5.5" ry="2.6" fill="#8f6c2d"/><path d="M-3.2 -.5V${-h}H3.200V-.5Q0 1 -3.2 -.5Z" fill="#efe3cd"/><path d="M.8 .2V${-h}H3.200V-.5Z" fill="#cdbca0"/><path d="M0 ${-h - 11}Q4.4 ${-h - 4} 0 ${-h - 1}Q-4.4 ${-h - 4} 0 ${-h - 11}Z" fill="#ffd27a"/><path d="M0 ${-h - 6.5}Q2 ${-h - 3} 0 ${-h - 1.5}Q-2 ${-h - 3} 0 ${-h - 6.5}Z" fill="#fff4cf"/></g>`;
 const doorSide = i => (i > 1 && way(i - 1) > 0 ? 1 : -1); // die Wand, an der keine Treppe ankommt
 function stepSvg(i, cur, end) {
   const { x, y } = stairAt(i),
+    day = FEST.now(),
+    order = waiting(i),
     done = save.done[i],
     ghost = i > end,
     pos = `transform="translate(${x} ${y})"`,
@@ -3468,6 +3967,8 @@ function stepSvg(i, cur, end) {
     (done
       ? `<use href="#plinth"/><g class="${i === fresh ? 'rise' : ''}"><ellipse cy="-8" rx="19" ry="7" fill="#000" opacity=".5"/><g transform="translate(-32 -70) scale(.64)">${SCHMUCK.art(i)}</g></g>`
       : '') +
+    (order ? `<g transform="translate(${-way(i) * 40} -4) scale(1.05)">${kunde(order.kunde)}</g>` : '') +
+    (day && day.candles ? candle(-50, 5, 13) + candle(50, 5, 13) + candle(0, 29, 9) : '') +
     '</g>'
   );
 }
@@ -3498,7 +3999,7 @@ function drawSteps() {
   // Nur neue und geänderte Türme entstehen neu. So bleiben Auswahl und laufende Bewegungen beim Blättern erhalten. Hinten zuerst.
   let before = steps.firstChild;
   for (let i = hi; i >= lo; i--) {
-    const state = [save.done[i] || 0, i === cur, Math.max(0, i - end), i < end + 2].join();
+    const state = [FEST.now() ? 1 : 0, save.auf[i] || 0, save.done[i] || 0, i === cur, Math.max(0, i - end), i < end + 2].join();
     let el = shown.get(i);
     if (!el || el.state !== state || i === fresh) {
       const neu = document.createElementNS('http://www.w3.org/2000/svg', 'g');
@@ -3519,12 +4020,13 @@ function drawSteps() {
 }
 // ---------- Die Goldschmiedin ----------
 hero.innerHTML =
-  '<circle cx="15" cy="-20" r="46" fill="url(#lg)"/><ellipse rx="13" ry="6" fill="#000" opacity=".45"/><g id="body"><path d="M-12 0Q-9 -26 -3 -34H3Q9 -26 12 0Q0 6 -12 0Z" fill="#8c2f35"/><path d="M2 -34Q9 -26 12 0Q6 3 3 2.6Z" fill="#5e1f28"/><circle cy="-39" r="7.2" fill="#ecd2b4"/><path d="M-6 -34.5Q0 -29 6 -34.5L6.6 -31Q0 -25.5 -6.6 -31Z" fill="#e4b43e" stroke="#a97a20" stroke-width=".7"/><path d="M-8 -37Q-10 -49 0 -49Q9 -49 7 -42Q-1 -44 -4 -38Q-5 -28 -9 -27Z" fill="#3a231d"/><path d="M7 -24L15 -27V-22" stroke="#e6bd72" stroke-width="2" fill="none"/><rect x="11" y="-22" width="8" height="11" rx="2.5" fill="#ffe2a0" stroke="#b98a3e" stroke-width="1.5"/></g>';
+  '<circle cx="15" cy="-20" r="46" fill="url(#lg)"/><ellipse rx="13" ry="6" fill="#000" opacity=".45"/><g id="body"><path d="M-12 0Q-9 -26 -3 -34H3Q9 -26 12 0Q0 6 -12 0Z" fill="#8c2f35"/><path d="M2 -34Q9 -26 12 0Q6 3 3 2.6Z" fill="#5e1f28"/><circle cy="-39" r="7.2" fill="#ecd2b4"/><path d="M-6 -34.5Q0 -29 6 -34.5L6.6 -31Q0 -25.5 -6.6 -31Z" fill="#e4b43e" stroke="#a97a20" stroke-width=".7"/><path d="M-8 -37Q-10 -49 0 -49Q9 -49 7 -42Q-1 -44 -4 -38Q-5 -28 -9 -27Z" fill="#3a231d"/><path d="M7 -24L15 -27V-22" stroke="#e6bd72" stroke-width="2" fill="none"/><rect x="11" y="-22" width="8" height="11" rx="2.5" fill="#ffe2a0" stroke="#b98a3e" stroke-width="1.5"/><g id="worn"></g></g>';
 let heroAt = 0, // Turm, zu dem sie gehört oder gerade läuft
   heroP = 0, // wo sie gerade ist, zwischen zwei Türmen mit Bruchteil
   heroV = 0, // Tempo in Türmen je Sekunde, negativ heißt hinab
   walk = 0;
-const aside = i => (save.done[i] ? way(i) * 27 : 0); // liegt auf dem Turm schon ein Schmuckstück, steht sie daneben
+const waiting = i => (i <= nextLevel() && !save.auf[i] ? orderOf(i) : null); // Kunde, der auf Turm i wartet
+const aside = i => (save.done[i] ? way(i) * 27 : waiting(i) ? way(i) * 16 : 0); // liegt auf dem Turm schon ein Schmuckstück, steht sie daneben
 function placeHero(p, hop = 0, dir = 1) {
   const i = Math.floor(p),
     f = p - i,
@@ -3532,7 +4034,7 @@ function placeHero(p, hop = 0, dir = 1) {
     b = stairAt(i + 1),
     x = (a.x + aside(i)) * (1 - f) + (b.x + aside(i + 1)) * f,
     y = a.y + (b.y - a.y) * f + 4,
-    s = f && way(i) * dir < 0 ? -1 : 1; // sie schaut, wohin sie geht
+    s = f ? (way(i) * dir < 0 ? -1 : 1) : waiting(i) && way(i) > 0 ? -1 : 1; // sie schaut, wohin sie geht, und im Stehen zum Kunden
   hero.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(1.35)`);
   $('#body').setAttribute('transform', `translate(0 ${(-hop).toFixed(1)}) scale(${s} 1)`);
   putGlow(lantern, x + 20 * s, y - 22 - hop);
@@ -3549,6 +4051,7 @@ function putHero(i) {
 function moveHero(to, wait = 0, top = 2.4) {
   if (!heroP || calm) {
     putHero(to);
+    putDog(to);
     return placeHero(to);
   }
   heroAt = to;
@@ -3585,6 +4088,7 @@ function moveHero(to, wait = 0, top = 2.4) {
   };
   placeHero(heroP);
   walk = requestAnimationFrame(go);
+  dogWake();
 }
 // ---------- Glimmen ----------
 // Jeder Schein ist ein eigenes Element, dessen Deckkraft allein die Grafikeinheit ändert. Türme und Himmel werden dafür nicht neu gezeichnet.
@@ -3658,10 +4162,16 @@ function drawMap(follow = true) {
   drawSteps();
   if (follow || !heroP)
     moveHero(cur, fresh ? 550 : 200, 1.3); // erst erscheint das neue Schmuckstück
-  else placeHero(heroP);
+  else {
+    placeHero(heroP);
+    dogWake();
+  }
   fresh = 0;
   $('#go').textContent = playLabel(cur);
   drawDay();
+  drawFest();
+  dressHero();
+  $('#vitGo').hidden = !last();
 }
 stair.addEventListener('scroll', drawSteps, { passive: true });
 comb.addEventListener('click', e => {
@@ -3694,16 +4204,6 @@ addEventListener('keydown', e => {
     steps.querySelector(`.cell[data-n="${i}"]`).focus({ preventScroll: true });
   }
 });
-function pick(k) {
-  $('#pieceA').innerHTML = SCHMUCK.art(k);
-  $('#pieceT').textContent = SCHMUCK.name(k);
-  $('#pieceP').textContent = `Aus Level ${k}, dein Rekord: ${stacks(save.done[k])}.`;
-  $('#pieceGo').onclick = () => {
-    $('#piece').close();
-    openLevel(k);
-  };
-  openDialog($('#piece'));
-}
 // ---------- Sternschnuppen ----------
 // Ab und zu zieht eine über den Himmel der Startseite, hinter den Türmen. Bewegt wird nur eine kleine eigene Ebene.
 const meteor = document.createElement('i');
@@ -3717,7 +4217,9 @@ function shoot() {
     y = h * (0.05 + Math.random() * 0.25),
     a = 0.3 + Math.random() * 0.35,
     far = Math.min(w, h) * (0.45 + Math.random() * 0.3),
-    at = (d, s) => `translate(${x + dir * Math.cos(a) * d}px, ${y + Math.sin(a) * d}px) rotate(${dir > 0 ? a : Math.PI - a}rad) scaleX(${s})`;
+    at = (d, s) =>
+      `translate(${x + dir * Math.cos(a) * d}px, ${y + Math.sin(a) * d}px) rotate(${dir > 0 ? a : Math.PI - a}rad) scaleX(${s})`;
+  setTimeout(() => dogJump(dir), 250); // Snoopy springt hinterher
   return meteor.animate(
     [
       { transform: at(0, 0.1), opacity: 0 },
@@ -3739,6 +4241,625 @@ function meteorSoon(first) {
   );
 }
 if (!calm) meteorSoon(true);
+
+// ---------- Snoopy, der kleine Jack Russell ----------
+// Er begleitet die Goldschmiedin, schläft neben ihr ein, springt nach Sternschnuppen und tröstet nach einem verlorenen Level.
+const HUND = (() => {
+  const f1 = v => v.toFixed(1),
+    K = '#1d1512';
+  function blob(p, fill, extra = '') {
+    const n = p.length;
+    let d = '';
+    for (let i = 0; i < n; i++) {
+      const [a, b, c, e] = [p[(i + n - 1) % n], p[i], p[(i + 1) % n], p[(i + 2) % n]],
+        q = b[2] === 0 ? 0 : 1 / 6,
+        r = c[2] === 0 ? 0 : 1 / 6;
+      d +=
+        (i ? '' : `M${b[0]} ${b[1]}`) +
+        `C${f1(b[0] + (c[0] - a[0]) * q)} ${f1(b[1] + (c[1] - a[1]) * q)} ${f1(c[0] - (e[0] - b[0]) * r)} ${f1(c[1] - (e[1] - b[1]) * r)} ${c[0]} ${c[1]}`;
+    }
+    return `<path d="${d}Z" fill="${fill}" ${extra}/>`;
+  }
+  const mir = p => p.map(([x, ...r]) => [-x, ...r]).reverse(),
+    at = (x, y, r, s, h) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${h}</g>`;
+  const line = (d, c, w) =>
+    `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const defs = `<radialGradient id="hW" gradientUnits="userSpaceOnUse" cx="4" cy="-44" r="62"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#f0e6d6"/><stop offset="1" stop-color="#cdbda8"/></radialGradient><radialGradient id="hK" gradientUnits="userSpaceOnUse" cx="-3" cy="-6" r="32"><stop offset="0" stop-color="#fffaf0"/><stop offset=".65" stop-color="#f3e9da"/><stop offset="1" stop-color="#d3c3ae"/></radialGradient><linearGradient id="hB" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#cf9356"/><stop offset="1" stop-color="#b06f35"/></linearGradient><linearGradient id="hO" x1=".2" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#b9743a"/><stop offset="1" stop-color="#85491f"/></linearGradient><linearGradient id="hP" x1=".3" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#cb8e52"/><stop offset=".75" stop-color="#d8a772"/><stop offset="1" stop-color="#ead0ae"/></linearGradient>`;
+  const BUILD = { D: { h: 0.98, eye: 3.5, ear: 1 }, F: { h: 1.26, eye: 4.4, ear: 1.12 } },
+    v0 = 'F'; // gewählte Fassung
+  function eye(x, r, m) {
+    const y = -2.5,
+      s = Math.sign(x);
+    if (m === 'zu') return line(`M${x - r} ${y + 0.6}Q${x} ${y + r + 0.6} ${x + r} ${y + 0.6}`, K, 1.5);
+    return (
+      `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 1.06}" fill="${K}"/><path d="M${x - r * 0.75} ${y + r * 0.35}A${r * 0.85} ${r * 0.85} 0 0 0 ${x + r * 0.75} ${y + r * 0.35}Q${x} ${y + r * 0.95} ${x - r * 0.75} ${y + r * 0.35}Z" fill="#6b4022"/><circle cx="${x + r * 0.28}" cy="${y - r * 0.38}" r="${r * 0.32}" fill="#fff"/>` +
+      (m === 'traurig'
+        ? line(`M${x + s * r * 1.05} ${y - r * 1.35}Q${x} ${y - r * 1.9} ${x - s * r} ${y - r * 2.15}`, '#8f5526', 1.4)
+        : '')
+    );
+  }
+  function head(v, m) {
+    const o = BUILD[v],
+      d = m === 'traurig' ? 3 : 0,
+      e = o.ear,
+      p = v === 'F';
+    const skull = p
+      ? [
+          [0, -21],
+          [12, -19],
+          [19.5, -9],
+          [19, 4],
+          [12, 14],
+          [0, 18],
+          [-12, 14],
+          [-19, 4],
+          [-19.5, -9],
+          [-12, -19],
+        ]
+      : [
+          [0, -21],
+          [11, -19.5],
+          [18, -10],
+          [17.5, 2],
+          [12, 12],
+          [6, 20],
+          [0, 22],
+          [-6, 20],
+          [-12, 12],
+          [-17.5, 2],
+          [-18, -10],
+          [-11, -19.5],
+        ];
+    const patch = p
+      ? [
+          [-5, -19.8, 0],
+          [-13, -18.5],
+          [-19, -9],
+          [-18.5, 3],
+          [-11, 7],
+          [-5, 1],
+          [-4, -10],
+        ]
+      : [
+          [-5.5, -20.5, 0],
+          [-12, -19],
+          [-18, -10],
+          [-17.4, 2],
+          [-11.5, 7],
+          [-5, 2.5],
+          [-4.5, -9],
+        ];
+    const muz = p
+      ? [
+          [0, 1],
+          [8, 3.5],
+          [11.5, 9.5],
+          [7.5, 16.5],
+          [0, 18.5],
+          [-7.5, 16.5],
+          [-11.5, 9.5],
+          [-8, 3.5],
+        ]
+      : [
+          [0, -1],
+          [6.5, 3],
+          [10.5, 10],
+          [8.5, 18],
+          [0, 22.6],
+          [-8.5, 18],
+          [-10.5, 10],
+          [-6.5, 3],
+        ];
+    // Kleines Schlappohr: oben geknickt, die Spitze fällt nach vorn
+    const E = q => [q[0] * 1, q[1]],
+      ear = [
+        [-7.5, -20.5, 0],
+        [-13, -24.5 * e],
+        [-20, -23 * e],
+        [-25.5 * e, -13 + d],
+        [-27.5 * e, -2 + d * 1.6, 1],
+        [-23.5 * e, 1.5 + d * 2],
+        [-18, -6 + d],
+        [-13, -13],
+      ],
+      fold = [
+        [-7.5, -20.5, 0],
+        [-13, -24.5 * e],
+        [-20, -23 * e],
+        [-24.5 * e, -15.5 + d * 0.7, 0],
+        [-16, -18.5],
+      ];
+    let s = '';
+    s += blob(skull, 'url(#hK)') + blob(patch, 'url(#hP)') + blob(mir(patch), 'url(#hP)') + blob(muz, '#fffaf1');
+    s += [ear, mir(ear)].map(q => blob(q, 'url(#hO)')).join('') + [fold, mir(fold)].map(q => blob(q, '#cc8d50')).join('');
+    const w = p ? 4.8 : 5,
+      ny = p ? 6.5 : 8;
+    s += eye(-8.7, o.eye, m) + eye(8.7, o.eye, m);
+    s += `<path d="M${-w} ${ny - 2.2}Q0 ${ny - 5.2} ${w} ${ny - 2.2}Q${w * 0.85} ${ny + 2.4} 0 ${ny + 3.6}Q${-w * 0.85} ${ny + 2.4} ${-w} ${ny - 2.2}Z" fill="${K}"/><ellipse cx="-1.4" cy="${ny - 2}" rx="1.6" ry=".8" fill="#fff" opacity=".5"/>`;
+    const y = ny + 3.6;
+    return (
+      s +
+      line(
+        m === 'traurig'
+          ? `M0 ${y}V${y + 2}M-4 ${y + 3.6}Q-2 ${y + 1.8} 0 ${y + 2}Q2 ${y + 1.8} 4 ${y + 3.6}`
+          : `M0 ${y}V${y + 2}M-4.6 ${y + 1.6}Q-2.5 ${y + 4.4} 0 ${y + 2}Q2.5 ${y + 4.4} 4.6 ${y + 1.6}`,
+        '#5b4338',
+        1.1,
+      )
+    );
+  }
+  const paw = (x, y, s = 1) =>
+    `<ellipse cx="${x}" cy="${y}" rx="${6.6 * s}" ry="${3.9 * s}" fill="#fffaf0"/>` +
+    line(`M${x + 1 * s} ${y + 0.6}V${y + 2.6 * s}M${x + 3.6 * s} ${y + 0.4}V${y + 2.2 * s}`, '#cbb9a2', 0.9);
+  function sit(v, m) {
+    const o = BUILD[v],
+      hy = (m === 'traurig' ? -59 : -64) - (v === 'F' ? 1 : 0);
+    return (
+      `<g class="tail">${line('M-22 -7Q-36 -9 -36 -25', '#e6d9c5', 7)}</g>` +
+      blob(
+        [
+          [13, -50],
+          [2, -53],
+          [-10, -43],
+          [-21, -26],
+          [-25, -8],
+          [-20, 0, 0],
+          [14, 0, 0],
+          [20, -18],
+          [20, -38],
+        ],
+        'url(#hW)',
+      ) +
+      blob(
+        [
+          [-2, -50.5],
+          [-10, -43],
+          [-19.5, -29],
+          [-17, -21],
+          [-7, -21],
+          [1, -33],
+        ],
+        'url(#hB)',
+      ) +
+      blob(
+        [
+          [-8, -25],
+          [-19, -21],
+          [-23.5, -9],
+          [-19, 0, 0],
+          [-2, 0, 0],
+          [2, -11],
+          [-1, -20],
+        ],
+        '#e3d5c1',
+      ) +
+      paw(-3, -3.7, 1.1) +
+      line('M8 -30V-6', '#d9cab5', 8) +
+      paw(9.5, -3.8) +
+      line('M16 -34V-6', '#f8f0e3', 8.6) +
+      paw(17.5, -3.8, 1.05) +
+      at(12, hy, m === 'traurig' ? 12 : 4, o.h, head(v, m))
+    );
+  }
+  const z =
+    '<g class="zz">' +
+    [
+      [46, -46, 9],
+      [55, -58, 12],
+    ]
+      .map(
+        ([x, y, s]) =>
+          `<path transform="translate(${x} ${y}) scale(${s / 10})" d="M0 0H7L0 8H7" fill="none" stroke="#e6bd72" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`,
+      )
+      .join('') +
+    '</g>';
+  function sleep(v) {
+    const o = BUILD[v];
+    return (
+      line('M-33 -4Q-44 -6 -40 -16', '#e6d9c5', 6.5) +
+      at(
+        0,
+        0,
+        0,
+        1,
+        blob(
+          [
+            [-32, 0, 0],
+            [-37, -10],
+            [-31, -23],
+            [-16, -29],
+            [2, -27],
+            [16, -18],
+            [20, 0, 0],
+          ],
+          'url(#hW)',
+        ),
+      ) +
+      blob(
+        [
+          [-25, -26.4],
+          [-14, -29],
+          [-3, -27.8],
+          [-1, -18],
+          [-11, -13],
+          [-22, -17],
+        ],
+        'url(#hB)',
+      ) +
+      blob(
+        [
+          [-20, -17],
+          [-31, -14],
+          [-34.5, -5],
+          [-30, 0, 0],
+          [-10, 0, 0],
+          [-8, -9],
+        ],
+        '#e3d5c1',
+      ) +
+      paw(-12, -3.6, 1.15) +
+      line('M16 -4H30', '#e6d9c5', 7.5) +
+      paw(34, -3.8) +
+      at(17, v === 'F' ? -19 : -18, 10, o.h * 0.92, head(v, 'zu')) +
+      z
+    );
+  }
+
+  // Laufend, von der Seite. Die Beine hängen an eigenen Gruppen, damit sie schwingen können.
+  function run(v) {
+    const o = BUILD[v],
+      leg = (x, y, c, w, far) =>
+        `<g class="leg" data-x="${x}" data-y="${y}">${line(`M${x} ${y}V-5`, c, w)}${far ? '' : paw(x + 1.5, -3.6, 0.9)}</g>`;
+    return (
+      `<g class="tail">${line('M-28 -30Q-40 -36 -40 -50', '#e6d9c5', 6.5)}</g>` +
+      leg(-19, -20, '#cdbca6', 7.5, 1) +
+      leg(14, -20, '#cdbca6', 7.5, 1) +
+      blob(
+        [
+          [-31, -26],
+          [-26, -37],
+          [-8, -39],
+          [12, -42],
+          [24, -34],
+          [22, -21],
+          [6, -15],
+          [-14, -16],
+          [-27, -16],
+        ],
+        'url(#hW)',
+      ) +
+      blob(
+        [
+          [-19, -38],
+          [-6, -39],
+          [4, -40],
+          [6, -29],
+          [-4, -22],
+          [-16, -26],
+        ],
+        'url(#hB)',
+      ) +
+      leg(-23, -20, '#efe4d4', 8.5) +
+      leg(18, -20, '#fbf4e8', 8) +
+      at(25, -50, -4, o.h * 0.92, head(v, ''))
+    );
+  }
+  return { defs, sit: m => sit(v0, m), sleep: () => sleep(v0), run: () => run(v0) };
+})();
+document.querySelector('#au').insertAdjacentHTML('afterend', HUND.defs);
+$('#loseA').innerHTML = HUND.sit('traurig');
+const dog = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+dog.id = 'dog';
+dog.setAttribute('aria-hidden', 'true');
+dog.innerHTML =
+  '<ellipse class="sh" rx="32" ry="8" fill="#000" opacity=".4"/><g class="flip">' +
+  `<g data-pose="sit">${HUND.sit()}</g><g data-pose="sleep">${HUND.sleep()}</g><g data-pose="run">${HUND.run()}</g></g>`;
+hero.after(dog);
+const DOGS = 0.37; // Größe auf dem Turm
+let dogP = 0, // Ort zwischen zwei Türmen wie bei der Goldschmiedin
+  dogV = 0,
+  dogPose = '',
+  dogLoop = 0,
+  dogAct = null, // { t0, len, dir, high } Sprung
+  dogIdle = 0; // seit wann er ruhig sitzt
+const dogFlip = dog.querySelector('.flip'),
+  dogShade = dog.querySelector('.sh'),
+  dogTails = dog.querySelectorAll('.tail'),
+  dogLegs = [...dog.querySelectorAll('.leg')];
+function dogPoseTo(k) {
+  if (k === dogPose) return;
+  dogPose = k;
+  for (const g of dog.querySelectorAll('[data-pose]')) g.style.display = g.dataset.pose === k ? '' : 'none';
+}
+// Sein Platz auf Turm i: vorn neben ihr, ohne Schmuckstück, Kunde oder Laterne zu verdecken
+function dogSeat(i) {
+  const w = way(i);
+  if (save.done[i]) return waiting(i) ? [w * 4, 27] : [-w * 32, 14];
+  return waiting(i) ? [w * 40, 13] : [37, 13];
+}
+function placeDog(now = performance.now()) {
+  const i = Math.floor(dogP),
+    f = dogP - i,
+    a = stairAt(i),
+    b = stairAt(i + 1),
+    [ax, ay] = dogSeat(i),
+    [bx, by] = dogSeat(i + 1),
+    q = 1 - 4 * f * (1 - f), // auf der Treppe läuft er in der Mitte
+    moving = dogPose === 'run';
+  let x = a.x + (b.x - a.x) * f + (ax * (1 - f) + bx * f) * q,
+    y = a.y + (b.y - a.y) * f + 4 + (ay - 4) * (1 - f) * q + (by - 4) * f * q,
+    up = 0,
+    s = f && moving ? (way(i) * (dogV < 0 ? -1 : 1) < 0 ? -1 : 1) : x - a.x > 0 && !dogAct ? -1 : 1; // sitzend schaut er zu ihr
+  if (dogAct) {
+    const t = Math.min(1, (now - dogAct.t0) / dogAct.len),
+      hops = Math.abs(Math.sin(t * Math.PI * dogAct.n));
+    up = hops * dogAct.high;
+    x += dogAct.dir * Math.sin(t * Math.PI) * dogAct.far;
+    if (dogAct.far) s = dogAct.dir;
+  } else if (moving) up = Math.abs(Math.sin(dogP * Math.PI * 7)) * 6;
+  const wag = dogAct || moving ? Math.sin(now / 45) * 14 : 0;
+  dog.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${DOGS})`);
+  dogFlip.setAttribute('transform', `translate(0 ${(-up / DOGS).toFixed(1)}) scale(${s} 1)`);
+  dogShade.setAttribute('opacity', (0.4 - up * 0.012).toFixed(2));
+  dogTails.forEach((g, k) => g.setAttribute('transform', `rotate(${wag.toFixed(1)} ${k ? '-28 -30' : '-22 -7'})`));
+  const step = dogAct ? 30 : Math.sin(now / 42) * 28;
+  if (moving)
+    dogLegs.forEach((g, k) =>
+      g.setAttribute('transform', `rotate(${(step * (k === 1 || k === 2 ? 1 : -1)).toFixed(1)} ${g.dataset.x} ${g.dataset.y})`),
+    );
+}
+// Läuft nur, solange er sich bewegt. Danach kostet er keine Zeit.
+function dogWake() {
+  dogIdle = performance.now();
+  if (dogLoop) return;
+  let last = performance.now();
+  const go = now => {
+    dogLoop = 0;
+    if ($('#map').hidden) return putDog(heroAt);
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+    last = now;
+    if (Math.abs(heroP - dogP) > 3) dogP = heroP - Math.sign(heroP - dogP) * 1.2;
+    const goal = walk ? heroP - Math.sign(heroV) * 0.32 : heroAt,
+      d = goal - dogP;
+    dogV = Math.max(-14, Math.min(14, d * 7));
+    if (Math.abs(d) < 0.012) {
+      dogP = goal;
+      dogV = 0;
+    } else dogP = Math.max(1, dogP + dogV * dt);
+    if (dogAct && now - dogAct.t0 >= dogAct.len) dogAct = null;
+    const still = !dogV && !walk;
+    dogPoseTo(!still || (dogAct && dogAct.far) ? 'run' : 'sit');
+    placeDog(now);
+    if (still && !dogAct) {
+      dogIdle = now;
+      return;
+    }
+    dogLoop = requestAnimationFrame(go);
+  };
+  dogLoop = requestAnimationFrame(go);
+}
+function putDog(i) {
+  cancelAnimationFrame(dogLoop);
+  dogLoop = dogV = 0;
+  dogAct = null;
+  dogP = i;
+  dogPoseTo('sit');
+  dogIdle = performance.now();
+  if (i) placeDog();
+}
+// Sprung: nach einer Sternschnuppe weit, vor Freude auf der Stelle
+function dogJump(dir, far = 9, n = 2, high = 17) {
+  if (calm || $('#map').hidden || walk || dogLoop) return;
+  dogAct = { t0: performance.now(), len: 420 * n, dir, far, n, high };
+  dogWake();
+}
+dog.addEventListener('click', e => {
+  e.stopPropagation();
+  KLANG.start();
+  KLANG.woof();
+  dogJump(1, 0, 2, 9);
+  if (calm) dogPoseTo('sit');
+  dogIdle = performance.now();
+});
+// Nach einer Weile Ruhe schläft er ein
+setInterval(() => {
+  if (dogPose === 'sit' && !dogLoop && !document.hidden && !$('#map').hidden && performance.now() - dogIdle > 9000)
+    dogPoseTo('sleep');
+}, 1500);
+
+function drawFest() {
+  const f = FEST.now(),
+    el = $('#fest');
+  el.hidden = !f;
+  if (!f) return;
+  const newYear = f.id === 'silvester' && new Date().getMonth() === 0;
+  el.textContent =
+    (newYear ? 'Frohes neues Jahr, Annelie! ' : f.title + ' ') +
+    (save.fest[f.key]
+      ? `Dein Schmuckstück von heute liegt in der Vitrine.`
+      : 'Dein nächstes geschafftes Level bringt ein Schmuckstück, das es nur heute gibt.');
+}
+// Feuerwerk über der Stadt, hinter den Türmen. Jeder Funke ist ein kleines Element, das nur wandert und verblasst.
+const sky2 = document.createElement('div');
+sky2.id = 'rockets';
+$('#lights').after(sky2);
+function rocket() {
+  const w = innerWidth,
+    h = innerHeight,
+    x = w * (0.1 + Math.random() * 0.8),
+    y = h * (0.12 + Math.random() * 0.26),
+    size = Math.min(w, h) * (0.11 + Math.random() * 0.1),
+    c = [GOLD, '#f3dc9c', ...COL][Math.floor(Math.random() * 8)],
+    add = (cls, css) => {
+      const i = document.createElement('i');
+      i.className = cls;
+      i.style.cssText = css;
+      sky2.append(i);
+      return i;
+    },
+    end = (i, a) => (a.onfinish = a.oncancel = () => i.remove());
+  const up = add('tail', `left:${x}px;top:0`);
+  end(
+    up,
+    up.animate(
+      [
+        { transform: `translateY(${h * 0.75}px)`, opacity: 0 },
+        { opacity: 0.9, offset: 0.2 },
+        { transform: `translateY(${y}px)`, opacity: 0.2 },
+      ],
+      { duration: 850, easing: 'cubic-bezier(.2,.7,.5,1)', fill: 'both' },
+    ),
+  );
+  const flash = add('flash', `left:${x}px;top:${y}px;--c:${c}`);
+  end(
+    flash,
+    flash.animate(
+      [
+        { transform: 'scale(.2)', opacity: 0 },
+        { transform: 'scale(1)', opacity: 0.55, offset: 0.12 },
+        { transform: 'scale(1.5)', opacity: 0 },
+      ],
+      { duration: 1300, delay: 830, fill: 'both' },
+    ),
+  );
+  for (const [n, r, q] of [
+    [16, 1, c],
+    [10, 0.55, '#f6e2a8'],
+  ])
+    for (let k = 0; k < n; k++) {
+      const a = ((k + Math.random() * 0.3) / n) * Math.PI * 2,
+        d = size * r * (0.9 + Math.random() * 0.2),
+        dx = Math.cos(a) * d,
+        dy = Math.sin(a) * d,
+        turn = `rotate(${a}rad)`,
+        i = add('spark', `left:${x}px;top:${y}px;--c:${q}`);
+      end(
+        i,
+        i.animate(
+          [
+            { transform: `translate(0,0) ${turn} scaleX(.4)`, opacity: 0, easing: 'cubic-bezier(.1,.7,.3,1)' },
+            {
+              transform: `translate(${dx * 0.2}px,${dy * 0.2}px) ${turn} scaleX(1.5)`,
+              opacity: 1,
+              offset: 0.06,
+              easing: 'cubic-bezier(.1,.7,.3,1)',
+            },
+            { transform: `translate(${dx}px,${dy}px) ${turn} scaleX(1)`, opacity: 0.95, offset: 0.55, easing: 'ease-in' },
+            { transform: `translate(${dx * 1.06}px,${dy * 1.06 + size * 0.28}px) ${turn} scaleX(.4)`, opacity: 0 },
+          ],
+          { duration: 1500 + Math.random() * 500, delay: 830, fill: 'both' },
+        ),
+      );
+    }
+  setTimeout(() => $('#map').hidden || KLANG.firework((x / w - 0.5) * 0.9), 830);
+}
+const partying = () => {
+  const f = FEST.now();
+  return f && f.id === 'silvester';
+};
+(function party() {
+  setTimeout(
+    () => {
+      if (
+        !calm &&
+        partying() &&
+        !document.hidden &&
+        !$('#map').hidden &&
+        $('#cheer').hidden &&
+        !document.querySelector('dialog[open]')
+      ) {
+        rocket();
+        if (Math.random() < 0.35) setTimeout(rocket, 350);
+      }
+      party();
+    },
+    1600 + Math.random() * 3000,
+  );
+})();
+
+// ---------- Vitrine: alle Schmuckstücke auf einen Blick. Eins davon darf die Goldschmiedin tragen. ----------
+// Schlüssel eines Stücks: Levelnummer oder besonderer Tag, etwa 12 oder silvester-2026
+const pieceArt = k => (whole(+k, 1) ? SCHMUCK.art(+k) : FEST.art(k)),
+  pieceName = k => (whole(+k, 1) ? SCHMUCK.name(+k) : FEST.name(k)),
+  owned = k => !!(whole(+k, 1) ? save.done[k] : save.fest[k]);
+function drawVitrine() {
+  const own = Object.keys(save.done)
+      .map(Number)
+      .sort((a, b) => b - a),
+    fest = Object.keys(save.fest).sort().reverse(),
+    jobs = own.filter(k => save.auf[k]).length,
+    cell = (k, i) =>
+      `<button data-k="${k}" class="${i % 5 === 1 ? 'tw' : ''}" style="--d:-${((i * 1.37) % 5).toFixed(2)}s" aria-label="${pieceName(k)}${save.auf[k] ? ', Auftrag erfüllt' : ''}${String(save.wear) === String(k) ? ', wird getragen' : ''}"><svg viewBox="0 0 100 100" aria-hidden="true">${pieceArt(k)}</svg><span>${whole(+k, 1) ? k : k.slice(-4)}${save.auf[k] ? '<svg class="bow" viewBox="0 0 24 16" aria-hidden="true"><path d="M12 8L2 2V14ZM12 8L22 2V14Z" fill="#b8434a" stroke="#b8434a" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="8" r="3" fill="#e0767a"/></svg>' : ''}</span></button>`;
+  $('#vitN').textContent =
+    (own.length === 1 ? 'Ein Schmuckstück' : `${own.length} Schmuckstücke`) +
+    (jobs ? `, davon ${jobs === 1 ? 'eins' : jobs} im Auftrag. Die tragen eine Schleife.` : '.') +
+    ' Tippe eins an, um es genauer anzusehen oder von der Goldschmiedin tragen zu lassen.';
+  $('#vitB').innerHTML =
+    (fest.length
+      ? `<h3>Von besonderen Tagen</h3><div class="shelf">${fest.map(cell).join('')}</div><h3>Aus den Leveln</h3>`
+      : '') + `<div class="shelf">${own.map(cell).join('')}</div>`;
+}
+$('#vitGo').onclick = () => {
+  drawVitrine();
+  openDialog($('#vit'));
+};
+$('#vitB').onclick = e => {
+  const b = e.target.closest('[data-k]');
+  if (b) pick(b.dataset.k);
+};
+// Zeigt ein Schmuckstück groß, aus der Vitrine oder vom Turm
+function pick(k) {
+  const lv = whole(+k, 1) ? +k : 0,
+    o = lv && orderOf(lv);
+  $('#pieceA').innerHTML = pieceArt(k);
+  $('#pieceT').textContent = pieceName(k);
+  $('#pieceP').textContent = lv
+    ? `Aus Level ${k}, dein Rekord: ${stacks(save.done[k])}.` +
+      (o ? (save.auf[k] ? ` Auftrag ${o.kunde.von} erfüllt.` : ` ${o.kunde.wer} wartet noch: ${o.wish}`) : '')
+    : `Vom ${FEST.day(k)}. Das gab es nur an diesem Tag.`;
+  const label = () => ($('#pieceWear').textContent = String(save.wear) === String(k) ? 'Ablegen' : 'Tragen');
+  label();
+  $('#pieceWear').onclick = () => {
+    save.wear = String(save.wear) === String(k) ? null : String(k);
+    store();
+    label();
+    dressHero();
+    KLANG.arrive();
+    if ($('#vit').open) drawVitrine();
+  };
+  $('#pieceGo').hidden = !lv;
+  $('#pieceGo').onclick = () => {
+    $('#piece').close();
+    $('#vit').close();
+    openLevel(lv);
+  };
+  openDialog($('#piece'));
+}
+// Wohin das Stück an der Figur gehört: Mitte und Größe
+const WEAR = { ohr: [-4, -36, 0.15], kopf: [0, -49, 0.18], hals: [0, -20, 0.19], hand: [-13, -17, 0.16], brust: [0, -20, 0.17] };
+const WEARAT = {
+  stecker: 'ohr',
+  haenger: 'ohr',
+  kamm: 'kopf',
+  diadem: 'kopf',
+  krone: 'kopf',
+  kette: 'hals',
+  anhaenger: 'hals',
+  ring: 'hand',
+  reif: 'hand',
+  schluessel: 'hand',
+};
+function dressHero() {
+  const k = save.wear;
+  if (!k || !owned(k)) return ($('#worn').innerHTML = '');
+  const at = whole(+k, 1) ? WEARAT[SCHMUCK.kind(+k)] || 'brust' : 'brust',
+    [x, y, s] = WEAR[at];
+  $('#worn').innerHTML =
+    (at === 'hand' ? '<path d="M-6 -25L-13 -21" stroke="#e6bd72" stroke-width="2.4" stroke-linecap="round"/>' : '') +
+    (at === 'ohr' // von Ohrringen ist nur einer zu sehen
+      ? `<svg x="${x - 26 * s}" y="${y - 40 * s}" width="${52 * s}" height="${100 * s}" viewBox="0 0 50 100">${pieceArt(k)}</svg>`
+      : `<g transform="translate(${x - 50 * s} ${y - 50 * s}) scale(${s})">${pieceArt(k)}</g>`);
+}
 
 // ---------- Maße und Zeichnen ----------
 let W, H, D, R, OX, OY, TY; // Fläche, Pixeldichte, Wabenradius, Mitte des Felds, Höhe der Ablage
@@ -4658,7 +5779,7 @@ function openLevel(k) {
 // Stellt neue Spielideen vor, eine nach der anderen
 function explain() {
   const k = Object.keys(IDEAS).find(k => !save.seen.includes(k) && G.cells.some(c => c.ch === k));
-  if (!k) return;
+  if (!k) return void showOrder();
   $('#newT').textContent = IDEAS[k][0];
   $('#newP').textContent = IDEAS[k][1];
   $('#newA').innerHTML = ideaArt(k);
@@ -4776,6 +5897,7 @@ function hud(v = st) {
   if (!s && n <= 5 && st.tray.some(t => t >= 0 && C.top(C.streamAt(L, t)) === C.JOKER))
     s = 'Der bunte Joker nimmt die Farbe an, die am meisten bringt.';
   if (st.twin && G.twin.some(i => C.waits(G, st, i))) s = 'Der erste Sockel ist bereit und wartet auf den zweiten.';
+  if (!s && v === st) s = orderLine();
   if (seeking) s = 'Ich überlege …';
   else if (hintAt) s = 'Leg den markierten Stapel auf das markierte Feld.';
   if (unsaved) s = 'Dein Gerät kann den Fortschritt gerade nicht speichern. Vielleicht ist der Speicher voll.';
@@ -4889,6 +6011,7 @@ function settle() {
   speed = 1;
   view = C.clone(st);
 }
+let extra = []; // was der Sieg außerdem gebracht hat: Bild und Text
 let before = 0; // Rekord vor dem Siegzug, 0 beim ersten Mal
 const record = k => (isDay(k) ? save.tag : save.done)[k] || 0;
 async function play(t, i) {
@@ -4917,6 +6040,18 @@ async function play(t, i) {
     else if (before) delete save.side[n];
     else save.game = null;
     book[n] = Math.min(before || 1e9, st.moves);
+    // Auftrag und besonderer Tag
+    const o = orderOf(n),
+      f = FEST.now();
+    extra = [];
+    if (o && !save.auf[n] && orderMet(o)) {
+      save.auf[n] = 1;
+      extra.push(['', `Auftrag erfüllt! ${o.kunde.dank}`]);
+    }
+    if (f && !save.fest[f.key]) {
+      save.fest[f.key] = 1;
+      extra.push([FEST.art(f.key), `Nur heute: ${FEST.name(f.key)}`]);
+    }
   }
   store();
   hud(view);
@@ -5145,9 +6280,16 @@ function cheer(my) {
     since = performance.now();
   praise = nextPraise();
   KLANG.win();
-  el.innerHTML = `<div class="badge in${Math.floor(Math.random() * 4)}"><div class="rim"><div class="plate"><svg class="piece" viewBox="0 0 100 100" aria-hidden="true">${isDay(n) ? dayStone(n) : SCHMUCK.art(n)}</svg><p class="praise"></p><p class="best" hidden></p><p class="fact"></p><button class="main-btn">Weiter</button></div></div></div>`;
+  el.innerHTML = `<div class="badge in${Math.floor(Math.random() * 4)}"><div class="rim"><div class="plate"><svg class="piece" viewBox="0 0 100 100" aria-hidden="true">${isDay(n) ? dayStone(n) : SCHMUCK.art(n)}</svg><p class="praise"></p><p class="best" hidden></p><p class="fact"></p><div class="extra"></div><button class="main-btn">Weiter</button></div></div></div>`;
   el.querySelector('.praise').textContent = praise;
   el.querySelector('.fact').textContent = result();
+  for (const [art, text] of extra) {
+    const p = document.createElement('p');
+    p.innerHTML = art && `<svg viewBox="0 0 100 100" aria-hidden="true">${art}</svg>`;
+    p.append(text);
+    el.querySelector('.extra').append(p);
+  }
+  if (extra.length) KLANG.record();
   const beaten = before > st.moves;
   if (beaten) {
     el.querySelector('.best').hidden = false;
@@ -5480,7 +6622,7 @@ $('#reset').onclick = () => {
   const k = Object.keys(save.done).length;
   $('#sureP').textContent =
     (k
-      ? `${k === 1 ? 'Dein Schmuckstück' : `Deine ${k} Schmuckstücke`} und das laufende Level werden gelöscht, auch Rekorde und Tagessteine.`
+      ? `${k === 1 ? 'Dein Schmuckstück' : `Deine ${k} Schmuckstücke`} und das laufende Level werden gelöscht, auch Rekorde, Aufträge, Tagessteine und Stücke von besonderen Tagen.`
       : 'Das laufende Level und alle Tagessteine werden gelöscht.') +
     ' Du beginnst wieder bei Level 1. Das lässt sich nicht rückgängig machen.';
   openDialog($('#sure'));
@@ -5491,6 +6633,9 @@ $('#sureYes').onclick = () => {
   save.game = null;
   save.side = {};
   save.tag = {};
+  save.auf = {};
+  save.fest = {};
+  save.wear = null;
   save.day = null;
   save.ab = 25;
   save.seen = '';
@@ -5580,8 +6725,8 @@ const checksum = s => {
 function exportCode() {
   const top = last(),
     done = Array.from({ length: top }, (_, i) => save.done[i + 1] || 0), // Stapel je Level, 0 heißt noch offen
-    { sound, air, sym, snow, game, side, tag, day, ab, seen } = save;
-  const body = btoa(JSON.stringify({ done, sound, air, sym, snow, game, side, tag, day, ab, seen }))
+    { sound, air, sym, snow, game, side, tag, day, ab, seen, auf, fest, wear } = save;
+  const body = btoa(JSON.stringify({ done, sound, air, sym, snow, game, side, tag, day, ab, seen, auf, fest, wear }))
     .replace(/\+/g, '-')
     .replace(/\//g, '_')
     .replace(/=+$/, '');
@@ -5609,6 +6754,9 @@ function readCode(text) {
       day: d.day,
       ab: d.ab,
       seen: d.seen,
+      auf: d.auf,
+      fest: d.fest,
+      wear: d.wear,
       sound: d.sound !== false,
       air: d.air !== false,
       sym: !!d.sym,
@@ -5654,7 +6802,9 @@ $('#codeTake').onclick = () => {
   // Ginge hier etwas verloren, erst nachfragen
   const lost =
       Object.keys(save.done).some(k => !(d.done[k] <= save.done[k])) ||
-      Object.keys(save.tag).some(k => !(d.tag[k] <= save.tag[k])),
+      Object.keys(save.tag).some(k => !(d.tag[k] <= save.tag[k])) ||
+      Object.keys(save.auf).some(k => !d.auf[k]) ||
+      Object.keys(save.fest).some(k => !d.fest[k]),
     // Im Code muss derselbe Weg mindestens so weit gespielt sein
     kept = g => {
       const o = [d.game, d.day, d.side[g.n]].find(x => x && x.n === g.n);
