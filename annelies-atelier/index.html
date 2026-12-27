@@ -1311,7 +1311,7 @@ body:not(.party) .hut {
   <label id="snwL"><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 27</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 28</span></div>
   <div class="links"><button class="quiet reset" id="move">Fortschritt mitnehmen</button><button class="quiet reset" id="reset">Fortschritt zurücksetzen</button></div>
 </dialog>
 <dialog id="carry">
@@ -2897,7 +2897,6 @@ const HIMMEL = (() => {
     fog: '#2a2419',
     moon: ['#f6e6bd', '#e6cc93'],
     cloud: ['#b99a5c', '#3a352e'],
-    gem: ['#3fae9c', '#1f7a70', '#23877b', '#125049'],
     d0: '#8a6a34',
     d1: '#5d4522',
     deep: '#0f0d0c',
@@ -2914,7 +2913,6 @@ const HIMMEL = (() => {
     fog: '#8f5f58',
     moon: ['#fdeccb', '#f3cf9d'],
     cloud: ['#e3a98a', '#7a5468'],
-    gem: ['#e08a86', '#b4545c', '#b9606a', '#7a3548'],
     d0: '#b9606a',
     d1: '#7a3548',
     deep: '#1d1526',
@@ -2987,17 +2985,6 @@ const HIMMEL = (() => {
     g.fillStyle = q;
     g.fillRect(x - r, y - r, r * 2, r * 2);
   }
-  // Bogenfenster auf einer schrägen Wand; k ist die Neigung der Wand
-  function window_(x, y, w, h, k, fill) {
-    g.fillStyle = fill;
-    g.beginPath();
-    g.moveTo(x - w, y - w * k + h);
-    g.lineTo(x - w, y - w * k);
-    g.quadraticCurveTo(x - w, y - w * 1.1, x, y - w * 1.25);
-    g.quadraticCurveTo(x + w, y - w * 1.1, x + w, y + w * k);
-    g.lineTo(x + w, y + w * k + h);
-    g.fill();
-  }
   // Umriss eines fernen Turms: geschliffene Spitze, schlanke Spitze oder Zinnen
   function far(x, y, w, foot, col, kind) {
     const p = [
@@ -3019,108 +3006,6 @@ const HIMMEL = (() => {
       ]),
     );
   }
-  // Turm im Vordergrund mit geschliffenem Edelstein als Dach
-  function gemTower(m, x, y, a) {
-    const h = a * 0.577,
-      foot = y + a * 7;
-    for (const [s, col] of [
-      [-1, m.wl],
-      [1, m.wr],
-    ])
-      poly(
-        [
-          [x + s * a, y],
-          [x, y + h],
-          [x, foot],
-          [x + s * a, foot],
-        ],
-        line(y, foot, [
-          [0, col],
-          [0.5, col],
-          [1, clear(col, 0)],
-        ]),
-      );
-    poly(
-      [
-        [x - a, y],
-        [x, y - h],
-        [x + a, y],
-        [x, y + h],
-      ],
-      m.t1,
-    );
-    poly(
-      [
-        [x - a, y],
-        [x, y + h],
-        [x, y + h + 7],
-        [x - a, y + 7],
-      ],
-      m.trim,
-    );
-    poly(
-      [
-        [x + a, y],
-        [x, y + h],
-        [x, y + h + 7],
-        [x + a, y + 7],
-      ],
-      m.trim2,
-    );
-    for (const s of [-1, 1]) {
-      const wx = x + s * a * 0.5,
-        wy = y + h * 0.5 + a * 0.85;
-      glow(wx, wy + a * 0.15, a * 0.6, 0.3);
-      lights.push([wx, wy + a * 0.2, a / 82]);
-      window_(wx, wy, a * 0.12, a * 0.42, -s * 0.577, '#f0c878');
-    }
-    const r = a * 0.5,
-      e = r * 0.78,
-      w = y - r * 0.75,
-      t = w - r * 1.35;
-    glow(x, w - r * 0.4, r * 2.4, 0.3);
-    poly(
-      [
-        [x - e * 0.5, y],
-        [x, y + r * 0.2],
-        [x, w + r * 0.28],
-        [x - e, w],
-      ],
-      m.gem[1],
-    );
-    poly(
-      [
-        [x + e * 0.5, y],
-        [x, y + r * 0.2],
-        [x, w + r * 0.28],
-        [x + e, w],
-      ],
-      m.gem[3],
-    );
-    poly(
-      [
-        [x - e, w],
-        [x, w + r * 0.28],
-        [x, t],
-      ],
-      m.gem[0],
-    );
-    poly(
-      [
-        [x + e, w],
-        [x, w + r * 0.28],
-        [x, t],
-      ],
-      m.gem[2],
-    );
-    g.strokeStyle = m.trim;
-    g.lineWidth = 2;
-    g.beginPath();
-    g.moveTo(x - e, w);
-    g.lineTo(x, w + r * 0.28);
-    g.lineTo(x + e, w);
-    g.stroke();
-  }
   // Mond in seiner heutigen Phase. Zunehmend leuchtet er rechts, abnehmend links, der dunkle Teil schimmert schwach.
   let disc = [0, 0, 0]; // Mitte und Radius, für die Wolke
   function moon(m, x, y, r) {
@@ -3129,8 +3014,6 @@ const HIMMEL = (() => {
     g.imageSmoothingQuality = 'high';
     g.drawImage(MOND.face(phase, m.moon), x - r, y - r, r * 2, r * 2);
   }
-  let lights = []; // Fenster, die glimmen
-  const lightBox = document.querySelector('#lights');
   let key = '',
     view = 'start';
   function draw() {
@@ -3140,7 +3023,6 @@ const HIMMEL = (() => {
       k = [view, tone, phase, W, H, D].join();
     if (k === key || !W || !H) return;
     key = k;
-    lights = [];
     c.width = Math.round(W * D);
     c.height = Math.round(H * D);
     g.setTransform(D, 0, 0, D, 0, 0);
@@ -3171,7 +3053,7 @@ const HIMMEL = (() => {
       [0, 84, 0.4, 0.2],
       [1, 150, 0.6, 0.12],
     ])
-      for (let x = rnd() * 40; x < W + 40; x += gap * u * (0.75 + rnd() * 0.6)) {
+      for (let x = rnd() * 40; x < W + 40; x += gap * u * 2.2 * (0.75 + rnd() * 0.6)) {
         const w = (layer ? 74 : 44) * u * (0.8 + rnd() * 0.6);
         far(x, H * (top + rnd() * spread), w, H * (layer ? 0.98 : 0.88), m.far[layer], Math.floor(rnd() * 3));
       }
@@ -3184,24 +3066,12 @@ const HIMMEL = (() => {
       g.fillRect(0, y, W, h);
     };
     mist(H * 0.42, H * 0.42, 0.45);
-    if (home) {
-      const a = Math.min(82, W * 0.1),
-        wide = Math.max(W * 0.095, W / 2 - 430);
-      gemTower(m, wide, H * 0.77, a);
-      gemTower(m, W - wide * 0.85, H * 0.86, a * 0.86);
-      mist(H * 0.74, H * 0.3, 0.55);
-    }
+    if (home) mist(H * 0.74, H * 0.3, 0.55);
     g.fillStyle = line(H * 0.84, H, [
       [0, clear(m.sky[4], 0)],
       [1, clear(m.sky[4], 0.92)],
     ]); // ruhiger Grund für die Knöpfe
     g.fillRect(0, H * 0.84, W, H * 0.16);
-    lightBox.innerHTML = lights
-      .map(
-        ([x, y, s], i) =>
-          `<i class="glow f${i % 3}" style="--d:-${i * 2.3}s;transform:translate(${x}px,${y}px) scale(${s})"></i>`,
-      )
-      .join('');
     if (!home) {
       g.fillStyle = clear(m.sky[0], 0.2);
       g.fillRect(0, 0, W, H);
@@ -4185,8 +4055,6 @@ const BURG = (() => {
       bow(side, x, y, z, w, h, 'url(#li)')
     );
   };
-  // großer Bogen in der Mauer
-  const vault = (side, x, y, z, w, h) => bow(side, x, y, z, w, h, side < 0 ? 'var(--wr)' : 'var(--deep)');
   const dome = (x, y, z, r, H) => {
     const [a, b] = P(x, y, z),
       e = r * 0.5,
@@ -4269,24 +4137,10 @@ const BURG = (() => {
       }
       o.push(`<path d="${tread.join('')}" fill="${T}"/><path d="${riser.join('')}" fill="${ris}"/>`);
     }
-    // Bögen in der Mauer
-    const m = (a + b) / 2,
-      len = b - a,
-      one = d => (s > 0 ? [1, x + W / 2, y - d] : [-1, x - d, y + W / 2]);
-    if (len > 1.1) o.push(vault(...one(m), z - 40 + up / 2 - 14, Math.min(0.42, len * 0.3), 190));
-    else if (len > 0.3) o.push(vault(...one(m), z - 52, len * 0.3, 120));
     return o.join('');
   }
-  const EXTRA = {
-    // Schmuck je Abschnitt: [nach welchem Schritt, was]
-    0: { tor: 1 },
-    1: { ecke: [0.62, 40] },
-    3: { vor: [1.0, 118] },
-    4: { ecke: [0.8, -58] },
-    6: { vor: [0.8, 100], ecke: [0.62, 34] },
-    7: { tor: 1 },
-    9: { vor: [0.8, 92] },
-  };
+  // Je Bildschirm höchstens ein Blickfang, dazwischen glatte Mauern
+  const EXTRA = { 3: { vor: [0.86, 104] }, 7: { tor: 1 } };
   function section(k) {
     const l = PLAN[k],
       out = [],
@@ -4305,12 +4159,7 @@ const BURG = (() => {
       else x -= len;
       z += up;
       if (!last) {
-        let c = box(x, y, z, W, W, DEEP);
-        if (X.ecke && !j) {
-          const [w, h] = X.ecke,
-            d = W / 2 + w / 2;
-          c = turm(s > 0 ? x : x - d, s > 0 ? y - d : y, z + h, w) + c;
-        }
+        const c = box(x, y, z, W, W, DEEP);
         out.unshift(t);
         out.unshift(c);
       } else out.unshift(t);
@@ -4395,13 +4244,11 @@ function parts() {
     return `<path d="M${e(-w, h)}L${e(-w, w)}Q${e(-w, w * 0.2)} ${e(0, 0)}Q${e(w, w * 0.2)} ${e(w, w)}L${e(w, h)}Z" fill="${f}"/>`;
   };
   const fall = (id, v) =>
-    `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="430"><stop offset="0" style="stop-color:var(${v})"/><stop offset=".5" style="stop-color:var(${v})"/><stop offset="1" style="stop-color:var(${v});stop-opacity:0"/></linearGradient>`;
+    `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="270"><stop offset="0" style="stop-color:var(${v})"/><stop offset=".5" style="stop-color:var(${v})"/><stop offset="1" style="stop-color:var(${v});stop-opacity:0"/></linearGradient>`;
   const a = 2 * TILE,
     tower =
       box(0, 0, 0, a, a, 430, 'url(#fl)', 'url(#fr)', 'url(#tt)') +
-      box(0, 0, 0, a, a, 7, 'var(--trim)', 'var(--trim2)', 'url(#tt)') +
-      arch(-1, 58, 13, 78, 'var(--wr)') +
-      arch(1, 58, 13, 78, '#0d0c0c');
+      box(0, 0, 0, a, a, 7, 'var(--trim)', 'var(--trim2)', 'url(#tt)');
   // Warmes Licht im Bogen: Dieses Level ist geschafft.
   const lamp = s => {
     const m = P(s < 0 ? 0 : TILE, s < 0 ? TILE : 0, 0);
