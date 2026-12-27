@@ -712,6 +712,15 @@ h1 {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 87' preserveAspectRatio='none'%3E%3Cpath d='M21.01 6.94Q25 0 33.00 0.00L67.00 0.00Q75 0 78.99 6.94L96.01 36.56Q100 43.5 96.01 50.44L78.99 80.06Q75 87 67.00 87.00L33.00 87.00Q25 87 21.01 80.06L3.99 50.44Q0 43.5 3.99 36.56Z'/%3E%3C/svg%3E")
     center/100% 100% no-repeat;
 }
+.goal.find {
+  margin: -8px 0;
+  padding: 0 4px;
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+  text-decoration: underline dotted rgba(211, 170, 85, 0.8) 1.5px;
+  text-underline-offset: 5px;
+}
 .goal.ok {
   color: var(--gold);
 }
@@ -920,7 +929,7 @@ h2:focus {
   <h2 tabindex="-1" autofocus>So geht’s</h2>
   <button class="quiet reset" id="toSet">Zu den Einstellungen</button>
   <ul>
-    <li>Auf dem Feld liegen schon Stapel. Ihre Steine haben einen Goldrand. Ziel ist, dass sie alle zu Gold werden.</li>
+    <li>Auf dem Feld liegen schon Stapel. Ihre Steine haben einen Goldrand. Ziel ist, dass sie alle zu Gold werden. Tippst du oben auf „Noch …“, leuchten die Stapel auf, in denen noch welche stecken.</li>
     <li>Zieh einen Stapel von unten auf ein freies Feld. Oder tippe erst den Stapel an, dann das Feld. Du musst nicht warten, bis alles fertig gewandert ist.</li>
     <li>Liegen oben gleiche Farben nebeneinander, wandern sie zusammen. Der Stapel mit weniger Farben nimmt auf. Bei Gleichstand ist es der, den du gerade gelegt hast.</li>
     <li>Ab zehn gleichen Steinen wird der Stapel zu Gold. Liegt nichts mehr darunter, wird das Feld frei. Dein Vorrat wächst um zwei Stapel. Jeder weitere Goldstapel im selben Zug bringt drei.</li>
@@ -944,7 +953,7 @@ h2:focus {
   <label id="snwL"><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 19</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 20</span></div>
   <div class="links"><button class="quiet reset" id="move">Fortschritt mitnehmen</button><button class="quiet reset" id="reset">Fortschritt zurücksetzen</button></div>
 </dialog>
 <dialog id="carry">
@@ -4019,6 +4028,62 @@ function fogStack(s, x, y) {
   ctx.fillStyle = 'rgba(30,33,44,.85)';
   ctx.fillText('?', x, ty + R * 0.03);
 }
+// ---------- Goldrand zeigen ----------
+const SHINE = 2600;
+let shineAt = -1e9;
+const shining = now => now - shineAt < SHINE;
+const hasMark = s => s.some(c => c & C.MARK);
+// Helligkeit: rasch an, zwei ruhige Atemzüge, sanft aus
+function shine(now) {
+  const t = (now - shineAt) / SHINE;
+  return Math.min(1, t * 9, (1 - t) * 4) * (calm ? 1 : 0.8 + 0.2 * Math.cos(t * Math.PI * 4));
+}
+// Schein um den ganzen Stapel, hinter den Steinen
+function halo(x, y, s, a) {
+  const r = R * 0.95,
+    top = topY(y, s.length),
+    low = y + th(),
+    v = (k, h) => [x + r * Math.cos((k * Math.PI) / 3), h + r * K * Math.sin((k * Math.PI) / 3)];
+  ctx.beginPath();
+  [v(3, top), v(4, top), v(5, top), v(0, top), v(0, low), v(1, low), v(2, low), v(3, low)].forEach((p, k) =>
+    k ? ctx.lineTo(...p) : ctx.moveTo(...p),
+  );
+  ctx.closePath();
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#ffd873';
+  for (const [w, b] of [
+    [0.62, 0.13],
+    [0.42, 0.2],
+    [0.22, 0.45],
+    [0.1, 1],
+  ]) {
+    ctx.globalAlpha = a * b;
+    ctx.lineWidth = R * w;
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+// Helles Band an jedem Stein mit Goldrand, auch wenn andere darauf liegen
+function bands(x, y, s, a) {
+  ctx.lineJoin = ctx.lineCap = 'round';
+  s.forEach((c, k) => {
+    if (!(c & C.MARK)) return;
+    const h = y - lift(k, s.length) + th() * 0.45,
+      line = (r, n) => {
+        ctx.beginPath();
+        for (let q = 0; q < n; q++) {
+          const p = [x + r * Math.cos((q * Math.PI) / 3), h + r * K * Math.sin((q * Math.PI) / 3)];
+          q ? ctx.lineTo(...p) : ctx.moveTo(...p);
+        }
+        ctx.stroke();
+      };
+    ctx.globalAlpha = a;
+    ctx.strokeStyle = '#ffe9a6';
+    ctx.lineWidth = Math.min(R * 0.07, step(s.length) * 0.62);
+    line(R * 0.89, 4);
+  });
+  ctx.globalAlpha = 1;
+}
 // Vorn am Feld bleibt zu sehen, was unter dem Stapel liegt
 function base(i, y, s) {
   const ch = G.cells[i].ch,
@@ -4107,7 +4172,7 @@ function frame(now) {
   for (const f of [...tick]) f(now);
   if ($('#game').hidden || !L) return;
   draw();
-  if (tick.size || sparks.length || pops.length || flares.length || pulsing(now)) dirty();
+  if (tick.size || sparks.length || pops.length || flares.length || shining(now) || pulsing(now)) dirty();
 }
 let boardC = $('#b') /* ruhende Ebene unter den Steinen */,
   boardK = '',
@@ -4217,6 +4282,8 @@ function draw() {
     }
     if (s.length) {
       ctx.drawImage(shadowS, x - R * 1.4, y - R * 1.25, R * 3, R * 3 * K);
+      const lit = shining(now) && hasMark(s) ? shine(now) : 0;
+      if (lit) halo(x, y, s, lit);
       if (C.foggy(L, view, i)) {
         fogStack(s, x, y);
         continue;
@@ -4225,6 +4292,7 @@ function draw() {
       cap(lay[i], x, topY(y, s.length));
       if (view.frozen[i]) clasp(x, topY(y, s.length), C.run(s));
       if (save.sym && lay[i] > 0.12) sign(s, x, topY(y, s.length)); // über dem Schnee
+      if (lit) bands(x, y, s, lit);
       base(i, y, s);
       if (aim >= 0 && hs && G.nb[aim].includes(i) && !view.frozen[i] && C.top(s) === C.top(hs)) {
         hexPath(ctx, x, topY(y, s.length), R * 0.86);
@@ -4488,10 +4556,13 @@ function askAgain() {
   $('#again').textContent = 'Neu beginnen';
 }
 function hud(v = st) {
+  const gem = `<i style="background:${GOLD}"></i>`;
   const rest = v.marks - (v.twin ? G.twin.length : 0); // offene Sockel stehen für sich
   let h =
     rest || !v.twin
-      ? `<span class="goal ${rest ? '' : 'ok'}"><i style="background:${GOLD}"></i>${rest ? 'Noch ' + rest : 'Geschafft'}</span>`
+      ? rest
+        ? `<button class="goal find" aria-label="Noch ${rest} Steine mit Goldrand, zeigen">${gem}Noch ${rest}</button>`
+        : `<span class="goal ok">${gem}Geschafft</span>`
       : '';
   if (v.twin) h += `<span class="goal ${rest ? 'sock' : ''}">${G.twin.length} Sockel</span>`;
   h += `<span class="goal sup ${v.sup <= 3 ? 'low' : ''}">Vorrat ${v.sup}</span><span class="goal pts">${v.pts} Punkte</span>`;
@@ -5159,6 +5230,17 @@ $('#go').onclick = () => openLevel(nextLevel());
 $('#back').onclick = toMap;
 $('#undo').onclick = undo;
 $('#hint').onclick = hint;
+// „Noch …“ zeigt für einen Moment, wo die Steine mit Goldrand stecken. Die Anzeige wird bei jedem Zug neu geschrieben,
+// darum zählt schon das Aufsetzen des Fingers. Ein Klick ohne Zeiger kommt von der Tastatur.
+function reveal(e) {
+  if (!e.target.closest('.find') || (e.type === 'click' && e.detail)) return;
+  shineAt = performance.now();
+  KLANG.start();
+  KLANG.arrive();
+  dirty();
+}
+$('#goals').addEventListener('pointerdown', reveal);
+$('#goals').addEventListener('click', reveal);
 // Eine gehaltene Taste drückt einen Knopf nur einmal.
 addEventListener('keydown', e => {
   if (e.repeat && (e.key === 'Enter' || e.key === ' ') && e.target.closest('button')) e.preventDefault();
