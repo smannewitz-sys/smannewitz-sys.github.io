@@ -1088,6 +1088,13 @@ body:not(.party) .hut {
   transform-origin: 100% 50%;
   background: linear-gradient(90deg, rgba(255, 240, 205, 0), rgba(255, 240, 205, 0.55) 70%, #fffaf0);
 }
+#cloud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+}
 /* Verloren-Fenster auf kleinen Telefonen: Spruch und Knöpfe ohne Blättern */
 @media (max-height: 600px) {
   #lose {
@@ -1160,7 +1167,7 @@ body:not(.party) .hut {
   <label id="snwL"><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 24</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 25</span></div>
   <div class="links"><button class="quiet reset" id="move">Fortschritt mitnehmen</button><button class="quiet reset" id="reset">Fortschritt zurücksetzen</button></div>
 </dialog>
 <dialog id="carry">
@@ -2637,6 +2644,104 @@ const SCHNEE = (() => {
   };
 })();
 
+// Mond und Wolke in der Formsprache der Türme: ruhige Flächen, wenige Töne, runde Ecken
+const MOND = (() => {
+  const N = 220, // Kantenlänge des Bildes
+    canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+  const full = canvas(N, N),
+    out = canvas(N, N);
+  const dots = (g, list, fill) => {
+    g.fillStyle = fill;
+    for (const [x, y, r] of list) {
+      g.beginPath();
+      g.arc(x, y, r, 0, 7);
+      g.fill();
+    }
+  };
+  // Krater: Ort und Größe
+  const PIT = [
+    [-0.42, -0.3, 0.2],
+    [0.3, -0.36, 0.12],
+    [0.52, 0, 0.08],
+    [0.12, 0.66, 0.12],
+    [0.42, 0.5, 0.07],
+    [0.02, -0.72, 0.07],
+    [0.66, -0.36, 0.05],
+  ];
+  // Zwei ruhige Stufen und wenige Krater: hell und am rechten Rand etwas dunkler
+  function disc(g, m) {
+    g.fillStyle = m[1];
+    g.fillRect(-1, -1, 2, 2);
+    dots(g, [[-0.14, -0.14, 0.92]], m[0]);
+    dots(g, PIT, m[1]);
+  }
+  // Bild des Mondes für eine Phase. Zunehmend leuchtet er rechts, abnehmend links, der dunkle Teil schimmert schwach.
+  function face(phase, m) {
+    const g = full.getContext('2d'),
+      o = out.getContext('2d'),
+      co = Math.cos((phase * Math.PI) / 180),
+      side = phase < 180 ? 1 : -1;
+    g.setTransform(N / 2, 0, 0, N / 2, N / 2, N / 2);
+    disc(g, m);
+    o.setTransform(1, 0, 0, 1, 0, 0);
+    o.clearRect(0, 0, N, N);
+    o.fillStyle = '#000';
+    const area = (alpha, path) => {
+      o.save();
+      o.globalAlpha = alpha;
+      o.translate(N / 2, N / 2);
+      path();
+      o.clip();
+      o.setTransform(1, 0, 0, 1, 0, 0);
+      o.drawImage(full, 0, 0);
+      o.restore();
+    };
+    const r = N / 2 - 1;
+    area(0.16, () => {
+      o.beginPath();
+      o.arc(0, 0, r, 0, 7);
+    });
+    area(1, () => {
+      o.rotate(side * 0.35 * Math.min(1, 1 + co)); // die Sichel neigt sich zum Horizont, der Vollmond steht gerade
+      o.scale(side, 1);
+      o.beginPath();
+      o.arc(0, 0, r, -Math.PI / 2, Math.PI / 2);
+      o.ellipse(0, 0, r * Math.abs(co), r, 0, Math.PI / 2, -Math.PI / 2, co > 0); // Grenze zwischen Licht und Schatten
+    });
+    return out;
+  }
+  // Schmale Wolke aus flachen, weichen Hügeln. Oben ein heller Saum, nach unten löst sie sich auf wie die Türme.
+  function cloud(light, dark) {
+    const c = canvas(480, 110),
+      g = c.getContext('2d');
+    const hills = (fill, d) => {
+      g.fillStyle = fill;
+      for (const [x, w, h] of [
+        [86, 80, 20],
+        [168, 92, 46],
+        [250, 84, 78],
+        [326, 84, 52],
+        [398, 78, 24],
+      ]) {
+        g.beginPath();
+        g.ellipse(x, 100 + d, w, h, 0, Math.PI, 0);
+        g.fill();
+      }
+    };
+    hills(light, 0);
+    g.globalCompositeOperation = 'source-atop';
+    hills(dark, 4);
+    const q = g.createLinearGradient(0, 36, 0, 100);
+    q.addColorStop(0, 'rgba(0,0,0,0)');
+    q.addColorStop(1, '#000');
+    g.globalCompositeOperation = 'destination-out';
+    g.fillStyle = q;
+    g.fillRect(0, 0, 480, 110);
+    return c;
+  }
+  return { face, cloud };
+})();
+
 // Himmel und ferne Stadt hinter Startseite und Spielfeld. Ein stehendes Bild auf eigener Ebene, das nur bei
 // Größe, Ansicht oder Level neu gezeichnet wird. So kostet die Kulisse beim Spielen keine Zeit.
 const HIMMEL = (() => {
@@ -2646,7 +2751,8 @@ const HIMMEL = (() => {
     sky: ['#0f1116', '#171a20', '#23221f', '#30281e', '#14120f'],
     far: ['#1a1c21', '#1f1f20'],
     fog: '#2a2419',
-    moon: ['#f6e6bd', '#d9b873'],
+    moon: ['#f6e6bd', '#e6cc93'],
+    cloud: ['#b99a5c', '#3a352e'],
     gem: ['#3fae9c', '#1f7a70', '#23877b', '#125049'],
     t0: '#4a4136',
     t1: '#3a342c',
@@ -2659,7 +2765,8 @@ const HIMMEL = (() => {
     sky: ['#1c1a2c', '#3b2c47', '#6d4555', '#8c5f56', '#2c2029'],
     far: ['#33283f', '#4a364b'],
     fog: '#8f5f58',
-    moon: ['#fbeccb', '#eec48d'],
+    moon: ['#fdeccb', '#f3cf9d'],
+    cloud: ['#e3a98a', '#7a5468'],
     gem: ['#e08a86', '#b4545c', '#b9606a', '#7a3548'],
     t0: '#7a5a62',
     t1: '#5e4653',
@@ -2865,28 +2972,12 @@ const HIMMEL = (() => {
     g.stroke();
   }
   // Mond in seiner heutigen Phase. Zunehmend leuchtet er rechts, abnehmend links, der dunkle Teil schimmert schwach.
+  let disc = [0, 0, 0]; // Mitte und Radius, für die Wolke
   function moon(m, x, y, r) {
-    const co = Math.cos((phase * Math.PI) / 180),
-      lit = (1 - co) / 2,
-      side = phase < 180 ? 1 : -1;
-    glow(x, y, r * 3.4, 0.1 + 0.3 * lit);
-    g.save();
-    g.translate(x, y);
-    g.beginPath();
-    g.arc(0, 0, r, 0, 7);
-    g.fillStyle = clear(m.moon[1], 0.13);
-    g.fill();
-    g.rotate(side * 0.35 * Math.min(1, 2 - 2 * lit)); // die Sichel neigt sich zum Horizont, der Vollmond steht gerade
-    const q = g.createRadialGradient(-r * 0.3, -r * 0.35, 0, 0, 0, r * 1.3);
-    q.addColorStop(0, m.moon[0]);
-    q.addColorStop(1, m.moon[1]);
-    g.scale(side, 1);
-    g.beginPath();
-    g.arc(0, 0, r, -Math.PI / 2, Math.PI / 2);
-    g.ellipse(0, 0, r * Math.abs(co), r, 0, Math.PI / 2, -Math.PI / 2, co > 0); // Grenze zwischen Licht und Schatten
-    g.fillStyle = q;
-    g.fill();
-    g.restore();
+    disc = [x, y, r];
+    glow(x, y, r * 3.4, 0.1 + 0.15 * (1 - Math.cos((phase * Math.PI) / 180)));
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(MOND.face(phase, m.moon), x - r, y - r, r * 2, r * 2);
   }
   let lights = []; // Fenster, die glimmen
   const lightBox = document.querySelector('#lights');
@@ -2973,6 +3064,9 @@ const HIMMEL = (() => {
     fit: draw,
     // Im Spiel wird das Bild in die ruhende Ebene unter den Steinen übernommen, das spart dem Gerät eine Ebene.
     paint: (q, w, h) => q.drawImage(c, 0, 0, w, h),
+    get moon() {
+      return disc;
+    },
     get key() {
       return key;
     },
@@ -4252,6 +4346,42 @@ function meteorSoon(first) {
   );
 }
 if (!calm) meteorSoon(true);
+
+// ---------- Wolke ----------
+// Ab und zu zieht eine schmale Wolke am Mond vorbei. Sie ist flacher als der Mond, darum bleibt er immer zu sehen.
+// Ein fertiges Bild, das nur die Grafikeinheit verschiebt. Nur auf der Startseite, im Spiel bleibt der Himmel still.
+const cloud = document.createElement('canvas');
+cloud.id = 'cloud';
+$('#lights').after(cloud);
+let drift = null;
+function blow() {
+  const m = HIMMEL.colors(),
+    [x, y, r] = HIMMEL.moon,
+    w = r * 4,
+    h = (w * 110) / 480,
+    im = MOND.cloud(m.cloud[0], m.cloud[1]);
+  cloud.width = im.width;
+  cloud.height = im.height;
+  cloud.getContext('2d').drawImage(im, 0, 0);
+  cloud.style.width = w + 'px';
+  cloud.style.height = h + 'px';
+  const from = innerWidth + 10,
+    to = Math.max(-w, x - r * 11),
+    top = y + r * (Math.random() * 0.3 - 0.35),
+    at = (p, o) => ({ transform: `translate(${from + (to - from) * p}px, ${top}px)`, opacity: o * 0.92, offset: p });
+  drift?.cancel();
+  return (drift = cloud.animate([at(0, 1), at(0.7, 1), at(1, 0)], { duration: ((from - to) / 15) * 1000 }));
+}
+function cloudSoon(first) {
+  setTimeout(
+    () => {
+      if (!document.hidden && !$('#map').hidden && !document.querySelector('dialog[open]')) blow();
+      cloudSoon();
+    },
+    first ? 6000 + Math.random() * 14000 : 90000 + Math.random() * 90000,
+  );
+}
+if (!calm) cloudSoon(true);
 
 // ---------- Snoopy, der kleine Jack Russell ----------
 // Er begleitet die Goldschmiedin, schläft neben ihr ein, springt nach Sternschnuppen und tröstet nach einem verlorenen Level.
