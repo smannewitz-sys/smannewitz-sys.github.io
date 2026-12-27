@@ -904,6 +904,39 @@ h2:focus {
     gap: 0;
   }
 }
+/* Sternschnuppe: der Kopf rechts, der Schweif läuft nach links aus */
+#meteor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 130px;
+  height: 2.5px;
+  margin: -1px 0 0 -130px;
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 100% 50%;
+  background: linear-gradient(90deg, rgba(255, 240, 205, 0), rgba(255, 240, 205, 0.55) 70%, #fffaf0);
+}
+/* Verloren-Fenster auf kleinen Telefonen: Spruch und Knöpfe ohne Blättern */
+@media (max-height: 600px) {
+  #lose {
+    padding: 16px 22px;
+    max-height: 96%;
+  }
+  #lose h2 {
+    font-size: 21px;
+    margin-bottom: 6px;
+  }
+  #lose .row {
+    margin-top: 8px;
+  }
+}
+@media (max-height: 600px) and (min-width: 500px) {
+  #lose {
+    width: min(520px, 90vw);
+  }
+}
 
 </style>
 </head>
@@ -912,7 +945,7 @@ h2:focus {
 <canvas id="sky" aria-hidden="true"></canvas>
 <div id="lights" aria-hidden="true"></div>
 <main id="map" class="view">
-  <header><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="180 226 634 572"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="220" y1="230" x2="800" y2="780"><stop offset="0" stop-color="#e8cd8c"/><stop offset="1" stop-color="#bd9142"/></linearGradient><clipPath id="k"><rect x="0" y="236" width="1024" height="552"/></clipPath></defs><g fill="none" stroke="url(#g)" stroke-width="50" clip-path="url(#k)"><path d="M190 830L526 215"/><path d="M510 200V830"/><path d="M326 581H640"/><path d="M510 261H638a160 160 0 0 1 0 320"/><path d="M612 575L826 860"/></g></svg></span><h1>Annelies Atelier</h1></header>
+  <header><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="180 226 634 572" xmlns:c2pa="http://c2pa.org/manifest"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="220" y1="230" x2="800" y2="780"><stop offset="0" stop-color="#e8cd8c"/><stop offset="1" stop-color="#bd9142"/></linearGradient><clipPath id="k"><rect x="0" y="236" width="1024" height="552"/></clipPath></defs><g fill="none" stroke="url(#g)" stroke-width="50" clip-path="url(#k)"><path d="M190 830L526 215"/><path d="M510 200V830"/><path d="M326 581H640"/><path d="M510 261H638a160 160 0 0 1 0 320"/><path d="M612 575L826 860"/></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1Mjk5NzViNi1iYjJlLTQ5NjgtYWFiYi03MTdiMzgzN2I4NjYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaL2og8E38adl/UWqRroBm/wAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1OGNlOGQyYS1iOWRiLTRkNjQtOTJiMS1hY2QxNzg0ZGRkMzZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoTxQYyvCAmA5nktwhSAP5bAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggJSV5wlVpaKd9nHNAkEPJIN08cXaxVn7Z6iSCdTOBKM2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDAR55I4JnF+/EDHUVmJzAYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIH6EA80Hl/PprU6sOUfMUD5x1QLjvD/CoHSUhi7xFZLaZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQJwZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjUyOTk3NWI2LWJiMmUtNDk2OC1hYWJiLTcxN2IzODM3Yjg2Ni9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjc2ODA0MjQ2LTQ0OWItNGZhZS04MmU3LWVjZGQ1NzEwMzQ5MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAlJXnCVWlop32cc0CQQ8kg3TxxdrFWftnqJIJ1M4EozaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggUDJavE/cVDkkdCFRe2l77QJYE9c74whGcQ4nwK8nIoGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg2qPVCGrRkQ6Oq6wbVPIjn9tKrJvWL4i0cIK7XbgyM110Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHQZeh/pESKiA0ItO5DKNftSi8Vihs4/MDZea3eKNwiw4S57VetFUzRghg9ZFGljpRYgrES4yD2QBoeUuDIKY9w=</c2pa:manifest></metadata></svg></span><h1>Annelies Atelier</h1></header>
   <div id="stair"><svg id="comb" role="group" aria-label="Deine Sammlung"><defs id="parts"></defs><g id="steps"></g><g id="hero" aria-hidden="true"></g></svg><div id="glows" aria-hidden="true"></div></div>
   <footer><button class="main-btn" id="go"></button><button id="dayGo" class="pill"></button><button class="quiet" data-open="help">Spielregeln und Einstellungen</button></footer>
 </main>
@@ -953,7 +986,7 @@ h2:focus {
   <label id="snwL"><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 20</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 21</span></div>
   <div class="links"><button class="quiet reset" id="move">Fortschritt mitnehmen</button><button class="quiet reset" id="reset">Fortschritt zurücksetzen</button></div>
 </dialog>
 <dialog id="carry">
@@ -970,7 +1003,7 @@ h2:focus {
 <dialog id="daily"><h2 tabindex="-1" autofocus>Tagesaufgabe</h2><p id="dayP"></p><ul id="week"></ul><p id="dayN" class="quiet"></p><div class="row"><button class="main-btn" id="dayPlay"></button><button class="quiet" data-close>Schließen</button></div></dialog>
 <dialog id="new"><p class="quiet neu">Neu in deinem Atelier</p><svg id="newA" viewBox="0 0 200 96" aria-hidden="true"></svg><h2 id="newT"></h2><p id="newP"></p><div class="row"><button class="main-btn" data-close>Los geht’s</button></div></dialog>
 <dialog id="piece"><svg class="piece" id="pieceA" viewBox="0 0 100 100" aria-hidden="true"></svg><h2 id="pieceT"></h2><p id="pieceP"></p><div class="row"><button class="main-btn" data-close>Zurück zur Sammlung</button><button class="quiet" id="pieceGo">Noch einmal spielen</button></div></dialog>
-<dialog id="lose"><h2 id="loseT"></h2><p id="loseP"></p><div class="row"><button class="main-btn" id="loseUndo">Zug zurück</button><button class="quiet" id="loseNew">Neu beginnen</button><button class="quiet" id="loseMap">Sammlung</button></div></dialog>
+<dialog id="lose"><h2 id="loseT"></h2><p id="loseP"></p><div class="row"><button class="main-btn" id="loseUndo">Zug zurück</button><button class="quiet" id="loseNew">Neuer Versuch</button><button class="quiet" id="loseMap">Sammlung</button></div></dialog>
 <script>
 // Spielregeln ohne Darstellung. Läuft im Browser und in Node (Levelprüfung).
 const CORE = (() => {
@@ -2465,6 +2498,18 @@ const HIMMEL = (() => {
     return Math.round(100 * (h < 13 ? soft((h - 6) / 2) : 1 - soft((h - 19) / 2))) / 100;
   };
   let tone = mood();
+  // Der echte Mond: Winkel zwischen Sonne und Mond in Grad. 0 ist Neumond, 90 zunehmender Halbmond, 180 Vollmond, 270 abnehmender Halbmond.
+  // Mittlere Bahn mit den größten Störungen, auf wenige Stunden genau. Gerundet auf 3 Grad, das ist etwa ein Vierteltag.
+  const moonAt = (t = Date.now()) => {
+    const d = t / 864e5 - 10957.5, // Tage seit dem 1. Januar 2000, 12 Uhr
+      sin = x => Math.sin((x * Math.PI) / 180),
+      e = 297.8502 + 12.19074912 * d,
+      sun = 357.5291 + 0.98560028 * d,
+      own = 134.9634 + 13.06499295 * d,
+      a = e + 6.289 * sin(own) - 2.1 * sin(sun) + 1.274 * sin(2 * e - own) + 0.658 * sin(2 * e) + 0.214 * sin(2 * own);
+    return (Math.round((((a % 360) + 360) % 360) / 3) * 3) % 360;
+  };
+  let phase = moonAt();
   const colors = () => {
     const o = {};
     for (const k in NIGHT)
@@ -2628,6 +2673,30 @@ const HIMMEL = (() => {
     g.lineTo(x + e, w);
     g.stroke();
   }
+  // Mond in seiner heutigen Phase. Zunehmend leuchtet er rechts, abnehmend links, der dunkle Teil schimmert schwach.
+  function moon(m, x, y, r) {
+    const co = Math.cos((phase * Math.PI) / 180),
+      lit = (1 - co) / 2,
+      side = phase < 180 ? 1 : -1;
+    glow(x, y, r * 3.4, 0.1 + 0.3 * lit);
+    g.save();
+    g.translate(x, y);
+    g.beginPath();
+    g.arc(0, 0, r, 0, 7);
+    g.fillStyle = clear(m.moon[1], 0.13);
+    g.fill();
+    g.rotate(side * 0.35 * Math.min(1, 2 - 2 * lit)); // die Sichel neigt sich zum Horizont, der Vollmond steht gerade
+    const q = g.createRadialGradient(-r * 0.3, -r * 0.35, 0, 0, 0, r * 1.3);
+    q.addColorStop(0, m.moon[0]);
+    q.addColorStop(1, m.moon[1]);
+    g.scale(side, 1);
+    g.beginPath();
+    g.arc(0, 0, r, -Math.PI / 2, Math.PI / 2);
+    g.ellipse(0, 0, r * Math.abs(co), r, 0, Math.PI / 2, -Math.PI / 2, co > 0); // Grenze zwischen Licht und Schatten
+    g.fillStyle = q;
+    g.fill();
+    g.restore();
+  }
   let lights = []; // Fenster, die glimmen
   const lightBox = document.querySelector('#lights');
   let key = '',
@@ -2636,7 +2705,7 @@ const HIMMEL = (() => {
     const W = c.clientWidth,
       H = c.clientHeight,
       D = Math.min(devicePixelRatio || 1, 1.5),
-      k = [view, tone, W, H, D].join();
+      k = [view, tone, phase, W, H, D].join();
     if (k === key || !W || !H) return;
     key = k;
     lights = [];
@@ -2665,14 +2734,7 @@ const HIMMEL = (() => {
     const r = (home ? 50 : 38) * u,
       mx = W * (home ? 0.91 : 0.84),
       my = Math.max(H * (home ? 0.27 : 0.16), 110 * u);
-    glow(mx, my, r * 3.4, 0.4);
-    const q = g.createRadialGradient(mx - r * 0.3, my - r * 0.35, 0, mx, my, r * 1.3);
-    q.addColorStop(0, m.moon[0]);
-    q.addColorStop(1, m.moon[1]);
-    g.fillStyle = q;
-    g.beginPath();
-    g.arc(mx, my, r, 0, 7);
-    g.fill();
+    moon(m, mx, my, r);
     for (const [layer, gap, top, spread] of [
       [0, 84, 0.4, 0.2],
       [1, 150, 0.6, 0.12],
@@ -2716,6 +2778,7 @@ const HIMMEL = (() => {
   return {
     colors,
     mood,
+    moonAt,
     fit: draw,
     // Im Spiel wird das Bild in die ruhende Ebene unter den Steinen übernommen, das spart dem Gerät eine Ebene.
     paint: (q, w, h) => q.drawImage(c, 0, 0, w, h),
@@ -2727,11 +2790,13 @@ const HIMMEL = (() => {
       c.style.visibility = v === 'spiel' ? 'hidden' : '';
       draw();
     },
-    // Neue Uhrzeit übernehmen. Ergibt true, wenn sich die Farben geändert haben.
+    // Neue Uhrzeit und Mondphase übernehmen. Ergibt true, wenn sich die Farben geändert haben.
     tick() {
-      const t = mood();
-      if (t === tone) return false;
+      const t = mood(),
+        p = moonAt();
+      if (t === tone && p === phase) return false;
       tone = t;
+      phase = p;
       draw();
       return true;
     },
@@ -2756,6 +2821,34 @@ const SPRUECHE = [
   'Vierundzwanzig Karat, mindestens!', 'Annelie, das war ein Geniestreich!', 'Die Werkstatt tobt!', 'Annelie, du hast den Blick dafür!',
   'So elegant wurde hier selten aufgeräumt.', 'Annelie, die Lupe findet keinen Fehler.', 'Stark! Weiter so!', 'Annelie, dir macht hier keiner was vor!',
   'Und das sah auch noch leicht aus!', 'Annelie, heute hast du goldene Finger!', 'Das Gold hat sich gern überreden lassen.', 'Annelie, da ist sie wieder, die Meisterin!',
+];
+// Mutmacher nach einem verlorenen Level. Auch hier nur hinten anhängen, Reihenfolge nicht ändern.
+const MUTMACHER = [
+  'Annelie, das war nur die Generalprobe!', 'Die Steine haben geschummelt. Ganz klar.', 'Kurz Tee holen, dann Revanche!', 'Annelie, das zählt nicht. Da hat jemand geniest.',
+  'Eins zu null für die Steine. Noch!', 'Auch Gold muss manchmal zweimal in den Ofen.', 'Annelie, die Steine feiern schon. Verdirb ihnen die Party!', 'Das war Anlauf. Jetzt kommt der Sprung!',
+  'Der Amboss sagt: Noch mal mit Schwung!', 'Annelie, du hast sie in Sicherheit gewogen. Schlau!', 'Rom wurde auch nicht in einem Zug gestapelt.', 'Knapp daneben ist auch kunstvoll.',
+  'Annelie, das Level hat gezittert. Ich hab’s gesehen!', 'Diese Runde nennen wir einfach „Aufwärmen“.', 'Die Lupe hat nachgeschaut: Da geht noch was!', 'Annelie, jetzt kennst du alle ihre Tricks.',
+  'Ohne Kratzer keine Politur!', 'Der Mond hat gerade weggeschaut. Noch mal, bitte!', 'Annelie, die Steine wollten nur länger bei dir bleiben.', 'Psst: Das Level hat jetzt Respekt vor dir.',
+  'Das war kein Fehler, das war Forschung.', 'Annelie, Krönchen richten, weiterstapeln!', 'Die Zange klemmt, die Laune nicht!', 'Heute gewinnen die Steine mal eine Runde. Eine!',
+  'Annelie, das bleibt unter uns und den Steinen.', 'Einmal kräftig pusten, dann glänzt der nächste Versuch.', 'Selbst Diamanten standen mal unter Druck.', 'Annelie, dein Comeback wird legendär!',
+  'Wer hat diese Steine eigentlich eingeladen?', 'Das Schmuckstück läuft nicht weg. Es hat ja keine Beine.', 'Annelie, das war Taktik, oder?', 'Der Plan war gut. Die Steine haben ihn nur nicht gelesen.',
+  'Kopf hoch, sonst rutscht die Krone!', 'Annelie, sogar der Schnee ist kurz stehen geblieben.', 'Aller guten Dinge sind drei. Oder vier. Wer zählt schon mit?', 'Dieses Level schuldet dir jetzt etwas.',
+  'Annelie, Rache ist Gold!', 'Tief durchatmen, Finger knacken, los!', 'Das Atelier hat heute lange geöffnet.', 'Annelie, die Steine unterschätzen dich gerade gewaltig.',
+  'Fast! Und fast ist beinahe schon geschafft.', 'Der Vorrat ist schon wieder voll und ganz neugierig.', 'Annelie, zeig ihnen, wer hier die Meisterin ist!', 'Hoppla! Das üben die Steine jetzt aber nicht noch mal.',
+  'Noch ein Versuch, sonst werden sie eingebildet.', 'Annelie, jede gute Geschichte braucht eine Wendung.', 'Schütteln, lächeln, stapeln!', 'Das Level ist stur. Du bist sturer!',
+  'Annelie, das war der Trostpreis. Jetzt holen wir den Hauptgewinn!', 'Ein kleiner Rückschritt, um besser auszuholen.', 'Der Schmelztiegel glaubt weiter an dich.', 'Annelie, so schnell gibt Gold nicht nach. Du auch nicht!',
+  'Da war der Wurm drin. Er ist jetzt ausgezogen.', 'Neues Spiel, neues Glück, gleiche Meisterin!', 'Annelie, die Steine zittern schon vor der Revanche.', 'Wäre es leicht, hieße es Kieselsteinsammeln.',
+  'Die Kronjuwelen warten gern noch fünf Minuten.', 'Annelie, das eben war nur ein Schönheitsfehler.', 'Verloren? Nein, nur noch nicht gewonnen!', 'Der Werkstattkater war’s. Wir haben zwar keinen, aber trotzdem.',
+  'Annelie, einmal schütteln und weiterfunkeln!', 'Ein Goldstück fällt auch mal runter. Es bleibt Gold.', 'Die Steine nennen es Sieg. Wir nennen es Zufall.', 'Annelie, dein nächster Zug wird ein Gedicht.',
+  'Rückspiel! Diesmal mit Heimvorteil.', 'Plan B ist sowieso meistens der schönere.', 'Annelie, hol dir dein Schmuckstück zurück!', 'Die Feile sagt: Da muss man noch mal drüber.',
+  'Das Tablett ist abgeräumt, die Bühne gehört dir.', 'Annelie, ab jetzt wird zurückgestapelt!', 'Macht nichts. Die Steine können auch nicht jeden Tag verlieren.', 'Stapeln ist Kunst, und Kunst braucht Skizzen.',
+  'Annelie, das war ganz schön frech von den Steinen!', 'Kleine Pause für die Finger, dann Applaus.', 'Ein Meisterstück hat immer ein paar Vorgänger.', 'Annelie, du warst so nah dran, dass es schon geglitzert hat!',
+  'Wer zuletzt stapelt, stapelt am besten!', 'Das Level grinst. Wisch ihm das Grinsen weg!', 'Annelie, tu so, als wäre nichts gewesen. Machen Katzen auch so.', 'Heute verhandeln wir nicht mit Sechsecken!',
+  'Ruhig Blut und warmes Gold!', 'Annelie, die nächste Runde geht aufs Haus!', 'Es lag am Winkel. Es liegt immer am Winkel.', 'Der Schmuckkasten hält dir einen Platz frei.',
+  'Annelie, jetzt erst recht!', 'Ein Knoten in der Kette. Den kriegst du auf!', 'Die gute Nachricht: Du darfst noch mal spielen!', 'Annelie, sag den Steinen, du kommst wieder.',
+  'Das war die Version mit den lustigen Pannen.', 'Zweiter Akt, Vorhang auf!', 'Annelie, dein Bauchgefühl hatte recht. Der Kopf war nur schneller.', 'Kein Meister ist vom Himmel gefallen. Steine schon eher.',
+  'Einmal neu mischen ohne Mischen, bitte!', 'Annelie, die Laterne brennt noch. Weiter geht’s!', 'Jetzt weißt du, wie es nicht geht. Sehr wertvoll!', 'Diese Steine brauchen dringend eine Lektion.',
+  'Annelie, aus Trotz wurden schon die schönsten Ringe geschmiedet.', 'Drei, zwei, eins, Gegenangriff!', 'Das Glück war nur kurz am Kaffeeautomaten.', 'Annelie, noch einmal, mit Glanz und Gloria!',
 ];
 
 </script>
@@ -2855,7 +2948,7 @@ function tidy(d) {
       ? d.ab
       : Math.max(25, ...[...Object.keys(done), ...Object.keys(side), game ? game.n : 0].map(Number)),
     seen = typeof d.seen === 'string' ? d.seen : '';
-  if (!Array.isArray(d.say)) d.say = [];
+  for (const k of ['say', 'mut']) if (!Array.isArray(d[k])) d[k] = []; // Sprüche, die noch nicht dran waren
   return Object.assign(d, { done, side, game, tag, day, ab, seen });
 }
 tidy(save);
@@ -3611,6 +3704,41 @@ function pick(k) {
   };
   openDialog($('#piece'));
 }
+// ---------- Sternschnuppen ----------
+// Ab und zu zieht eine über den Himmel der Startseite, hinter den Türmen. Bewegt wird nur eine kleine eigene Ebene.
+const meteor = document.createElement('i');
+meteor.id = 'meteor';
+$('#lights').after(meteor);
+function shoot() {
+  const w = innerWidth,
+    h = innerHeight,
+    dir = Math.random() < 0.5 ? 1 : -1,
+    x = w * (dir > 0 ? 0.05 + Math.random() * 0.4 : 0.55 + Math.random() * 0.4),
+    y = h * (0.05 + Math.random() * 0.25),
+    a = 0.3 + Math.random() * 0.35,
+    far = Math.min(w, h) * (0.45 + Math.random() * 0.3),
+    at = (d, s) => `translate(${x + dir * Math.cos(a) * d}px, ${y + Math.sin(a) * d}px) rotate(${dir > 0 ? a : Math.PI - a}rad) scaleX(${s})`;
+  return meteor.animate(
+    [
+      { transform: at(0, 0.1), opacity: 0 },
+      { transform: at(far * 0.25, 1), opacity: 1, offset: 0.25 },
+      { transform: at(far * 0.75, 1), opacity: 0.9, offset: 0.7 },
+      { transform: at(far, 0.4), opacity: 0 },
+    ],
+    { duration: 700 + Math.random() * 500, easing: 'ease-out' },
+  );
+}
+// Die nächste kommt nach 20 bis 70 Sekunden, die erste nach dem Öffnen etwas früher
+function meteorSoon(first) {
+  setTimeout(
+    () => {
+      if (!document.hidden && !$('#map').hidden && $('#cheer').hidden && !document.querySelector('dialog[open]')) shoot();
+      meteorSoon();
+    },
+    1000 * (first ? 6 + Math.random() * 10 : 20 + Math.random() * 50),
+  );
+}
+if (!calm) meteorSoon(true);
 
 // ---------- Maße und Zeichnen ----------
 let W, H, D, R, OX, OY, TY; // Fläche, Pixeldichte, Wabenradius, Mitte des Felds, Höhe der Ablage
@@ -3639,7 +3767,7 @@ function resize(force) {
   const used = (bh + rest) * R,
     y0 = topY + Math.max(0, (H - topY - bottom - used) / 2);
   OX = W / 2;
-  OY = y0 + R * (1.0 + bh / 2);
+  OY = y0 + R * (1.0 + bh / 2 - ((Math.max(...ys) + Math.min(...ys)) / 2) * K); // Mitte der wirklich vorhandenen Felder
   TY = y0 + R * (1.0 + bh + 1.75);
   caps = SCHNEE.caps(R, K, D);
   SCHNEE.forget();
@@ -3663,9 +3791,10 @@ function carryOver(old) {
 const cx = i => OX + G.cells[i].x * R,
   cy = i => OY + G.cells[i].y * R * K;
 const tx = t => OX + (t - 1) * R * 2.5;
-function hexPath(c, x, y, r, k = K, round = 0.16) {
+function hexPath(c, x, y, r, k = K, round = 0.16, into) {
   const p = [...Array(6)].map((_, i) => [x + r * Math.cos((i * Math.PI) / 3), y + r * k * Math.sin((i * Math.PI) / 3)]);
-  c.beginPath();
+  if (into) c = into; // Teil eines größeren Pfads
+  else c.beginPath();
   p.forEach((a, i) => {
     const b = p[(i + 1) % 6],
       z = p[(i + 2) % 6],
@@ -4176,7 +4305,104 @@ function frame(now) {
 }
 let boardC = $('#b') /* ruhende Ebene unter den Steinen */,
   boardK = '',
-  orderC = [];
+  orderC = [],
+  trayC = null /* Tablett ohne Mulden, gilt für ein Level in einer Größe */,
+  trayK = '';
+const FLANK = '#191614',
+  RIM = '#d3aa55',
+  FLOOR = '#26221f';
+// Schmucktablett: eine Platte in der Form des Felds und darunter eine schmale für den Vorrat
+function trays() {
+  const k = [n, W, H, D].join();
+  if (k === trayK) return trayC;
+  trayK = k;
+  const sheet = () => {
+    const c = document.createElement('canvas');
+    c.width = cv.width;
+    c.height = cv.height;
+    const g = c.getContext('2d');
+    g.scale(D, D);
+    return [c, g];
+  };
+  const [plate, g] = sheet(),
+    near = []; // Felder, zwischen denen die Platte geschlossen ist, auch über eine Lücke hinweg
+  G.cells.forEach((a, i) =>
+    G.cells.forEach((b, j) => {
+      if (j > i && Math.hypot(a.x - b.x, a.y - b.y) < 3.6) near.push([i, j]);
+    }),
+  );
+  g.lineJoin = g.lineCap = 'round';
+  const hexes = new Path2D(), // alle Felder in einem Zug, das spart beim Öffnen eines Levels Zeit
+    links = new Path2D();
+  for (const i of orderC) hexPath(g, cx(i), cy(i), R, K, 0.16, hexes);
+  for (const [i, j] of near) {
+    links.moveTo(cx(i), cy(i));
+    links.lineTo(cx(j), cy(j));
+  }
+  const shape = (grow, dy, col) => {
+    g.save();
+    g.translate(0, dy);
+    g.fillStyle = g.strokeStyle = col;
+    g.fill(hexes);
+    g.lineWidth = R * grow * 2;
+    g.stroke(hexes);
+    g.lineWidth = R * (0.8 + grow * 2); // wächst mit, damit der Goldrand auch in den Buchten durchläuft
+    g.stroke(links);
+    g.restore();
+  };
+  const deep = R * 0.28,
+    xs = orderC.map(cx),
+    edge = Math.min(0.24, (Math.min(...xs) - 4) / R - 1, (W - 4 - Math.max(...xs)) / R - 1); // breite Felder: Rand bleibt im Bild
+  for (let d = deep; d > 0; d -= 2) shape(edge, d, d > deep * 0.82 ? '#0a0908' : FLANK);
+  shape(edge, 0, RIM);
+  shape(edge - 0.045, 0.5, '#15120f');
+  shape(edge - 0.075, 1, FLOOR);
+  // Vorrat und Vorschau liegen auf einer eigenen Platte
+  const x = tx(0) - R * 1.25,
+    w = R * 7.5,
+    y = TY - R * 0.98,
+    h = Math.min(R * 3.2, $('#bar').offsetTop - 8 - R * 0.26 - y),
+    slab = (x, y, w, h, r, col) => {
+      g.beginPath();
+      g.roundRect(x, y, w, h, r);
+      g.fillStyle = col;
+      g.fill();
+    };
+  slab(x, y + R * 0.26, w, h, R * 0.45, '#0a0908');
+  slab(x, y + R * 0.2, w, h, R * 0.45, FLANK);
+  slab(x, y, w, h, R * 0.45, RIM);
+  slab(x + R * 0.045, y + R * 0.045, w - R * 0.09, h - R * 0.09, R * 0.41, FLOOR);
+  // Der Schatten fällt um beide Platten zusammen. Er ist weich, darum genügt ein Achtel der Auflösung, das geht viel schneller.
+  const [c, q] = sheet(),
+    small = document.createElement('canvas'),
+    z = D / 8;
+  small.width = Math.ceil(W * z);
+  small.height = Math.ceil(H * z);
+  const b = small.getContext('2d');
+  b.shadowColor = 'rgba(0,0,0,.65)';
+  b.shadowBlur = R * 0.55 * z;
+  b.shadowOffsetY = R * 0.3 * z;
+  b.drawImage(plate, 0, 0, W * z, H * z);
+  q.drawImage(small, 0, 0, small.width / z, small.height / z);
+  q.drawImage(plate, 0, 0, W, H);
+  return (trayC = c);
+}
+function pit(g, x, y, rim) {
+  const r = R * 0.95,
+    q = g.createLinearGradient(0, y - r * K, 0, y + r * K);
+  hexPath(g, x, y, r);
+  g.fillStyle = rim;
+  g.fill();
+  hexPath(g, x, y, r * 0.955);
+  g.fillStyle = '#0f0d0c';
+  g.fill();
+  q.addColorStop(0, '#0d0c0b');
+  q.addColorStop(0.4, '#151311');
+  q.addColorStop(1, '#1d1a18');
+  hexPath(g, x, y + R * 0.045, r * 0.9);
+  g.fillStyle = q;
+  g.fill();
+}
 function board(order) {
   const k = [n, W, H, D, HIMMEL.key, view.lock.map(v => (v ? 1 : 0)).join(''), view.twin].join();
   if (k === boardK) return;
@@ -4186,48 +4412,16 @@ function board(order) {
   const g = boardC.getContext('2d');
   g.scale(D, D);
   HIMMEL.paint(g, W, H);
-  const r = R * 0.95,
-    v = (k, x, y, q = r) => [x + q * Math.cos((k * Math.PI) / 3), y + q * K * Math.sin((k * Math.PI) / 3)];
+  g.drawImage(trays(), 0, 0, W, H);
+  for (let t = 0; t < 3; t++) pit(g, tx(t), TY, '#5a4c33');
   for (const i of order) {
     const x = cx(i),
-      y = cy(i),
-      deep = R * 1.5,
-      lock = view.lock[i];
-    [
-      [3, 2, '#2c2825'],
-      [2, 1, '#211e1c'],
-      [1, 0, '#151312'],
-    ].forEach(([a, b, c]) => {
-      const A = v(a, x, y),
-        B = v(b, x, y),
-        q = g.createLinearGradient(0, y, 0, y + r + deep);
-      q.addColorStop(0.2, c);
-      q.addColorStop(1, 'rgba(22,21,20,0)'); // darunter scheint die Kulisse durch
-      g.fillStyle = q;
-      g.beginPath();
-      g.moveTo(...A);
-      g.lineTo(...B);
-      g.lineTo(B[0], B[1] + deep);
-      g.lineTo(A[0], A[1] + deep);
-      g.fill();
-    });
-    hexPath(g, x, y, r);
-    g.fillStyle = '#5f5749';
-    g.fill();
-    hexPath(g, x, y + R * 0.025, r * 0.965);
-    g.fillStyle = '#26231f';
-    g.fill(); // Kante
-    const q = g.createLinearGradient(0, y - r * K, 0, y + r * K);
-    q.addColorStop(0, lock ? '#0e0d0c' : '#171513');
-    q.addColorStop(0.45, lock ? '#171513' : '#25221f');
-    q.addColorStop(1, lock ? '#1b1917' : '#2d2926');
-    hexPath(g, x, y + R * 0.02, r * 0.87);
-    g.fillStyle = q;
-    g.fill();
+      y = cy(i);
+    pit(g, x, y, view.lock[i] ? '#3d3527' : '#5a4c33');
     if (G.cells[i].ch === 'S') ovenArt(g, x, y);
     if (G.cells[i].ch === 'D') socketArt(g, x, y, !view.twin);
   }
-} // Mulde
+}
 function draw() {
   const now = performance.now();
   ctx.setTransform(D, 0, 0, D, 0, 0);
@@ -4919,21 +5113,24 @@ function undo() {
 }
 // Sprüche wie aus einem gemischten Stapel: keiner kommt wieder, bevor alle dran waren, auch nach einem Neustart.
 let praise = '';
-function nextPraise() {
-  let b = (save.say || []).filter(i => i < SPRUECHE.length);
+// bag heißt der Rest des Stapels im Spielstand, was der zuletzt gezogene Spruch.
+function draws(list, bag, was) {
+  let b = (save[bag] || []).filter(i => i < list.length);
   if (!b.length) {
-    b = SPRUECHE.map((_, i) => i);
+    b = list.map((_, i) => i);
     for (let i = b.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [b[i], b[j]] = [b[j], b[i]];
     }
-    if (b[b.length - 1] === save.said) b.unshift(b.pop());
+    if (b[b.length - 1] === save[was]) b.unshift(b.pop());
   }
-  save.said = b.pop();
-  save.say = b;
+  save[was] = b.pop();
+  save[bag] = b;
   store();
-  return SPRUECHE[save.said];
+  return list[save[was]];
 }
+const nextPraise = () => draws(SPRUECHE, 'say', 'said'),
+  nextCourage = () => draws(MUTMACHER, 'mut', 'muted');
 // Was neu in der Sammlung ist, dazu Punkte und Vergleich
 function result() {
   const m = st.moves,
@@ -5017,14 +5214,15 @@ function missing() {
 function lost() {
   KLANG.lose();
   const full = !st.cells.some((_, i) => C.canPlace(st, i));
-  $('#loseT').textContent = full ? 'Alle Felder sind belegt' : 'Dein Vorrat ist leer';
+  $('#loseT').textContent = nextCourage();
   $('#loseP').textContent =
+    (full ? 'Alle Felder sind belegt. ' : 'Dein Vorrat ist leer. ') +
     missing() +
     (undos
-      ? `Du kannst noch ${undos === 1 ? 'einen Zug' : undos + ' Züge'} zurücknehmen oder neu beginnen.`
-      : 'Beginn neu und plan anders. Die Stapel kommen in derselben Reihenfolge.');
+      ? `Du kannst noch ${undos === 1 ? 'einen Zug' : undos + ' Züge'} zurücknehmen oder es neu versuchen.`
+      : 'Beim nächsten Versuch kommen die Stapel in derselben Reihenfolge, das kannst du nutzen.');
   $('#loseUndo').hidden = !undos;
-  $('#loseNew').className = undos ? 'quiet' : 'main-btn';
+  $('#loseNew').className = undos ? 'pill' : 'main-btn';
   openDialog($('#lose'));
 }
 // Erst eine schnelle Suche. Findet sie nichts, sucht eine zehnmal breitere weiter, in kleinen Schritten neben dem Spiel.
