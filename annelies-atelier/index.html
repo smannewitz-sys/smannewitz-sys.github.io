@@ -1311,7 +1311,7 @@ body:not(.party) .hut {
   <label id="snwL"><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 28</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 29</span></div>
   <div class="links"><button class="quiet reset" id="move">Fortschritt mitnehmen</button><button class="quiet reset" id="reset">Fortschritt zurücksetzen</button></div>
 </dialog>
 <dialog id="carry">
@@ -1591,9 +1591,10 @@ const CORE = (() => {
     }
     return st;
   }
-  function value(L, st) {
+  // Bewertung einer Stellung. gold und raum gewichten verbliebene Goldrand-Steine und freie Felder.
+  function value(L, st, gold = 7, raum = 4) {
     const g = geometry(L.cols);
-    let v = st.pts * 0.3 + Math.min(st.sup, 12) * 4 - st.marks * 7,
+    let v = st.pts * 0.3 + Math.min(st.sup, 12) * 4 - st.marks * gold,
       free = 0;
     for (let i = 0; i < st.cells.length; i++) {
       const s = st.cells[i];
@@ -1619,14 +1620,14 @@ const CORE = (() => {
     }
     if (st.twin)
       for (const i of g.twin) if (st.cells[i].length) v += Math.min(CLEAR, run(st.cells[i])) * 3 + (ready(st, i) ? 20 : 0);
-    v += free * 4;
+    v += free * raum;
     if (free < 3) v -= (3 - free) * 15;
     return v;
   }
   const keyOf = st => st.cells.map(s => s.join(' ')).join(',') + '/' + st.tray.join(',');
   // Strahlsuche: liefert eine Zugfolge zum Sieg oder den besten Weg
   // Hält nach jeder Stellung kurz an, damit eine breite Suche die Oberfläche nicht blockiert
-  function* seek(L, st, width, depth) {
+  function* seek(L, st, width, depth, gold, raum) {
     let beam = [{ st, path: [], v: 0 }],
       last = beam[0];
     for (let d = 0; d < depth; d++) {
@@ -1641,7 +1642,7 @@ const CORE = (() => {
             if (won(L, n)) return { win: true, path };
             if (stuck(L, n)) continue;
             const k = keyOf(n);
-            if (!seen.has(k)) seen.set(k, { st: n, path, v: value(L, n) });
+            if (!seen.has(k)) seen.set(k, { st: n, path, v: value(L, n, gold, raum) });
           }
         }
         yield;
@@ -1681,6 +1682,7 @@ const CORE = (() => {
     value,
     search,
     seek,
+    keyOf,
   };
 })();
 if (typeof module !== 'undefined') module.exports = CORE;
@@ -2223,6 +2225,9 @@ tag: [
 ]
 };
 if (typeof module !== 'undefined') module.exports = NEU;
+
+// Von gen_loesung.js erzeugt
+const LOESUNG = {"level":["B+A@08(,-+","@538*++3/","6=G3).<JO5FHJF<C263","2?F<7;F)06C)?+","3/@E4).-53A:43","9;.48K92CRH,?8@FKA?>C)9",".D*5<+.2<<;I>0O=2HQJ:E","9,C246MB=<AF6/+","4SBPH707,L*8A3=IG3D49","5EF</1<C)4K/68FLKGEARIHSBL26","F,6IG9BA7MB@<8.;RH@","D<1>4016272K-@JF<;C<22","=5-(BP1<>).3=6)=","+)9<.2.-5C,EA6[SZ45ERL","7EP>6@I5T\\<L^]>C9G9RV[HDP<","D-7/1-=6;:H>3J=4>B5(?E",">K@1?;0)CXQA4ANN7DHPXGQCNVR0D7+","E/LK487?MDI-6459)(D7-9","HS4BOPNGCM*10579LY.N,<,F879=/0]Y^@","0)LFQ;UBGC9A/R*3:87JB,+9-2X^>E8","?LPJ?FA*RLA9;6+8ZCF2T4;EA",";7NA*10CS4QM3=2@6/(A6@5K-S1:5","+2B=EMG<UB[D9G.P[`+QGS9IGEF.9P","7PB=S*@HJ6_4;.<PC<Z\\(+A?L6DR",")70B4D7,NAHU>I9:PER]J-S16AIZC;7N","K,.:/6PE.PX9AUQDHOQM:0/.40","J.-684>49QRVTDF9)4CK2+6)>@QRHGC","WXJG3(.BDND1?8C0\\(,6=HI;b^ZS]XZRPX`,P?F/","?(8A405O6AER-,(SF95HC0;7F?A8L3/",",67Q[S[\\]PC]?PI\\3L]_[ZU_)+H9,=8@N)OQ48W:5"],"vorrat":["EC)2E:*+54/-A","H8+EC26A.+5<6@;)","=ND0,(94ALQJ1>0Q(5HF;@6,<7P.M","HLG1<>G=*GH7@2B/40=;","8CK?CMM+N6@GP(<,0705:=9).8?2.987*4M-N","HCMEM+C;6,3:>+3;(-4","2=BL,-LEG-D(3/","59=C*S4P-(5N*@VNLPK>=6>F1ZS*JL2","G=K4?A8-7)6164","1G95<COGEC0/:D</.9,-=1<",";@67JE)0F8QF-;CFK8I32-.JAH:,","2:K*2=?D7*GIL<;BA","9FJ1?)><4?","2BCJB(6@272-","I/EP<F3C;:EG=*,PHL=","?2C(MHEC)2E(ED@K+D49>8OHDBO:QGFK8IB;./","*2+A.016D/0(<","?GIBC25(E->4?GICH/,6LC","M04L?;=E)24B.-","1,67*5@084>-*G@D7*=","@92<5=>E1:3;2(N,-F).31<8A:","9(M@D62C35<121B)","=<8><@>6FO*D>:?D10=>HIG",",WIQLG=>KMWU@A-*O5E8+I8<.3J","J3LC?JB>(/?I16)TL>4",")31C?A)7</@K:AEH>","HO/3>(->C-8.0","E=5<:GL,?GB4H(;7<D:EJCGQ>=3+5E","08:+<;42BH2.IB>ACB(2<1","-=JCQ29OGPHFF)3-FGPO*=9,84BN4/;","+8?;13SH41-5I/3?G:DQC3","=</)1?1>*@5-1","AC?68@;KFAF<3GFIHA24*46,15-+)-(",">3FK4>PN7-4,*8=T@MQJCF<GMO?4","LP0L-SPFQJ=?NCGSEOF0>6>CG94:G?8(B.",",C</9L*/:;=H4KP>-O1;?(-2*.>=0","3=J26421EJQ(8@0@","B:M>:HC?276/,31H:A942(-;,K4BD:","1>E;IB,@?@H>@9D?.;16;,3","=86.;?8C96>(753H42567+KDG=H>?+,",",6:32.6C>F86<FD31;I5HC26*:5?FMD16;@N:","O0;*4MJ1HMN408(LM3,:62*ID=3/9LB","4->BG=>@66(,@>","?J@K5(0+2:5*795;(","A?:2@06)+9","26RBCS4DB5F3F5E31MQXA2@-H(><G","4,*0CMGLN?5+-1/1;3+3","3;@JFQGK1M<4><(45*9S@NRA48*-:>J-4><I5-71","=;-.,-.26H(27B","5(3HJC?54H./8@-","6OP/K1@,","(PN3.,EM:2*+540?C580186FE","I35F?A6,:4?;DRQ?.PH)F;<RH:DH=2=","/O0,.BNO/HI>G3.<(>C","KF2=6P=)-34>H+","AE(92+9:201J<.","@NP-GOQ;@9+),434*)(->B@M-DOM(K-+","/+HB.SQMCRS9<)+9=534)<S+EFG4TPD","4)K56F31>6>I>K+O0SMUBT518E@;(WB:,T2LUMQ2",":35K>R?=>BG=@;*A3:*,:BL",":5*E8CBJ(5*:6","GOQ9:M/-I=)T0/CGIW8?F3=AHFGHGF/","O?5+A98H","8K@B=)K5@6",":A38<(I6GO<P67AJO?G+","T7)HD.OT53OA95",",1<>E=-;(32@FG62*+A31+6/<2=<@8;91+","FNJDE@D<C8*C,46.?AD0.GE","KM:67A23OC<V:AEIWA6+A4J*G6:0CM","X5NKA7+>QN@GDLN(M*6A+L","<F>Q[/O;T;(068L75-RNJTOP_]XBGXUZJYZLPK4?","7NJMLKDL0C95(,?X0P:D3=A","?;(8+-;:-",",76/C6?:5:6DIBA(MQG-4:","<G(,<+K/+:9","4,9)H:1*,>=?ALQ7BSHO)EOM?5:7","U*Y@EAK4/?,@,.EVKOIS?UNS.N/FH2<5","1*>:KA10/3:2213RJH(59BG1L;EFQG>=E2BR)","GO-6;:.EG-M7BIS:,","<O>K2.*:A0,.83432@L*D7PB<",":JEC;*24-.-2H+>@","BJ:7ND@2*0.,>@EE.","N;F6@A-27,RKTU)@,KDF3QF)?P4.JNK8CPK.:",":>H9=,4>*I,3@",",9OM0F-:,M(-1","A1<0>CIHM+8<*@;0","E4A3;F9(MJ?(6/7E","NJF@M664A.3","<1MJ?(-7>16;42EL6DGI0",">@NA@6)I?3=>0A:9C89+,>","3/(4G32CH<>+:8","=-;@;N=E)EPI9=D</=*F;","DFE7BDD4<9.>+SH)ECL>*DE","7BGTFASO?@9J0P7,B:*RV+QD?5@7","4EA<L,*)4(A<>C<:;BINADQFD7-@/HF2Q","DQL4,*AL6=H,435H=GO-;9M@","KLAH/:K210JL>:9@;H?","AOH?;=+56)4Q6D1?7/?",">:-=59L?>A49AIHJKCR<G=<D2<4(","<2FMEC.TD3;=E+J","SFT1V?-423IA57K1834/0:>H3","6>OH4)LVBF6/5CW6;78H4+PWR-S5H+.HAI65","(2HC;6D:-<)=H,(1","G34@;?,=6A?.?IM=BPRMQ3@;DH11)","(0G2OTJ.Q-LM(5*,70E:A.HDF?,.53MC","@VTE@PK+2GHIC<A.9G-=>8-4I-A3M@WI,I8-8IEJ","H>@97)16P;EFDFNJ+H(J-1>9/6IPN@>9I/3","5<@243@9ME4DQCG=,",">7ERD6G3O4>-*","*+,<=/AF6C>H59=2","*D.+P6K@M*7G<L5N>","?)F3/=1N2PH(>6+DF","I)BDK:AH1./6BC>,7T9SURPTNIJ;U?CP0P=96;","5+B:?A>L0>CNF3MKCP*.,BR5/EL7","@N5>9.HDC","@3>GIN98@-4A?>.A:?RJ659(35@E=GJC??MC:>?3","KF5R<M,9LR023(J1DHO3PL8BTLP>6C=","=NAFGHK1):>?2.3)-",".;3B>1EF,I2N,6:89@2<+.<GE;.F","3.GKC;:5K;:9G=?=HDA<INGFFJN=5-PL<3",">3+FJ<73AH,ICNDL0PL20:2?G+3/",">.H2?+0=","V:KA9(JN1C;B.ZPQF>JOT2OW3+8*510,:B=50DIF","9,FB:/DTFOD?54T(,-UJ0,UK0","-154>3C?GQP4FPB=>?FEAF>B=3;F836FDIH)D.E4","N;(6@AJC-VK46OY64J.2357TH2=N8","4;EA<=2@E*;I@,<.",":38B,F>K72<C37)@K,I","5=-3(>PB7Z,FSXQ3>4KYL8","3@)G-7<@>,312","AL6OJ3MBR(?)=V-E1M62:)F9A<7J+T<I;?/:B","JT7WV:JEaJH:V9798F9YIRc,7Df_.Ea","7<5;7?*,C):","(TM;CQ>0+6F54TPHI)<+)5<=B+G9@SONJTL8","5IBK)1I6G=8<7>NJE.B","HPF9>C78T+0M?C/1?G)","ON)IHA:K>@>WFZGBFV@MTN+ASU6C","DH+?CV>BR<D:Q;LM168BFB(5807ZU2U","+H5OK8?)4JO","57BFEJ>+9+?/>E4;7?PREG7?D@Q6(S5CW+","D@?<@P:B2@>?)B1@","H7/?+>F;61*,NAOF>3+M68=E,","T7>L20B@M6I;DCWQ)L,X?KACI<G(EM?SO@P0C9M(","4MTQPR7W>6JL=KV2KUC)0>B+P*1/?","1<MB(G;E7:,N9=,)?F-7,348QF/GFKEF8H2L:J","8F<D:6=,*.026","FK>1>K4H;,+6/+9G-I=Q)",",LK>?44;?1B/O-)?1VC9JMN7HDONOD)9R:K","A6C;7E,ECM@QKD(DK:L<DFH),04","DQOWOMG?I<2=>TUD97N+A6C;(0;48W5Z=>H=-7P6","3J@6OS3:","-PI=H)-75B:>5","6@;4H5>TUJ.E7,-37,>C9F3P6LV24?F","EG(HG@W@ME,157*+505","-,+Q=)>677;<HGC@KGKGLKODO2QODN:EVE;7<7G.","1H,=5?6FAKGIAB(07)4AKI","1H/BJ=+E579J.,B1/<.2-<F)<GLJI","87<1AHTLPAH@OHDQ:>Q@M2I-?","49S.BJMI?Y4398FN","E+83LP>1QV@H7EPD9UXB)J1N1A<-=5/","CJ60;+=>0RBS7Q;K=G0O2<;FF*G;K4",".B;>FH78KFJK>9C-@J7TJ,Q+8+<O)304/Q:A.>HR","LH;4;H81*0D:BC2:3D","@H8/LWL,N49P0GF1AHOW8U;**/I+/QW/7C->.","D@6=<;2@B1323,(4","+0V4Z/I9AM+KT1;/T7J1Z.","LGKB4P9>CKJ.=G-A0:+9AUKSHI8+Z>/L","?7A-;UMX9C38/-CL>-.HAKRV5","1)34JBFEMD<13423+>21ED@<H2",",6ULME*)@JW46+","-S:0+JHV42]LIA9U-8<@G(SHXT/U","-A:(AK8=9R9S7,0>0","@ANJ=3C50D@NEY[DEO7GN<G:PTFPRESE[27<F","2C]AB+OV?+M0WVF,:<.SW(K\\YH:2NC4","VH@?>O6(G;IE51BG","P3X>E+0+,-2@+PN5","=D<E=G807FH)5?.G","K4/-P4XP9BJ:OED68O9M=<D:5@0,","8I?ZML4*,79AH=MSHL2Q","VZLLPQ,0[LM-801><O\\E:5K(E4AL;64HPL024Q5N","53.@<D5FBD(-4*8=2",":>6H:2:6,/HC18KF)3","GEI6D+D=04DK5HUSI32@<>HCG9IG","2=EK:;9A4L;*O65246:26)134G69+G><OI<8;?","SQLGF?807,KOACHEI)=;6OGEFD0DEO35(4,9E","01MY=97,NJH@>E1KL)*(>5IT65FL-/9",":E838(5:3*","FN/;6+:*SA<7BG@@<>+",":E,J49@H5@6):35N>7.<ASQO98=","-5.=G?@?VTRAB.A9)+>C<H+)1)K0LV>","L6>O-/C920818B@C->AB:GQR.68:8HE)@NOA8=","-/[_+-YHR,.-C5-DZC5OBOM-Y3","TO8J+0WV==H)3MC10;89@Q=)8?.K","B+;JN12B@6M1=0232LG:3","1,EFN5=N></::<)H;+.","29:59OL,64;6E48IMH.)NIB8>W=(","NU24/6,67=5KUMQAE:19DRMK2T:J=?5L*F;*WLM:","@K;0:)X8HCJBTOMHOYP?(FSZH2+QI/O5W",")3CSF6+59.2N0:J7?G:N5=>-8B(+989,I+8NB7;F","5160IA3MU8H+","/3U.2Z/<7+689>7E@5AFTNFV19","M6(2.?46>IM67?PBAL@B;@G<A=6@E>9A@6","BO5A0O32O?2@O)3>B1MU?9IDBGRZ=/Q:SV?=2LQ6","C5K`OV5+91/*]YO<;4BG:J[QR`;C",",:9>*:<:5","261HIP>K:6F5:3)+56J@BH=2@","1QVQM+AF3()-JN@10PFK;37849):JQ","K@PIKJU9JV6@?1,<7G?D=0@88?[0:,W","76MOY0L]JWOD78B:J*9+PE@S=B5P97,H.2WX,70L","-XM=3S_76?5[54c6>(WUS>T1-4>S-=<FM@T,Q;","*+/F<;8(B/0","68C>OET.DC-,6D(=DT0:2>@03@DD",".9GB7DR;?ABI6(>OTS+S-V.-E4","408HJ7738J@-WV=EP(E+)+/W5Q","J9.H=887W:AE+)T4/BJL?DQFTF2YNUC<8","D9U>-LJKLK@JZM4IKJ49/;:WM-(9[S9YU95LO5B","<7)>K+.62A:H;01+","1<J0FGJ1<H,7(0)A=B(","K8:.Q,8UN<G47BJRD9A10+,KV:3/<:F/","<R\\TR)2.N615;EOPR6JLW-8O6","M@?E8IMN(ST.+)BW2OXP*6M@EC8A+QD0I7","UGE94),7679JW,=KD4M@9R/BJTI2.-8:H7,-E","7/6+KVGL-JH+T1G?CPO?GEO/;=6>@B,",";7?A:*.J-4DB*/L0)F8LH/<:8<O:2<-21>","Q84H+SQSU+TDFSN/B(=?8WJ@G7N.2H89+H7>DF?G","4GK8N@GCHA+Q/6C3IS;49)TU-/+L)-1K>K","L3S9U)ST14>ZLQD35@*DCF5-:5KMQ=C","EJ1A9=@P?N(/LBAALBIG<E;C=6P5BU4MBB1SBO55","1BDE.27D","KDX(,WU,*-L)N=A7NA)4EPLWN;F=SK2NIDLK7A","7E,3;7H>IO5-91>JC<H","-.;OZ5@DKHOVEDI2:Q1,EB>CBLYT,1","59(L;67JB7;?PFZ6@\\8Q@UMK.","IHDN24864HA79()D+6A4637/:*)RWPFE8S","FA36ALF*>13,?15/","(G?BIS7,K7;6XM6LNDU0A9VI3","O?27,*:8EGQ7=;90/FN5","3G=6@S?G:5B+54BB7/C",":-2IMNSaf2E=:\\ZTS^,CHQ)IOQ,V`=K_4=3_K","@DE2H(8*1@WPPB+J*7;70?7J2FBLHDBS4P","*=D+/6FBGQJ4NL,0M@","LABA7B7BYAW[<RGRGEQ7)9","AL<T@2-)O07,W574>?RANWLGP+60","43J:H,23+;QFF/HLGH;70?>4?1;A.0)=HD+?0I>F","=0)R/?^SQ0_=@DNJQ+.P<753(\\NaZGPF0N;RVNF;",";R3HJ.A7BVLKQ(SBL5(>6D(HJ6C-,I7BDEP7867Z","4>KB,@4A?3=","RKJ<=M51*IK>-7,J@02","AC0>73TD1A<+0JF?M@.3J=>T0PUN@>5O<YW=5","=B8KG@HG4@B5UQD=2<G.642<)0+,N=:DH+J","HG+CM9CDBJC68EFK/F>E","VLQH(GIDZJW@,C?H75*IA,6F8KL4","12<2<=0F2EO;E","ZS.N=PV+-<@ML<82CKM@<A?F/","-4DN4V45*?IA/4B9@S@EJUBMWM@0","A=0E4DLHA381*.,40MOK8/UQQ@>+",",(TL;BM6+B;L@H>bT1+BYT.J^ZVC2?M`[L,T","<249=,92F8BLVN=ACEGN:<1MMB:3G4@NJ.TM(","CHA?4,*F8*,(P","L>BBG+78*-CA>F-(K>>","B;7P6C9\\@=QAZAUHDF*+A59FO","72NT@A6OMA6+6(;DC*E.>MBLK=GVL67EMB","LE8-G7AQX,Q.,9+7>0M<=7;KNAO7WYNMXD4Q9","9IJ*@P7-)@>E97,>3.6L;T+DIZ2E,(<84JI","/-@1<JB7501)@","5.WI2HIH8YLW8CK;ZC<F>BR,M",">Z+C9,.5*VL0JN+F98T4V,N=FNDPZLB@","B>+;6U4ZMWUP/0+NUYS?:489D7-A-(.A0@HPA","1V-QD4ELDF<>/?(HR8OBVHAO5@*","MEUSOE:65-)(:QM@Q8/6I;3LGW1SNIA4"],"nebel":["(,94;32:3=HA:8","51?0/CFJBRH,3IG1","K=84N>F5*4/6*","-7;NP7(?)FH,=G","05R-)@-MC=D-/@9=HPJ0I2",")3(I>0>1?.6A+AH4Q8?/:HDFG+H","B8+<RJ@N)=,EQA=F6,FG3(-G","6A=9G=SW7708A0=DCTMF39RP+-8"],"ofen":["8=?4/3)1<C,","E,=246E/@)*","QG@6I/,31?1M)1QEC)D67?=;<.G2","@J*813VR-4>H(JN357=","<A:4;->7*@B,:<DA","=ES3C;5U?CKMN1>*;+","=E;,L<;F?GF*/I?8@E+","4-;@3;L->ND7/+?>04L"],"guss":["C>NE12A*4/0","1<)32F3+MH1,56=-:GJ","2075*CP@?(2EG=EHJ:HG(GIKSH+-","+SHG1B49/=5K/(H2(B<I/CQ","4HM*JC2H+/1H@","5@TNA4>3.*,IG@0G","2*112B.3>0G:A4QDHC<2FI","NJ74KAB1>F?A@AK3(>J@KK+>4"],"mix":["?SII<,68==,3J7?4E;G?412","2I*P-F4H>6=A5FHRG<HFGG+","QOV;I-*=JXA*5","L35(-A6@JL0;L*/0",")@<-)==A?D?+B.DRV-<.A/:6G","=AB=95A:NIB/9=,01)@8K>","D(N:0A8?I?1G+98?>47N,98RS7","4MT)@?;H(>I-?=","?576G4*(P@KMQPOB2457E4J9SOK","LK)81B6+GY=*9+DL,6,7NF?","BF5@8*D+9A:B1<,8BF=8?798:BG/","7-8B/.;F?A@?5","9A=:8KE/(9L,IJ","[M]8:B1\\-=;B40\\:;<(-\\J*","8<4QL>N87EM@7A*94JZ2(,0:8+","-)OT@JVR99A+4HG:A9E4","-;15HI7;6C<)9=;G01:A6<4S<2.F",",L*45BJ6:?G40.2R0;:9JQPL.","SKL?VLJOB5E+0M+)49*SI>6OJ?1@","4ZDQIMK/.ME=1/BN(;I2N-=",">FK2*4(A*?=)=>-()0*D:+Z8U?JN","M?(@<>>?I@<5E4,;01;H=1DE=5?","(T;I?,KI5KI5K>.G<=FG0G6LU3A.","FQ52E7T@J6FGIM6*5@F,HG.6.6JI",":AENRGK+A(-5K/(CMNVINYN@I","18B,6FIQ),(E?5+)F9.<>6;+<L",":Q58=6:,?/(01;QG=?1<D7B>:",",67)0CJ@Q5NC-4>=3DF2?D+E>","T1Y6O).SN+-531/5E.26LSQ=/W","@K29,+(S?(2BWYR2@BKAIK(JGX","Y-C615>HCQP(O/HO<;O>35","K;@9@5I;<->FC80D7B)B+KAL+,QT","F>QR*JL-,;Q=.>ECPECEMD64PK.8","6M.IHMNA@T/7I","F2*=B8/<.,?@>974","@9JGN@>EIRVW5@3(/WF","D@TQJR?ISJ9+>=6(AK4,6H","6ID*2=>=B1;93>:()0=","NU)@KMO)?C205:0?,[YQ746AML9>","57K,N+DK(LHS4AB>1-","H=JK>I:>-?(21","F9,;7KCA?/=*A0+0DUBJ1(>","CS0HO>53I2L*:J?H;:-,FK1A>","/1]>04/*:D@QZAX<;+M7H;:EX","*=A4>04<)IBVRD*-=DG+0BI2-@","=8KRMQFG?I;0,-C:H2=?;GT:4S<;","0R>GN(POHO-J>+9D07CEPE=DQ=55O6","GE=1;?1,6=?>Q2@65IPKI:","P:ZCBDXNM0","LP*?,1:AK<A+498F,9?A@","R\\<VI]0CAPLQ6=MUDZ]8ID",">O0TR\\MC*+<DMLT/KXC`2N[)M`CA","HJ=1?,*@5@S*<.>KA:B4",";104-P,FWLNJNMLHLMNL)EF>,?7=,","N4PV-(N5I65LZPLNC/N2:@","J1-B/IA=?;N(5O*+08@*SE@","SKLJ@06G@FE8GHFGH7HA(-","8:*@<548-:8HE>OQFJGEFPRQ8","5I3<+>?8@HVC+;-2(NT,IA=6LP9.K","618P<7DNRH@20.5/Q.1,Q[E","JT+@B8I-2AL0J9C7)K7?",">CK8?L=2KIK>?,(:A?1?>(0/2+3B","N5=JB1>?LT544PWAC64MBUMKFM*A64","<CPA=-.*8FESBJ1ELGG+?2",">1ZM+*VU]6/75","7?;IV0E:)-21CAEB7MRA?RDH5W4O","7N>@>BG16>K@=>KDN:@?DTU>C","PLB<=,?F;/61HA4(5N.Q5=","KR,LHJI5Q6I;53F>K(6","GRNAK=KMIJ(",".G<JBC5?@7>BC<DI)-62(2:K7",",(<BMXHDFU3JFDKFWDCJ?GFH94"],"tag":["@9GK;76)=T:SQD=OSNAN(6;F5H@/","J1<LB5B=2,R3>7<G<4;(HH","BL,)QRVU9HCGF<57)-?72;","D1WNOJ6OV:9P@)3G","[3>CT,*1A9/+E","2(-8X-DUEGN(729P","N>I8<=>-=H5L6/",">.69RPTOG*45CS9Q5U","3+5*XGP9=@;E831D",",3OSF9\\?^-USN(84651A?5O6`MFC5W","MZO0:,_-F7-D/RBQ\\(654[?V2TF[","BI)2TLK/:3=VMB43(G","(6VDOBODN=3YNP[.23*J76=SD*LI","@N2,QR1JW8TF;HUDOQ1","38L<FA[8<6A7QF5-CD@6S*+\\.E>*","]1)SE+CEA?2FRVBSR6S0R@EVL","P6CF2?L)BD6L.8*5","5O?3DFED:H@SF\\0PT(G.T=,N1A","C\\T64AOQ)9C",",*:<>1?:;;4H=BJ(/<7/0).0E",",.K51HRJK?2","NMUDHOC\\QTC)7","P=90AOLWJ3.>@BD(","K1>-2(3:>20",")C<AQ+S?L.,0354756-/F7","T>I8^*@35D(H<2.0","@?S/F*QY7,H+ZCA8","E1V,*=8BF=NAQ+8+HJ?","\\-:19DDC*+8E6,4NC;51HB","W2L+W24SBRV?E@","5@N;@?U)N34GDTIBO,)1KM.NAF01","C2B@,08*4)","EL;6P[D@H2<RL8EZS(31","CNAO-2(S65ERB4/8<45","1JH@,6@KP=BJ?IMWP1)<:-","L5WT78(DQR9AF","[3MDT@EP=3O5T7","8WRA91ER58E(,61B1","TM4A?(9AC50110A81K5@<3DI?G(",">W(>=B43>7KA<4S;HF;:","Q=YG0(-51DB@QRDHC)NX851*12B?CS","E+;CQG2@08IHU6D;","2K@YO?@9MYZF<C)","TDX7BP)-76._+65HDO9","2-:W8F(M]@5-(TP\\:0G]^+","+5QD<F9RAM1?>","/FT67P(8ES46?)71BM.-PT@A2FW,","EM(O3VA@H<FJFVTV3+","@23@A0*2+2?:1","LDH:GH4EAEPR]^2+;T6.)P:","?L2E@AC*,A3.95@P7<@","KF28TFB=):","US]9F2Q4AMB@4AHP9.+/E6;()","9@/YTC7M`R8ETS7QL",";L3O,BF;K:>K048SF<.B;(H",":GT-DRY.9K[;L9>N",".V<B@PK4AUVTPFEM(-?F>T/746;G","9.>2H:FJE=>*07>8(H7*25F?-","JZ[T1DODNTP(5@-.98P","V<4G+B8OND=3L>0:,3B244K","YR]IM?@MB,708","M:*61A@-J9V.9:VTFV5OE/H+/-1A","9XV@BPH=2<>FG+*8+<MQCD.6S-:O","A7E)76S+**,7Q4/",";+9HS[3LPA40VN(2EF(J*","AOW:K/.MELB/=9)D@NE+>D","8-.BLA;9+/CT@Q)G=K4B8/","MOW6@G(/<S<F<GC@","L\\B-;O/HFP6C*+G/","C<VF\\T)R094MX)-(8TFJ<^VHGE@M",",0:S7Q19G(B,","+0;(-\\MX]YU`+E_TP","BLA1E>4K2LB5;H4/","\\:3M07S?742*TO,EF","UN)DFH=Q2T","E1>A@EA@EW7>F0)89+7","DB1@S]J4EQ7P=26BO)+)6O","<5:<:,/?:81","RB5H7,7T)G-13129","W\\+TD(FQDB",">B4@ABHF2=2K6+)LPB20@A?","QSO62@NGUTR\\84BQ)1;0F","OTVGN@3F5,^T:G6.-8279)9LQM7>","CD<7GNXD]EPO@E)+D61","M+9PBUS:QF9/4KM1EY\\7<@*","C9,C98C)","0[JSOQO?AP6OB+/+?V8X*C","4N>HA+@9)42373;21E7","O5N[3/;9=O-,@26C5BA@","G3C*2:OH)6=;3.8N./-5I=5-3SOK","1*/S07CAB+K2E4,A","K1/2:Q2RWD0","LDWPK:19)+/-1?84A-2","J10RM-CBP1835E@3","T,1)49VZ[YOQM4E9(;AH=.","E,.:T/H/791;4EG(","?A4Q75F)EK87A0+8?C7","RW,.A3B=5ELA15*D1*4N8","T8=CBJ.6)D9U,R?:","\\`UECP8REWU\\7","DL6)1NA4<594.)","C,HD:BM4","9UJSX0HF)E@D-^5*R8R","MOE[809=868@(HG+SBLKYOS<J=Q3,",">3X*M[O-;5=0H4AOQAE27FK5B","D(WH:MIP?4EA-","4ATP]CG-.<4>@P","=6)1AH-JL5CEC,6,0:*;756@E=AK","(AE<4DF9GE+5","<+YWYXM0O,LB-1)48K4MN(",",1BK)RNP7<X,PC*DL?J:E,.N5","@6MFK2=-ME5+CH8*5:49>K+D92.","D1]CS-8CT>@N*48E","<J(;1<.D35?:-.)G6F>IBG<1;","WL,IH)2.BE2(D",">07LEP7NP)+HSUZ.5E@83","L;91*,C<5CP*I2WKF;+","75B,RZ4PTU]8BLD;.6FJ","C-/486+9),B11N>D(",",7<G4B3UPT.MCDE>1Z@"]};
 
 // Endlose Level. 1 bis 30 stehen in levels.js, danach folgt ein geprüfter Vorrat (vorrat.js, von gen_endlos.js).
 // Ist auch der durchgespielt, kommen seine schwereren Level mit neuen Farben, gespiegelt und mit knapperem Vorrat wieder.
@@ -3263,6 +3268,14 @@ const DAY0 = 1e6,
     return DAY0 + Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 864e5;
   };
 const LEVEL = n => (isDay(n) ? E.daily(n - DAY0) : E.level(n, save.ab)); // Level n, ohne Ende
+// Geprüfte Lösung zu Level n als Liste aus Ablageplatz und Feld
+const solution = n => {
+  const [list, i] = isDay(n) ? ['tag', (n - DAY0) % NEU.tag.length] : E.origin(n, save.ab);
+  return [...LOESUNG[list][i]].map(c => {
+    const v = c.charCodeAt() - 40;
+    return [v % 3, Math.floor(v / 3)];
+  });
+};
 // Neue Spielideen. Jede wird vor ihrem ersten Level einmal erklärt, danach steht sie auch in den Regeln.
 const IDEAS = {
   N: [
@@ -6843,47 +6856,91 @@ function lost() {
 // Erst eine schnelle Suche. Findet sie nichts, sucht eine zehnmal breitere weiter, in kleinen Schritten neben dem Spiel.
 let seeking = 0, // Nummer der laufenden Suche, 0 heißt keine. Jeder Zug beendet sie, nur die jüngste zählt.
   seekNo = 0;
+// Bekannte Wege zum Ziel: die geprüfte Lösung des Levels und der zuletzt gefundene Weg.
+// Liegt die Stellung auf einem davon, kommt der Tipp sofort. Sonst wird gesucht.
+let found = null;
+function known(from) {
+  const key = C.keyOf(from);
+  for (const path of [found && found.n === n && found.path, solution(n)]) {
+    if (!path) continue;
+    let s = found && path === found.path ? found.st : C.start(L);
+    for (let k = 0; k < path.length; k++) {
+      if (C.keyOf(s) === key) {
+        let e = from; // zur Sicherheit bis zum Ziel durchspielen, der Vorrat kann anders sein
+        for (let j = k; j < path.length && !C.won(L, e) && !C.stuck(L, e); j++) e = C.place(L, e, ...path[j]);
+        if (C.won(L, e)) return path[k];
+      }
+      s = C.place(L, s, ...path[k]);
+    }
+  }
+  return null;
+}
+// Suchen nacheinander: Breite, Gewicht der Goldrand-Steine, Gewicht freier Felder. Schnelle zuerst.
+const SEEK = [
+  [40, 7, 4],
+  [40, 12, 9],
+  [400, 12, 9],
+  [400, 7, 4],
+  [400, 7, 9],
+];
 function hint() {
   if (over() || hints <= 0 || seeking) return;
   const my = (seeking = ++seekNo),
-    from = st;
+    from = st,
+    past = undos ? hist.slice(-undos) : []; // so weit reicht „Zug zurück“
   hud(busy ? view : st);
-  let it = C.seek(L, from, 40, 60),
-    wide = false,
-    left = 9000, // Geduld in Millisekunden. Ein gesperrtes iPad zählt nicht mit, deshalb höchstens 200 je Schritt.
+  let step = 0,
+    it = null,
+    back = 0, // so viele Züge zurück ist wieder ein Weg bekannt
+    left = 12000, // Geduld in Millisekunden. Ein gesperrtes iPad zählt nicht mit, deshalb höchstens 200 je Schritt.
     mark = performance.now();
-  const go = () => {
-    if (my !== seeking) return;
-    const t0 = performance.now();
-    let r;
-    do r = it.next();
-    while (!r.done && performance.now() < t0 + 12);
-    left -= Math.min(200, performance.now() - mark);
-    mark = performance.now();
-    if (!r.done && left > 0) return setTimeout(go, 0);
-    const path = r.done && r.value.win && r.value.path;
-    if (!path && !wide && left > 0) {
-      wide = true;
-      it = C.seek(L, from, 400, 60);
-      return setTimeout(go, 0);
-    }
+  const done = (move, text) => {
     seeking = 0;
-    if (path) {
+    if (move) {
       hints--;
       keep();
       store();
-      hintAt = { t: path[0][0], i: path[0][1], since: performance.now() };
+      hintAt = { t: move[0], i: move[1], since: performance.now() };
     }
     hud(busy ? view : st);
-    $('#say').textContent = path
-      ? 'Leg den leuchtenden Stapel auf das leuchtende Feld.'
-      : !r.done || !moves.length
-        ? 'Das ist gerade sehr verzwickt, ich finde auf die Schnelle keinen Tipp. Er bleibt dir erhalten.'
-        : 'Von hier aus finde ich keinen Weg zum Ziel. Ein paar Züge zurück könnten helfen.';
+    $('#say').textContent = text;
     dirty();
+  };
+  const go = () => {
+    if (my !== seeking) return;
+    const t0 = performance.now();
+    if (!step && !it) {
+      const move = known(from);
+      if (move) return done(move, HINTSAY);
+    }
+    while (performance.now() < t0 + 12) {
+      if (!it) {
+        const [width, gold, raum] = SEEK[step];
+        it = C.seek(L, from, width, 60, gold, raum);
+      }
+      const r = it.next();
+      if (!r.done) continue;
+      if (r.value.win) {
+        found = { n, st: from, path: r.value.path };
+        return done(r.value.path[0], HINTSAY);
+      }
+      it = null;
+      if (++step === SEEK.length) break;
+    }
+    left -= Math.min(200, performance.now() - mark);
+    mark = performance.now();
+    if (step < SEEK.length && left > 0) return setTimeout(go, 0);
+    for (let k = 1; k <= past.length && !back; k++) if (known(past[past.length - k])) back = k;
+    done(
+      null,
+      back
+        ? `Von hier aus finde ich keinen Weg zum Ziel. Geh ${back === 1 ? 'einen Zug' : ['', '', 'zwei', 'drei'][back] + ' Züge'} zurück, dann weiß ich weiter. Der Tipp bleibt dir erhalten.`
+        : 'Von hier aus finde ich keinen Weg zum Ziel. Ein paar Züge zurück oder ein neuer Anfang könnten helfen. Der Tipp bleibt dir erhalten.',
+    );
   };
   setTimeout(go, 20);
 }
+const HINTSAY = 'Leg den leuchtenden Stapel auf das leuchtende Feld.';
 // ---------- Eingabe ----------
 let kb = false;
 const pt = e => {
