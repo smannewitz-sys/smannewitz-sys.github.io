@@ -18,8 +18,8 @@
 <link rel="apple-touch-icon" href="bilder/symbol-180.png">
 <link rel="preload" href="jost.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-// Wie im Spiel: tagsüber Dämmerung, abends und nachts dunkel. Die Uhr des Geräts entscheidet.
-(function () { var h = new Date().getHours(); if (h >= 7 && h < 20) document.documentElement.className = 'abend'; })();
+// Wie im Spiel: tagsüber Dämmerung, abends und nachts dunkel, von Dezember bis Februar Schnee. Die Uhr des Geräts entscheidet.
+(function () { var d = new Date(), h = d.getHours(), m = d.getMonth(); document.documentElement.className = (h >= 7 && h < 20 ? 'abend' : 'nacht') + (m === 11 || m < 2 ? ' schnee' : ''); })();
 </script>
 <style>
 @font-face { font-family: Jost; src: url(jost.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
@@ -33,10 +33,16 @@
   --gold: #e6bd72; --gold-hell: #fbeccb; --text: #f5ebe0; --leise: #cdb9b8;
   --held: url(bilder/held-abend.webp); --held-hoch: url(bilder/held-abend-hoch.webp);
 }
+.schnee { --himmel: #11141c; --grund: #171718; --stein: #232427; --held: url(bilder/held-nacht-winter.webp); --held-hoch: url(bilder/held-nacht-winter-hoch.webp); }
+.abend.schnee {
+  --himmel: #1a2133; --grund: #232b3b; --stein: #2f394d; --kante: #5b6781; --leise: #bcc4d4;
+  --held: url(bilder/held-abend-winter.webp); --held-hoch: url(bilder/held-abend-winter-hoch.webp);
+}
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--himmel); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { background: var(--grund); color: var(--text); font: 400 19px/1.55 Jost, 'Avenir Next', 'Century Gothic', sans-serif; -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; height: auto; }
+html:not(.schnee) img.winter, .schnee img.sonst { display: none; }
 a { color: var(--gold-hell); text-underline-offset: .2em; text-decoration-thickness: 1px; }
 :focus-visible { outline: 3px solid var(--gold-hell); outline-offset: 4px; border-radius: 4px; }
 h1, h2, h3 { font-weight: 400; text-wrap: balance; }
@@ -68,7 +74,7 @@ p { text-wrap: pretty; }
   .held::after { content: ''; display: block; margin-top: 8px; aspect-ratio: 960 / 1440; max-height: 820px; width: 100%; background: var(--held-hoch) 50% 100% / cover no-repeat; -webkit-mask: linear-gradient(transparent, #000 18%); mask: linear-gradient(transparent, #000 18%); }
 }
 
-@media (min-width: 600px) and (max-width: 860px) { .held::after { aspect-ratio: 5 / 4; background-image: var(--held); background-position: 42% 100%; } }
+@media (min-width: 600px) and (max-width: 860px) { .held::after { aspect-ratio: 5 / 4; background-image: var(--held); background-position: 78% 100%; } }
 
 /* Zum Ausprobieren */
 .probe { padding-block: 110px 120px; }
@@ -90,6 +96,23 @@ p { text-wrap: pretty; }
 .sammlung .text p { margin-top: 22px; max-width: 28em; }
 .sammlung .zwei { margin-top: 150px; }
 .sammlung .zwei + .text { margin-top: 150px; }
+
+/* Hund, Kundschaft, Vitrine */
+.begleiter { padding-bottom: 130px; }
+.begleiter .breite { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 90px 72px; align-items: center; }
+.begleiter p, .vitrine p { margin-top: 22px; max-width: 28em; }
+.begleiter .gross img { width: 100%; border-radius: 28px; }
+.begleiter .breite > img { width: 100%; max-width: 440px; justify-self: center; border-radius: 34px; }
+.vitrine { background: var(--stein); }
+.vitrine .breite { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px 40px; align-items: start; padding-block: 110px; }
+.vitrine .kopf { grid-column: 1 / -1; }
+.vitrine img { width: 100%; border-radius: 26px; }
+
+/* gleiche Ecken wie die Fenster im Spiel */
+.vitrine img:nth-of-type(1) { border-radius: 3.9% / 3.1%; }
+.vitrine img:nth-of-type(2) { border-radius: 3.9% / 5.6%; }
+.begleiter .breite > img { border-radius: 6.5% / 5.5%; }
+.tag .breite img { border-radius: 6.5% / 7.3%; }
 
 /* Himmel nach Uhrzeit: zwei gleiche Bilder, dazwischen ein Regler */
 .uhr { position: relative; }
@@ -141,13 +164,15 @@ footer nav { display: flex; gap: 28px; }
 @media (max-width: 860px) {
   body { font-size: 18px; }
   .probe { padding-block: 72px 84px; }
-  .probe .breite, .sammlung .breite, .regler, .idee, .idee:nth-of-type(even), .tag .breite { grid-template-columns: minmax(0, 1fr); }
+  .probe .breite, .sammlung .breite, .begleiter .breite, .vitrine .breite, .regler, .idee, .idee:nth-of-type(even), .tag .breite { grid-template-columns: minmax(0, 1fr); }
   .probe svg#brett { order: 2; }
   .sammlung { padding-bottom: 90px; }
   .sammlung .breite { gap: 36px; }
   .sammlung .text { order: 1; } .sammlung .ipad { order: 2; }
   .sammlung .zwei { margin-top: 0; order: 4; } .sammlung .zwei + .text { margin-top: 50px; order: 3; }
   .idee:nth-of-type(even) img { order: 0; }
+  .begleiter { padding-bottom: 90px; } .begleiter .breite { gap: 40px; } .begleiter .breite > img { justify-self: start; }
+  .vitrine .breite { padding-block: 72px; gap: 32px; }
   .ideen, .ruhe { padding-block: 90px; }
   .tag .breite { padding-block: 72px; } .tag img { justify-self: start; }
   .ruhe dl { grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -177,28 +202,49 @@ footer nav { display: flex; gap: 28px; }
 </div></section>
 
 <section class="sammlung"><div class="breite">
-  <div class="ipad"><img src="bilder/sammlung-nacht.webp" width="1100" height="1575" alt="Startseite des Spiels: Eine Goldschmiedin mit Laterne steht auf einem hohen Turm mit Treppen. Auf den Stufen darunter liegen Schmuckstücke." loading="lazy"></div>
+  <div class="ipad"><img class="sonst" src="bilder/sammlung.webp" width="1100" height="1575" alt="Startseite des Spiels: Die Goldschmiedin steht mit Laterne und Hund auf einem Turm, Treppen verbinden die Stufen, darunter liegen Schmuckstücke." loading="lazy"><img class="winter" src="bilder/sammlung-winter.webp" width="1100" height="1575" alt="Startseite des Spiels im Winter: Die Goldschmiedin steht mit Laterne und Hund auf einem verschneiten Turm, darunter liegen Schmuckstücke." loading="lazy"></div>
   <div class="text">
     <h2>Jedes Level ein Schmuckstück</h2>
     <p>Für jedes geschaffte Level wächst deine Sammlung: Ringe, Ohrhänger, Ketten, Armreife. Die Goldschmiedin trägt ihre Laterne eine Stufe höher, und oben wartet schon die nächste.</p>
-    <p>Tippe auf einen Turm, und sie läuft hin. So kannst du jedes Stück noch einmal ansehen und deinen Rekord verbessern.</p>
+    <p>Tippe auf einen Turm, und sie läuft hin. Spiel ein Level noch einmal, wenn du deinen Rekord verbessern willst.</p>
   </div>
-  <div class="ipad zwei"><img src="bilder/spiel-abend.webp" width="1100" height="1575" alt="Ein laufendes Level in der Abenddämmerung: farbige Sechseckstapel auf dem Feld, einige mit Schneehaube, darunter drei Stapel zum Legen." loading="lazy"></div>
+  <div class="ipad zwei"><img class="sonst" src="bilder/spiel.webp" width="1100" height="1575" alt="Ein laufendes Level: farbige Sechseckstapel auf einem dunklen Tablett mit Goldrand, darunter drei Stapel zum Legen." loading="lazy"><img class="winter" src="bilder/spiel-winter.webp" width="1100" height="1575" alt="Ein laufendes Level im Winter: farbige Sechseckstapel auf einem dunklen Tablett mit Goldrand, darunter drei Stapel zum Legen." loading="lazy"></div>
   <div class="text">
     <h2>Zum Abschalten, aber knifflig</h2>
     <p>Du ziehst Stapel auf freie Felder. Gleiche Farben wandern zusammen, ab zehn werden sie zu Gold. Darunter kommt die nächste Farbe hervor, und mit etwas Planung löst ein Zug gleich den nächsten aus.</p>
-    <p>Verklickt? Du kannst Züge zurücknehmen und dir Tipps holen.</p>
+    <p>Verklickt? Du kannst Züge zurücknehmen und dir Tipps holen. Und wenn ein Level doch einmal schiefgeht, muntert dich das Atelier wieder auf.</p>
   </div>
+</div></section>
+
+<section class="begleiter"><div class="breite">
+  <div class="gross"><img class="sonst" src="bilder/nah.webp" width="1200" height="900" alt="Die Goldschmiedin mit gelbem Schal und Laterne, neben ihr ein kleiner weiß-brauner Hund und ein Zauberer mit spitzem Hut" loading="lazy"><img class="winter" src="bilder/nah-winter.webp" width="1200" height="900" alt="Die Goldschmiedin mit gelbem Schal und Laterne im Schnee, neben ihr ein kleiner weiß-brauner Hund und ein Zauberer mit spitzem Hut" loading="lazy"></div>
+  <div>
+    <h2>Ein kleiner Hund läuft mit</h2>
+    <p>Er begleitet die Goldschmiedin auf jede Stufe, schläft ein, wenn nichts passiert, und springt Sternschnuppen hinterher. Tippst du ihn an, bellt er. Bei Vollmond heult er manchmal den Mond an.</p>
+  </div>
+  <div>
+    <h2>Kundschaft auf der Treppe</h2>
+    <p>Manchmal wartet auf einem Turm jemand mit einem Wunsch: die Bäckerin, der Nachtwächter, die Sternguckerin. Das ist ein Zusatzziel. Das Level schaffst du auch ohne.</p>
+  </div>
+  <img src="bilder/auftrag.webp" width="1000" height="1191" alt="Auftrag des Zauberers: Er wünscht sich eine Blütenbrosche mit Koralle und Amethyst." loading="lazy">
+</div></section>
+
+<section class="vitrine"><div class="breite">
+  <div class="kopf"><h2>Deine Vitrine</h2>
+  <p>Alles, was du dir erspielt hast, liegt in einem Schrank mit Schubladen, sortiert nach Ringen, Ketten, Broschen und mehr. Ein Stück darf die Goldschmiedin tragen.</p></div>
+  <img src="bilder/vitrine.webp" width="1000" height="1242" alt="Vitrine mit Schaufenster und acht Schubladen, von Ringen bis zu besonderen Tagen" loading="lazy">
+  <img src="bilder/schublade.webp" width="1000" height="694" alt="Offene Schublade mit zehn Ketten, einige mit roter Schleife für einen erfüllten Auftrag" loading="lazy">
 </div></section>
 
 <section aria-labelledby="uhrT">
   <div class="uhr" id="uhr">
-    <img src="bilder/held-abend.webp" width="2000" height="1250" alt="Die Turmstadt in violetter Dämmerung" loading="lazy">
-    <img class="nacht" src="bilder/held-nacht.webp" width="2000" height="1250" alt="Dieselbe Stadt bei Nacht, mit Mond und beleuchteten Fenstern" loading="lazy">
+    <img class="sonst" src="bilder/stadt-abend.webp" width="2000" height="1250" alt="Die Turmstadt in violetter Dämmerung" loading="lazy"><img class="winter" src="bilder/stadt-abend-winter.webp" width="2000" height="1250" alt="Die verschneite Turmstadt in blauer Dämmerung" loading="lazy">
+    <div class="nacht"><img class="sonst" src="bilder/stadt-nacht.webp" width="2000" height="1250" alt="Dieselbe Stadt bei Nacht, mit Vollmond und beleuchteten Fenstern" loading="lazy"><img class="winter" src="bilder/stadt-nacht-winter.webp" width="2000" height="1250" alt="Dieselbe verschneite Stadt bei Nacht, mit Vollmond und beleuchteten Fenstern" loading="lazy"></div>
   </div>
   <div class="breite regler">
     <div><h2 id="uhrT">Der Himmel kennt die Uhrzeit</h2>
-    <p>Tagsüber liegt die Stadt in der Dämmerung, abends wird es Nacht. Auch diese Seite richtet sich danach.</p></div>
+    <p>Tagsüber liegt die Stadt in der Dämmerung, abends wird es Nacht, und der Mond steht so am Himmel wie draußen vor dem Fenster. Von Dezember bis Februar liegt Schnee auf Türmen und Treppen, und die beiden hinterlassen Fußspuren.</p>
+    <p class="leise">Auch diese Seite richtet sich nach Uhr und Kalender.</p></div>
     <label><span><b style="font-weight:400">Nacht</b><b style="font-weight:400">Dämmerung</b></span><input type="range" id="zeit" min="0" max="100" value="50" aria-label="Zwischen Nacht und Dämmerung wechseln"></label>
   </div>
 </section>
@@ -214,8 +260,8 @@ footer nav { display: flex; gap: 28px; }
 <section class="tag"><div class="breite">
   <div><h2>Jeden Tag ein neuer Stein</h2>
   <p>Die Tagesaufgabe hat jeden Tag ein eigenes Muster. Wer sie schafft, bekommt einen Tagesstein, sonntags einen besonders bunten.</p>
-  <p>Lässt du einen Tag aus, geht nichts verloren.</p></div>
-  <img src="bilder/tag.webp" width="900" height="780" alt="Fenster der Tagesaufgabe mit den gesammelten Tagessteinen der Woche" loading="lazy">
+  <p>Tag verpasst? Die letzten sieben Tage kannst du nachholen. Und an besonderen Tagen, etwa an Silvester, gibt es ein Schmuckstück, das es nur dann gibt.</p></div>
+  <img src="bilder/tag.webp" width="1000" height="888" alt="Fenster der Tagesaufgabe mit den gesammelten Tagessteinen der Woche" loading="lazy">
 </div></section>
 
 <section class="ruhe"><div class="breite">
