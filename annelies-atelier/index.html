@@ -1367,7 +1367,7 @@ body:not(.party) .hut {
   <label id="snwL"><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 38</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 39</span></div>
   <div class="links"><button class="quiet reset" id="move">Fortschritt mitnehmen</button><button class="quiet reset" id="reset">Fortschritt zurücksetzen</button></div>
 </dialog>
 <dialog id="carry">
@@ -3896,11 +3896,21 @@ const JAHR = (() => {
     g.restore();
   }
   // ---------- Auf dem Weg ----------
-  // Trittstellen je Abschnitt: jede Stufe eine, auf ebenen Stücken im gleichen Abstand
-  const feet = [];
-  const feetOf = k => {
-    if (feet[k]) return feet[k];
-    const out = [];
+  // Trittstellen von Level i nach i + 1, lückenlos über Stufen, Ecken und Plattformen.
+  // on: Turm, auf dessen Zeichnung der Tritt liegt, x y z: Ort im Grundriss dazu, u v: Gehrichtung, top: auf einer Plattform
+  const feetOf = i => {
+    const k = part(i),
+      out = [],
+      L = LONG[k],
+      deck = (on, line, f0, f1) => {
+        const n = Math.max(1, Math.round(lineLen(line) / 0.2));
+        for (let q = 0; q < n; q++) {
+          const t = (q + 0.5) / n,
+            [x, y, u, v] = onLine(line, t);
+          out.push({ f: f0 + (f1 - f0) * t, on, x, y, z: 0, u, v, top: 1 });
+        }
+      };
+    deck(i, deckOut(i), 0, TILE / L);
     let x = 0,
       y = 0,
       z = 0,
@@ -3909,25 +3919,29 @@ const JAHR = (() => {
       const last = j === PLAN[k].length - 1,
         a = j ? 0.3 : TILE,
         b = len - (last ? TILE : 0.3),
-        n = Math.round((b - a) / 0.125),
-        l = (b - a) / n,
-        h = up ? LIFT[k] / n : 0;
-      for (let i = 0; i < n; i++) {
-        const d = a + l * (i + 0.5),
-          X = s > 0 ? x : x - d,
-          Y = s > 0 ? y - d : y,
-          Z = z + (up ? h * (i + 1) : 0);
-        out.push({ f: (gone + d) / LONG[k], x: (X - Y) * UX, y: (X + Y) * UY - Z, s });
-      }
+        put = (d, h) =>
+          out.push({
+            f: (gone + d) / L,
+            on: i,
+            x: s > 0 ? x : x - d,
+            y: s > 0 ? y - d : y,
+            z: h,
+            u: s > 0 ? 0 : -1,
+            v: s > 0 ? -1 : 0,
+          });
+      if (j) put(0.15, z); // aus der Ecke heraus
+      const n = Math.round((b - a) / 0.125),
+        l = (b - a) / n;
+      for (let q = 0; q < n; q++) put(a + l * (q + 0.5), z + (up ? (LIFT[k] / n) * (q + 1) : 0));
+      if (up) z += LIFT[k];
+      if (!last) put(len - 0.15, z); // in die Ecke hinein
       if (s > 0) y -= len;
       else x -= len;
-      if (up) z += LIFT[k];
       gone += len;
     });
-    return (feet[k] = out);
+    deck(i + 1, deckIn(i + 1), 1 - TILE / L, 1);
+    return out;
   };
-  // Lage auf der Trittfläche: u quer zum Weg
-  const across = (q, u) => [q.x + (q.s > 0 ? 1 : -1) * UX * u, q.y + UY * u];
 
   // Schneekante: hängt in weichen Bögen über die Goldkante von Turm i
   function deko(i) {
@@ -3946,31 +3960,39 @@ const JAHR = (() => {
     }
     return `<path d="${d}Z" fill="var(--t0)"/>`;
   }
-  // Fußspuren im Schnee: die letzten zehn Tritte von ihr und von Snoopy. trail: { i Abschnitt, k Tritt, d Richtung }
-  let trail = [],
-    from = 0;
+  // Fußspuren im Schnee: die letzten zehn Tritte von ihr und von Snoopy
+  let trail = [], // Trittstellen, dazu d Richtung und n laufende Nummer
+    from = 0,
+    count = 0;
   const pass = (lo, hi, d) => {
     const n = [];
     for (let i = Math.max(1, Math.floor(lo)); i <= hi; i++)
-      feetOf(part(i)).forEach((q, k) => i + q.f > lo && i + q.f <= hi && n.push({ i, k, d }));
-    return d > 0 ? n : n.reverse();
+      for (const q of feetOf(i)) if (i + q.f > lo && i + q.f <= hi) n.push({ ...q, d });
+    if (d < 0) n.reverse();
+    return n.map(q => ({ ...q, n: count++ }));
   };
-  // Spur in Abschnitt i, als Teil des Bauwerks: Schmuck und Türme davor verdecken sie
+  // Spur auf Turm i und seinem Abschnitt, als Teil des Bauwerks: Schmuck und Türme davor verdecken sie
   function tracks(i) {
     if (cur !== 'winter') return '';
     let s = '';
     trail.forEach((t, n) => {
-      if (t.i !== i) return;
-      const q = feetOf(part(i))[t.k],
-        a = 0.35 + (0.65 * (n + 1)) / trail.length,
-        odd = t.k % 2 ? 1 : -1,
-        m = (c, z) =>
-          `matrix(${(q.s * UX * z * t.d).toFixed(2)} ${(-UY * z * t.d).toFixed(2)} ${(q.s * UX * z).toFixed(2)} ${(UY * z).toFixed(2)} ${c[0].toFixed(1)} ${c[1].toFixed(1)})`; // Längsachse entlang des Wegs
-      s += `<g opacity="${a.toFixed(2)}" fill="#71839d"><g transform="${m(across(q, 0.1 + odd * 0.055), 0.05)}"><ellipse cx=".35" rx=".85" ry=".52"/><ellipse cx="-.95" rx=".42" ry=".4"/></g><g transform="${m(across(q, -0.14 + odd * 0.03), 0.034)}"><ellipse rx=".6" ry=".72"/><circle cx=".95" cy="-.7" r=".32"/><circle cx="1.2" r=".34"/><circle cx=".95" cy=".7" r=".32"/></g></g>`;
+      if (t.on !== i) return;
+      const a = 0.35 + (0.65 * (n + 1)) / trail.length,
+        odd = t.n % 2 ? 1 : -1,
+        // w quer zum Weg, z Größe; die Längsachse zeigt in Gehrichtung
+        m = (w, z) => {
+          const x = t.x - t.v * w,
+            y = t.y + t.u * w,
+            u = t.u * z * t.d,
+            v = t.v * z * t.d;
+          return `matrix(${[(u - v) * UX, (u + v) * UY, (-v - u) * UX, (u - v) * UY, (x - y) * UX, (x + y) * UY - t.z].map(q => q.toFixed(2)).join(' ')})`;
+        },
+        [her, him] = t.top ? [0.05 + odd * 0.035, -0.06 + odd * 0.02] : [0.1 + odd * 0.055, -0.14 + odd * 0.03]; // neben dem Sockel ist es eng
+      s += `<g opacity="${a.toFixed(2)}" fill="#71839d"><g transform="${m(her, 0.05)}"><ellipse cx=".35" rx=".85" ry=".52"/><ellipse cx="-.95" rx=".42" ry=".4"/></g><g transform="${m(him, 0.034)}"><ellipse rx=".6" ry=".72"/><circle cx=".95" cy="-.7" r=".32"/><circle cx="1.2" r=".34"/><circle cx=".95" cy=".7" r=".32"/></g></g>`;
     });
     return s && s + BURG.gate(part(i)); // das Tor steht vor der Spur
   }
-  // Sie steht bei p. Ergibt die Abschnitte, deren Spur sich geändert hat.
+  // Sie steht bei p. Ergibt die Türme, deren Spur sich geändert hat.
   function walk(p) {
     if (cur !== 'winter' || !p || p === from) return [];
     const far = !from || Math.abs(p - from) > 1.5, // Sprung oder erster Auftritt: Spur von unten her
@@ -3979,7 +4001,7 @@ const JAHR = (() => {
     if (!neu.length && !far) return [];
     const old = trail;
     trail = [...(far ? [] : trail), ...neu].slice(-10);
-    return [...new Set([...old, ...trail].map(t => t.i))];
+    return [...new Set([...old, ...trail].map(t => t.on))];
   }
   return {
     night,
@@ -3987,6 +4009,7 @@ const JAHR = (() => {
     deko,
     tracks,
     walk,
+    feet: feetOf,
     get id() {
       return cur;
     },
@@ -5554,7 +5577,15 @@ function drawSteps() {
   // Nur neue und geänderte Türme entstehen neu. So bleiben Auswahl und laufende Bewegungen beim Blättern erhalten. Hinten zuerst.
   let before = steps.firstChild;
   for (let i = hi; i >= lo; i--) {
-    const state = [JAHR.id, FEST.now() ? 1 : 0, save.auf[i] || 0, save.done[i] || 0, i === cur, Math.max(0, i - end), i < end + 2].join();
+    const state = [
+      JAHR.id,
+      FEST.now() ? 1 : 0,
+      save.auf[i] || 0,
+      save.done[i] || 0,
+      i === cur,
+      Math.max(0, i - end),
+      i < end + 2,
+    ].join();
     let el = shown.get(i);
     if (!el || el.state !== state || i === fresh) {
       const neu = document.createElementNS('http://www.w3.org/2000/svg', 'g');
@@ -5595,6 +5626,42 @@ function passGate(i, f) {
   gate.setAttribute('transform', `translate(${x} ${y})`);
   gate.innerHTML = want ? BURG.gate(part(i)) : '';
 }
+// Über eine Plattform führt der Weg außen um den Sockel mit dem Schmuckstück. Punkte im Grundriss, Mitte der Plattform ist 0 0.
+const lineLen = l => l.slice(1).reduce((a, q, i) => a + Math.hypot(q[0] - l[i][0], q[1] - l[i][1]), 0);
+const onLine = (l, t) => {
+  let d = t * lineLen(l);
+  for (let i = 1; i < l.length; i++) {
+    const [a, b] = [l[i - 1], l[i]],
+      n = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (d <= n || i === l.length - 1) {
+      const q = Math.min(1, d / n);
+      return [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q, (b[0] - a[0]) / n, (b[1] - a[1]) / n];
+    }
+    d -= n;
+  }
+};
+const stand = i => (w => [w, -w])(aside(i) / 2 / UX), // hier bleibt sie stehen
+  eck = i => [way(i) * 0.43, -way(i) * 0.43], // Ecke neben dem Sockel
+  deckIn = i => {
+    const s = i > 1 ? into(i) : 1,
+      e = s > 0 ? [0, TILE] : [TILE, 0];
+    return save.done[i] ? [e, ...(s === way(i) ? [[0.43, 0.43]] : []), eck(i)] : [e, stand(i)];
+  },
+  deckOut = i => [save.done[i] ? eck(i) : stand(i), way(i) > 0 ? [0, -TILE] : [-TILE, 0]];
+// Ihr Ort bei p. Zwischen Ecke und Standplatz geht sie am Anfang und Ende ein kleines Stück.
+function heroSpot(p) {
+  const i = Math.floor(p),
+    f = p - i,
+    e = TILE / LONG[part(i)],
+    on = (k, l, t) => {
+      const [x, y] = onLine(l, t),
+        o = stairAt(k);
+      return { x: o.x + (x - y) * UX, y: o.y + (x + y) * UY };
+    };
+  if (f < e) return on(i, save.done[i] ? [stand(i), ...deckOut(i)] : deckOut(i), f / e);
+  if (f > 1 - e) return on(i + 1, save.done[i + 1] ? [...deckIn(i + 1), stand(i + 1)] : deckIn(i + 1), 1 - (1 - f) / e);
+  return along(p);
+}
 function placeHero(p, hop = 0, dir = 1) {
   for (const k of JAHR.walk(p)) {
     const g = shown.get(k)?.querySelector('.spur'); // nur, was gerade gezeichnet ist
@@ -5603,8 +5670,9 @@ function placeHero(p, hop = 0, dir = 1) {
   const i = Math.floor(p),
     f = p - i,
     at = along(p),
-    x = at.x + aside(i) * Math.max(0, 1 - 5 * f) + aside(i + 1) * Math.max(0, 5 * f - 4),
-    y = at.y + 4,
+    spot = heroSpot(p),
+    x = spot.x,
+    y = spot.y + 4,
     s = f ? (at.s * dir < 0 ? -1 : 1) : waiting(i) && way(i) > 0 ? -1 : 1; // sie schaut, wohin sie geht, und im Stehen zum Kunden
   hero.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(1.35)`);
   $('#body').setAttribute('transform', `translate(0 ${(-hop).toFixed(1)}) scale(${s} 1)`);
