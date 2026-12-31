@@ -162,6 +162,16 @@ button:focus-visible {
 #week span {
   white-space: nowrap;
 }
+#week button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
 #week .has {
   color: var(--gold-hi);
 }
@@ -795,8 +805,43 @@ dialog p,
 dialog li {
   margin-bottom: 10px;
 }
-dialog ul {
+dialog ul,
+dialog ol {
   padding-left: 20px;
+}
+.rules li::marker {
+  color: var(--gold-hi);
+}
+details {
+  border-top: 1px solid #4a4239;
+}
+details:last-of-type {
+  border-bottom: 1px solid #4a4239;
+  margin-bottom: 24px;
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  cursor: pointer;
+  color: var(--gold-hi);
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-3px) rotate(45deg);
+}
+details[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
 }
 .row {
   display: flex;
@@ -1282,36 +1327,46 @@ body:not(.party) .hut {
 <dialog id="help">
   <h2 tabindex="-1" autofocus>So geht’s</h2>
   <button class="quiet reset" id="toSet">Zu den Einstellungen</button>
-  <ul>
-    <li>Auf dem Feld liegen schon Stapel. Ihre Steine haben einen Goldrand. Ziel ist, dass sie alle zu Gold werden. Tippst du oben auf „Noch …“, leuchten die Stapel auf, in denen noch welche stecken.</li>
-    <li>Zieh einen Stapel von unten auf ein freies Feld. Oder tippe erst den Stapel an, dann das Feld. Du musst nicht warten, bis alles fertig gewandert ist.</li>
-    <li>Liegen oben gleiche Farben nebeneinander, wandern sie zusammen. Der Stapel mit weniger Farben nimmt auf. Bei Gleichstand ist es der, den du gerade gelegt hast.</li>
-    <li>Ab zehn gleichen Steinen wird der Stapel zu Gold. Liegt nichts mehr darunter, wird das Feld frei. Dein Vorrat wächst um zwei Stapel. Jeder weitere Goldstapel im selben Zug bringt drei.</li>
-    <li>In der Sammlung: Tippe oben auf einen Turm, um das Level zu spielen. Tippst du unten auf den Turm, läuft die Goldschmiedin hin. Steht sie schon dort, zeigt sie dir das Schmuckstück.</li>
-    <li>Jeden Tag gibt es eine Tagesaufgabe mit eigenem Muster. Lässt du einen Tag aus, geht nichts verloren.</li>
-    <li>Manchmal wartet auf einem Turm ein Kunde mit einem Wunsch. Das ist ein Zusatzziel, das Level schaffst du auch ohne. Erfüllte Aufträge bekommen in der Vitrine eine Schleife.</li>
-    <li>Snoopy begleitet die Goldschmiedin. Tippst du ihn an, freut er sich.</li>
-    <li>In der Vitrine liegen alle deine Schmuckstücke. Eins davon darf die Goldschmiedin tragen.</li>
-    <li>An besonderen Tagen bringt das erste geschaffte Level ein Schmuckstück, das es nur an diesem Tag gibt.</li>
-    <li>Dein Rekord ist die kleinste Zahl an Stapeln, mit der du ein Level geschafft hast. Er steht am Turm.</li>
-    <li>Für jeden Goldstapel gibt es Punkte. Mehrere im selben Zug zählen mehr.</li>
+  <ol class="rules">
+    <li>Auf dem Feld liegen Stapel mit goldenem Rand. Sie alle sollen zu Gold werden.</li>
+    <li>Zieh einen Stapel von unten auf ein freies Feld. Oder tippe erst den Stapel an, dann das Feld.</li>
+    <li>Liegen oben gleiche Farben nebeneinander, wandern sie zusammen. Die Zahl zeigt, wie viele gleiche Steine oben liegen.</li>
+    <li>Ab zehn gleichen Steinen wird der Stapel zu Gold.</li>
+    <li>Jeder gelegte Stapel kostet einen aus dem Vorrat, Gold füllt ihn wieder auf. Ist er leer oder das Feld voll, ist das Level verloren.</li>
+  </ol>
+  <details><summary>Mehr zum Legen</summary><ul>
+    <li>Sind alle drei Stapel gelegt, kommen drei neue. Die kleinen ganz unten zeigen, welche.</li>
+    <li>Tippst du auf einen Stapel im Feld, siehst du alle seine Farben.</li>
+    <li>Tippst du oben auf „Noch …“, leuchten die Stapel auf, in denen noch Steine mit Goldrand stecken.</li>
+    <li>Der Stapel mit weniger Farben nimmt auf. Bei Gleichstand ist es der, den du gerade gelegt hast.</li>
+    <li>Ein Goldstapel bringt zwei neue Stapel in den Vorrat, jeder weitere im selben Zug drei. Mehrere im selben Zug geben auch mehr Punkte.</li>
+    <li>Du musst nicht warten, bis alles fertig gewandert ist. Zeitdruck gibt es keinen.</li>
+    <li>Pro Versuch hast du drei Züge zurück und zwei Tipps.</li>
+  </ul></details>
+  <details><summary>Besondere Steine und Felder</summary><ul>
     <li>Der bunte Joker passt zu allem. Neben anderen Stapeln nimmt er die Farbe an, die am meisten bringt. Liegt er allein, wartet er.</li>
     <li>Felder mit einem Schloss sind gesperrt. Die Zahl zeigt, wie viele Steine noch zu Gold werden müssen, bis sie sich öffnen.</li>
     <li>Ein Stapel mit goldener Spange bleibt fest, bis direkt daneben ein Stapel zu Gold wird.</li>
     <li data-idee="N"></li>
     <li data-idee="S"></li>
     <li data-idee="D"></li>
-    <li>Jeder gelegte Stapel kostet einen aus dem Vorrat. Ist er leer oder das Feld voll, bevor alle Steine mit Goldrand weg sind, ist das Level verloren.</li>
-    <li>Pro Versuch hast du drei Züge zurück und zwei Tipps. Zeitdruck gibt es keinen.</li>
-    <li>Die kleinen Stapel ganz unten kommen als Nächstes.</li>
-  </ul>
+  </ul></details>
+  <details><summary>Türme, Aufträge und Vitrine</summary><ul>
+    <li>Tippe oben auf einen Turm, um das Level zu spielen. Tippst du unten auf den Turm, läuft die Goldschmiedin hin. Steht sie schon dort, zeigt sie dir das Schmuckstück.</li>
+    <li>Dein Rekord ist die kleinste Zahl an Stapeln, mit der du ein Level geschafft hast. Er steht am Turm.</li>
+    <li>Jeden Tag gibt es eine Tagesaufgabe mit eigenem Muster. Die letzten sieben Tage kannst du nachholen.</li>
+    <li>Manchmal wartet auf einem Turm ein Kunde mit einem Wunsch. Das ist ein Zusatzziel, das Level schaffst du auch ohne. Erfüllte Aufträge bekommen in der Vitrine eine Schleife.</li>
+    <li>In der Vitrine liegen alle deine Schmuckstücke. Eins davon darf die Goldschmiedin tragen.</li>
+    <li>An besonderen Tagen bringt das erste geschaffte Level ein Schmuckstück, das es nur an diesem Tag gibt.</li>
+    <li>Snoopy begleitet die Goldschmiedin. Tippst du ihn an, freut er sich.</li>
+  </ul></details>
   <h2 id="set">Einstellungen</h2>
   <label><input type="checkbox" id="snd"> Töne</label>
   <label><input type="checkbox" id="air"> Leise Hintergrundstimmung</label>
   <label id="snwL"><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 31</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 32</span></div>
   <div class="links"><button class="quiet reset" id="move">Fortschritt mitnehmen</button><button class="quiet reset" id="reset">Fortschritt zurücksetzen</button></div>
 </dialog>
 <dialog id="carry">
@@ -3311,7 +3366,7 @@ const stacks = k => (k === 1 ? '1 Stapel' : `${k} Stapel`);
 const GOLD = '#d3aa55';
 const TIPS = {
   1: 'Die Steine mit Goldrand müssen alle weg. Zieh einen Stapel von unten daneben, gleiche Farben wandern zusammen.',
-  2: 'Ab zehn gleichen Steinen wird ein Stapel zu Gold und füllt deinen Vorrat auf.',
+  2: 'Jeder Stapel, den du legst, kostet einen aus dem Vorrat. Jeder Goldstapel füllt ihn wieder auf.',
   3: 'Der Stapel mit weniger Farben nimmt die Steine auf. Damit kannst du planen.',
   4: 'Unter der obersten Farbe liegt oft schon die nächste. Leg sie so frei, dass sie gleich weiterwandert.',
   5: 'Werden in einem Zug mehrere Stapel zu Gold, gibt es mehr Nachschub.',
@@ -3361,7 +3416,7 @@ function tidy(d) {
   // Ab hier kommen die neuen Spielideen. Einmal festgelegt, bleibt die Stelle für diesen Spielstand gleich.
   const ab = whole(d.ab, 25, 99999)
       ? d.ab
-      : Math.max(25, ...[...Object.keys(done), ...Object.keys(side), game ? game.n : 0].map(Number)),
+      : Math.max(25, ...[...Object.keys(done), ...Object.keys(side), game ? game.n : 0].map(Number).filter(k => !isDay(k))),
     seen = typeof d.seen === 'string' ? d.seen : '';
   for (const k of ['say', 'mut']) if (!Array.isArray(d[k])) d[k] = []; // Sprüche, die noch nicht dran waren
   return Object.assign(d, { done, side, game, tag, day, ab, seen, auf, fest, wear });
@@ -3385,7 +3440,7 @@ const last = () => {
 // Weiter geht es immer ganz oben, auch wenn unterwegs ein Level übersprungen wurde oder weiter unten noch eins offen ist.
 const nextLevel = () => (save.game && save.game.n > last() ? save.game.n : last() + 1);
 const running = k =>
-  isDay(k) ? (save.day && save.day.n === k ? save.day : undefined) : save.game && save.game.n === k ? save.game : save.side[k]; // angefangener Stand von Level k
+  isDay(k) ? (save.day && save.day.n === k ? save.day : save.side[k]) : save.game && save.game.n === k ? save.game : save.side[k]; // angefangener Stand von Level k
 const playLabel = k => `Level ${k} ${(running(k) || { m: [] }).m.length ? 'fortsetzen' : 'spielen'}`;
 
 // Snoopys Stimme: echte Aufnahmen, beide gemeinfrei (CC0) von freesound.org
@@ -3801,12 +3856,23 @@ $('#dayGo').onclick = () => {
   $('#week').innerHTML = [6, 5, 4, 3, 2, 1, 0]
     .map(k => {
       const has = save.tag[d - k];
-      return `<li class="${has ? 'has' : ''}" aria-label="${dayName(d - k)}${has ? ', geschafft' : ''}"><svg viewBox="0 0 100 100" aria-hidden="true">${has ? dayStone(d - k) : '<circle cx="50" cy="50" r="24" fill="none" stroke="#5a5148" stroke-width="4" stroke-dasharray="5 8" stroke-linecap="round"/>'}</svg><span>${k ? dayDate(d - k, { weekday: 'short' }).slice(0, 2) : 'heute'}</span></li>`;
+      return `<li class="${has ? 'has' : ''}"><button data-day="${d - k}" aria-label="${dayName(d - k)}${has ? ', geschafft' : k ? ', nachholen' : ''}"><svg viewBox="0 0 100 100" aria-hidden="true">${has ? dayStone(d - k) : '<circle cx="50" cy="50" r="24" fill="none" stroke="#5a5148" stroke-width="4" stroke-dasharray="5 8" stroke-linecap="round"/>'}</svg><span>${k ? dayDate(d - k, { weekday: 'short' }).slice(0, 2) : 'heute'}</span></button></li>`;
     })
     .join('');
   $('#dayN').textContent = all
     ? `Bisher ${all === 1 ? 'ein Tagesstein' : `${all} Tagessteine`} gesammelt.`
     : 'Für jede geschaffte Aufgabe gibt es einen Tagesstein.';
+  if ([1, 2, 3, 4, 5, 6].some(k => !save.tag[d - k]))
+    $('#dayN').textContent += ' Verpasste Tage kannst du antippen und nachholen.';
+  $('#week')
+    .querySelectorAll('button')
+    .forEach(
+      b =>
+        (b.onclick = () => {
+          $('#daily').close();
+          openLevel(+b.dataset.day);
+        }),
+    );
   $('#dayPlay').textContent = going ? 'Fortsetzen' : done ? 'Noch einmal spielen' : 'Spielen';
   $('#dayPlay').onclick = () => {
     $('#daily').close();
@@ -6126,7 +6192,8 @@ function trays() {
   b.shadowColor = 'rgba(0,0,0,.65)';
   b.shadowBlur = R * 0.55 * z;
   b.shadowOffsetY = R * 0.3 * z;
-  b.drawImage(plate, 0, 0, W * z, H * z);
+  b.shadowOffsetX = small.width * 2; // die Platte selbst liegt außerhalb, nur ihr Schatten fällt ins Bild
+  b.drawImage(plate, -small.width * 2, 0, W * z, H * z);
   q.drawImage(small, 0, 0, small.width / z, small.height / z);
   q.drawImage(plate, 0, 0, W, H);
   return (trayC = c);
@@ -6165,6 +6232,57 @@ function board(order) {
     if (G.cells[i].ch === 'S') ovenArt(g, x, y);
     if (G.cells[i].ch === 'D') socketArt(g, x, y, !view.twin);
   }
+}
+// Ein Blick in den Stapel: seine Farben von oben nach unten mit Anzahl, Goldrand wie auf dem Feld
+let peek = null; // { i, id, t0, end }
+function peekAt(i) {
+  const s = view.cells[i],
+    fog = C.foggy(L, view, i),
+    runs = [];
+  if (fog) runs.push([FOG, '?']);
+  else
+    for (let k = s.length - 1; k >= 0; k--) {
+      const r = runs[runs.length - 1];
+      if (r && r[0] === s[k]) r[1]++;
+      else runs.push([s[k], 1]);
+    }
+  const row = Math.min(R * 0.86, (H - 24) / (runs.length + 0.5)),
+    k = (row / R) * 0.66,
+    w = R * 1.75,
+    h = row * runs.length + R * 0.34,
+    right = cx(i) + R * 1.12 + w < W - 6,
+    x = right ? cx(i) + R * 1.12 : Math.max(6, cx(i) - R * 1.12 - w),
+    y = Math.max(8, Math.min(H - h - 8, (topY(cy(i), s.length) + cy(i)) / 2 - h / 2));
+  hexPath(ctx, cx(i), topY(cy(i), s.length), R * 0.9);
+  ctx.strokeStyle = '#fff6dc';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  for (const [d, r, col] of [
+    [0, 0.3, RIM],
+    [2, 0.27, '#24211f'],
+  ]) {
+    ctx.beginPath();
+    ctx.roundRect(x + d, y + d, w - 2 * d, h - 2 * d, R * r);
+    if (!d) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,.6)';
+      ctx.shadowBlur = R * 0.4 * D;
+      ctx.shadowOffsetY = R * 0.12 * D;
+    }
+    ctx.fillStyle = col;
+    ctx.fill();
+    if (!d) ctx.restore();
+  }
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `600 ${row * 0.52}px Futura,"Century Gothic","Avenir Next",sans-serif`;
+  runs.forEach(([c, m], q) => {
+    const my = y + R * 0.17 + row * (q + 0.5);
+    tile(c, x + R * 0.61, my - row * 0.03, k);
+    if (save.sym && !fog) glyph(ctx, c & 7, x + R * 0.61, my - row * 0.03, R * 0.16);
+    ctx.fillStyle = '#fbf5e8';
+    ctx.fillText(m, x + R * 1.28, my);
+  });
 }
 function draw() {
   const now = performance.now();
@@ -6265,14 +6383,19 @@ function draw() {
       if (save.sym && layT[t] > 0.12) sign(s, x, topY(q, s.length));
     }
   }
+  const ny = Math.min(TY + R * 1.68, $('#bar').offsetTop - 8 - R * 0.7); // auf flachen Bildschirmen endet die Platte früher
   for (let t = 0; t < 3; t++) {
     const s = C.streamAt(L, st.pos + t),
       k = 0.46;
     ctx.globalAlpha = 0.85;
-    if (st.pos + t < st.moves + st.sup) s.forEach((c, i) => tile(c, tx(t), TY + R * 1.68 - lift(i, s.length) * k * 1.3, k));
+    if (st.pos + t < st.moves + st.sup) {
+      s.forEach((c, i) => tile(c, tx(t), ny - lift(i, s.length) * k * 1.3, k));
+      if (save.sym) glyph(ctx, C.top(s), tx(t), ny - lift(s.length - 1, s.length) * k * 1.3, R * 0.13);
+    }
     ctx.globalAlpha = 1;
   }
   if (hintAt) hintCell(now);
+  if (peek && now < peek.end && view.cells[peek.i].length) peekAt(peek.i);
   if (drag && drag.moved) stack(C.trayStack(L, st, drag.t), drag.x, drag.y);
   flares = flares.filter(f => now - f.t0 < f.len);
   for (const f of flares) {
@@ -6414,6 +6537,9 @@ function keep() {
   const now = { v: GAME, n, m: moves, u: undos, h: hints },
     game = save.game;
   if (isDay(n)) {
+    const old = save.day;
+    if (old && old.n !== n && old.m.length) save.side[old.n] = old; // nachgeholte und heutige Aufgabe verdrängen sich nicht
+    for (const k in save.side) if (isDay(+k) && (+k === n || +k < dayNow() - 6)) delete save.side[k];
     save.day = now;
     return;
   }
@@ -6488,6 +6614,7 @@ function askAgain() {
   sureAgain = 0;
   $('#again').textContent = 'Neu beginnen';
 }
+const PEEKSAY = 'Tippst du auf einen Stapel im Feld, siehst du alle seine Farben.';
 function hud(v = st) {
   const gem = `<i style="background:${GOLD}"></i>`;
   const rest = v.marks - (v.twin ? G.twin.length : 0); // offene Sockel stehen für sich
@@ -6509,13 +6636,20 @@ function hud(v = st) {
   $('#hint').textContent = `Tipp (${hints})`;
   $('#again').disabled = won || !hist.length;
   let s = isDay(n) && !st.moves ? `Tagesaufgabe vom ${dayName(n)}` : TIPS[n] && st.moves < 4 ? TIPS[n] : '';
-  if (n === 1 && st.moves === 1) s = 'Leg gleiche Farben nebeneinander, dann wandern sie zusammen.';
-  if (n === 1 && st.moves > 1 && st.moves < 5)
-    s = 'Ab zehn gleichen Steinen wird der Stapel zu Gold. Daraus entsteht dein Schmuck.';
+  if (n === 1 && st.moves)
+    s =
+      [
+        '',
+        'Die Zahl zeigt, wie viele gleiche Steine oben liegen.',
+        'Ab zehn gleichen Steinen wird der Stapel zu Gold. Daraus entsteht dein Schmuck.',
+        'Alle drei gelegt, schon kommen neue. Die kleinen Stapel ganz unten zeigen, welche danach folgen.',
+      ][st.moves] || '';
+  if (n === 4 && (st.moves === 2 || st.moves === 3)) s = PEEKSAY;
   if (!s && n <= 5 && st.tray.some(t => t >= 0 && C.top(C.streamAt(L, t)) === C.JOKER))
     s = 'Der bunte Joker nimmt die Farbe an, die am meisten bringt.';
   if (st.twin && G.twin.some(i => C.waits(G, st, i))) s = 'Der erste Sockel ist bereit und wartet auf den zweiten.';
   if (!s && v === st) s = orderLine();
+  if (!s && n > 5 && !save.seen.includes('P')) s = PEEKSAY; // bis sie es einmal ausprobiert hat
   if (seeking) s = 'Ich überlege …';
   else if (hintAt) s = 'Leg den leuchtenden Stapel auf das leuchtende Feld.';
   if (unsaved) s = 'Dein Gerät kann den Fortschritt gerade nicht speichern. Vielleicht ist der Speicher voll.';
@@ -7093,6 +7227,7 @@ const cellAt = (x, y, lim = 1) => {
 };
 cv.addEventListener('pointerdown', e => {
   kb = false;
+  peek = null;
   if (over()) return;
   if (drag && !e.isPrimary) return; // zweiter Finger oder Handballen
   if (busy) speed = 2.5; // wer weiterspielt, wartet nicht
@@ -7121,14 +7256,36 @@ cv.addEventListener('pointerdown', e => {
       dirty();
       return;
     }
-  if (sel >= 0) {
-    if (free) play(sel, aimed);
-    else {
-      sel = -1;
-      dirty();
+  if (free) return void play(sel, aimed);
+  sel = -1;
+  const i = stackAt(x, y);
+  if (i >= 0) {
+    peek = { i, id: e.pointerId, t0: performance.now(), end: Infinity };
+    if (!save.seen.includes('P')) {
+      save.seen += 'P';
+      store();
     }
   }
+  dirty();
 });
+// Ein Stapel ragt über sein Feld hinaus, darum zählt auch ein Tipp auf seine Oberseite. Der vordere gewinnt.
+function stackAt(x, y) {
+  for (const i of [...orderC].reverse()) {
+    const s = view.cells[i];
+    if (!s.length) continue;
+    const top = topY(cy(i), s.length);
+    if (Math.hypot(x - cx(i), (y - Math.max(top, Math.min(cy(i), y))) / K) < R * 0.92) return i;
+  }
+  return -1;
+}
+// Nach dem Loslassen bleibt die Anzeige noch kurz stehen, damit auch ein schneller Tipp reicht
+function peekEnd(e) {
+  if (!peek || peek.id !== e.pointerId) return;
+  peek.end = Math.max(performance.now() + 500, peek.t0 + 2200);
+  setTimeout(dirty, peek.end - performance.now() + 20);
+}
+addEventListener('pointerup', peekEnd);
+addEventListener('pointercancel', peekEnd);
 cv.addEventListener('pointermove', e => {
   if (drag && drag.id !== e.pointerId) return;
   const [x, y] = pt(e);
@@ -7338,14 +7495,14 @@ $('#sym').onchange = e => {
   dirty();
 };
 SCHNEE.set(snowOn());
-// Neigung: iPad und iPhone fragen einmal um Erlaubnis, und zwar nur direkt nach einem Tippen. Ohne Erlaubnis fällt der Schnee wie immer.
+// Neigung: iPad und iPhone fragen um Erlaubnis, und zwar nur direkt nach einem Tippen. Gefragt wird erst, wenn sie die Neigung selbst eingeschaltet hat. Ohne Erlaubnis fällt der Schnee wie immer.
 const needAsk =
   navigator.maxTouchPoints > 0 &&
   typeof DeviceOrientationEvent !== 'undefined' &&
   typeof DeviceOrientationEvent.requestPermission === 'function';
 let asked = false;
 $('#tltL').hidden = !navigator.maxTouchPoints || SCHNEE.calm;
-$('#tlt').checked = save.tilt !== false;
+$('#tlt').checked = needAsk ? save.tilt === true : save.tilt !== false;
 function askTilt() {
   asked = true;
   DeviceOrientationEvent.requestPermission()
@@ -7363,7 +7520,7 @@ function askTilt() {
 if (!needAsk) SCHNEE.tilt(save.tilt !== false);
 else
   addEventListener('click', e => {
-    if (!asked && SCHNEE.on && save.tilt !== false && !e.target.closest('#help')) askTilt();
+    if (!asked && SCHNEE.on && save.tilt === true && !e.target.closest('#help')) askTilt();
   });
 $('#tlt').onchange = e => {
   save.tilt = e.target.checked;
