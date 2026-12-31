@@ -1367,7 +1367,7 @@ body:not(.party) .hut {
   <label id="snwL"><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 37</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 38</span></div>
   <div class="links"><button class="quiet reset" id="move">Fortschritt mitnehmen</button><button class="quiet reset" id="reset">Fortschritt zurücksetzen</button></div>
 </dialog>
 <dialog id="carry">
@@ -3729,6 +3729,279 @@ const MOND = (() => {
   return { face, cloud };
 })();
 
+// ---------- Jahreszeiten ----------
+// Eine Quelle für beide Bildschirme: Farben, der Baum auf dem fernen Turm und was auf dem Weg liegt.
+// Bisher gibt es den Winter. Außerhalb davon sieht alles aus wie zuvor. Entwürfe für die anderen: jahreszeiten-entwurf/
+const JAHR = (() => {
+  const DAY = {
+    winter: {
+      sky: ['#1a2133', '#333f58', '#65708a', '#a3a1ac', '#222a3a'],
+      far: ['#333e55', '#4c5870'],
+      fog: '#97a0b4',
+      moon: ['#fdf3dc', '#eed9b4'],
+      cloud: ['#c3c9d8', '#5b6781'],
+      d0: '#7f5268',
+      d1: '#4f3449',
+      deep: '#1a1f2e',
+      t0: '#e6edf5',
+      t1: '#bccadb',
+      wl: '#4d5167',
+      wr: '#2d3246',
+      trim: '#e6c483',
+      trim2: '#8d6a42',
+    },
+  };
+  const at = (d = new Date()) => ([11, 0, 1].includes(d.getMonth()) ? 'winter' : ''); // Dezember bis Februar
+  let cur = at();
+  const mix = (a, b, t) => {
+    const p = parseInt(a.slice(1), 16),
+      q = parseInt(b.slice(1), 16);
+    return (
+      '#' +
+      [16, 8, 0]
+        .map(s =>
+          Math.round(((p >> s) & 255) * (1 - t) + ((q >> s) & 255) * t)
+            .toString(16)
+            .padStart(2, '0'),
+        )
+        .join('')
+    );
+  };
+  // Nacht: die vertraute dunkle Fassung mit einem Hauch der Jahreszeit, nur der Schnee bleibt hell
+  const night = N => {
+    if (!cur) return N;
+    const o = {},
+      d = DAY[cur];
+    for (const k in N) {
+      const t = k === 't0' || k === 't1' ? 0.62 : 0.2;
+      o[k] = Array.isArray(N[k]) ? N[k].map((v, i) => mix(v, d[k][i], t)) : mix(N[k], d[k], t);
+    }
+    return o;
+  };
+  const dice = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const SEG = [];
+  (() => {
+    const r = dice(83);
+    const grow = (x, y, a, l, w, d) => {
+      const n = 3,
+        p = [[x, y]];
+      let b = a;
+      for (let i = 0; i < n; i++) {
+        b += (r() - 0.5) * 0.35;
+        x += (Math.cos(b) * l) / n;
+        y += (Math.sin(b) * l) / n;
+        p.push([x, y]);
+      }
+      SEG.push([p, w, d]);
+      if (d >= 4) return;
+      const k = d === 0 ? 3 : 2;
+      for (let i = 0; i < k; i++)
+        grow(
+          x,
+          y,
+          b * 0.72 - 0.44 + (i - (k - 1) / 2) * (d ? 0.85 : 0.82) + (r() - 0.5) * 0.25,
+          l * (0.74 + r() * 0.12),
+          w * 0.64,
+          d + 1,
+        );
+    };
+    grow(0, 0, -1.62, 46, 11, 0);
+  })();
+
+  // Hinter Türmen und Spielfeld: der ferne Turm mit dem Baum
+  function scene(g, W, H, u, home, m) {
+    if (!cur) return;
+    const wide = W > H,
+      s = u * (home ? 1.12 : wide ? 0.95 : 0.92),
+      x = W * (home ? (wide ? 0.14 : 0.15) : wide ? 0.12 : 0.15),
+      y = H * (home ? (wide ? 0.56 : 0.44) : wide ? 0.5 : 0.262),
+      a = 74 * s,
+      b = 37 * s,
+      form = (p, f) => {
+        g.fillStyle = f;
+        g.beginPath();
+        p.forEach((v, i) => (i ? g.lineTo(...v) : g.moveTo(...v)));
+        g.fill();
+      },
+      fade = c => {
+        const q = g.createLinearGradient(0, y, 0, y + 420 * s);
+        q.addColorStop(0, c);
+        q.addColorStop(0.35, c);
+        q.addColorStop(1, c + '00');
+        return q;
+      },
+      dim = (c, t = 0.3) => mix(c, m.sky[2], t); // Ferne
+    form(
+      [
+        [x - a, y],
+        [x, y + b],
+        [x, y + 420 * s],
+        [x - a, y + 420 * s],
+      ],
+      fade(dim(m.wl)),
+    );
+    form(
+      [
+        [x + a, y],
+        [x, y + b],
+        [x, y + 420 * s],
+        [x + a, y + 420 * s],
+      ],
+      fade(dim(m.wr)),
+    );
+    form(
+      [
+        [x - a, y],
+        [x, y + b],
+        [x + a, y],
+        [x + a, y + 6 * s],
+        [x, y + b + 6 * s],
+        [x - a, y + 6 * s],
+      ],
+      dim(m.trim, 0.25),
+    );
+    const top = g.createLinearGradient(x - a, 0, x + a, 0);
+    top.addColorStop(0, dim(m.t0, 0.15));
+    top.addColorStop(1, dim(m.t1, 0.15));
+    form(
+      [
+        [x - a, y],
+        [x, y + b],
+        [x + a, y],
+        [x, y - b],
+      ],
+      top,
+    );
+    g.save();
+    g.translate(x, y);
+    g.scale(s, s);
+    g.fillStyle = 'rgba(0,0,0,.22)';
+    g.beginPath();
+    g.ellipse(5, 2, 20, 8, 0, 0, 7);
+    g.fill();
+    g.lineCap = g.lineJoin = 'round';
+    const wood = (c, dx, dy, k, from = 0) => {
+      g.strokeStyle = c;
+      for (const [p, w, d] of SEG) {
+        if (d < from) continue;
+        g.lineWidth = Math.max(0.9, w * k);
+        g.beginPath();
+        p.forEach(([X, Y], i) => (i ? g.lineTo(X + dx, Y + dy) : g.moveTo(X + dx, Y + dy)));
+        g.stroke();
+      }
+    };
+    wood(mix(m.deep, m.wr, 0.35), 0.8, 0, 1.08);
+    wood(mix('#4a4152', m.sky[2], 0.12), -0.8, 0, 0.78);
+    wood('#eef4fa', -0.4, -1.6, 0.42, 1); // Schnee auf den Ästen
+    g.restore();
+  }
+  // ---------- Auf dem Weg ----------
+  // Trittstellen je Abschnitt: jede Stufe eine, auf ebenen Stücken im gleichen Abstand
+  const feet = [];
+  const feetOf = k => {
+    if (feet[k]) return feet[k];
+    const out = [];
+    let x = 0,
+      y = 0,
+      z = 0,
+      gone = 0;
+    PLAN[k].forEach(([s, len, up], j) => {
+      const last = j === PLAN[k].length - 1,
+        a = j ? 0.3 : TILE,
+        b = len - (last ? TILE : 0.3),
+        n = Math.round((b - a) / 0.125),
+        l = (b - a) / n,
+        h = up ? LIFT[k] / n : 0;
+      for (let i = 0; i < n; i++) {
+        const d = a + l * (i + 0.5),
+          X = s > 0 ? x : x - d,
+          Y = s > 0 ? y - d : y,
+          Z = z + (up ? h * (i + 1) : 0);
+        out.push({ f: (gone + d) / LONG[k], x: (X - Y) * UX, y: (X + Y) * UY - Z, s });
+      }
+      if (s > 0) y -= len;
+      else x -= len;
+      if (up) z += LIFT[k];
+      gone += len;
+    });
+    return (feet[k] = out);
+  };
+  // Lage auf der Trittfläche: u quer zum Weg
+  const across = (q, u) => [q.x + (q.s > 0 ? 1 : -1) * UX * u, q.y + UY * u];
+
+  // Schneekante: hängt in weichen Bögen über die Goldkante von Turm i
+  function deko(i) {
+    if (cur !== 'winter') return '';
+    const r = dice(i * 7919 + 13),
+      X = 2 * TILE * UX,
+      Y = 2 * TILE * UY,
+      N = 5;
+    for (let q = 0; q < 5; q++) r();
+    let d = `M${-X} -1L0 ${Y - 1}L${X} -1V4`;
+    for (let k = 1; k <= N * 2; k++) {
+      const t = k / N,
+        v = t - 0.5 / N,
+        y = u => Y * (u < 1 ? u : 2 - u);
+      d += `Q${(X * (1 - v)).toFixed(1)} ${(y(v) + 7 + r() * 9).toFixed(1)} ${(X * (1 - t)).toFixed(1)} ${(y(t) + 3).toFixed(1)}`;
+    }
+    return `<path d="${d}Z" fill="var(--t0)"/>`;
+  }
+  // Fußspuren im Schnee: die letzten zehn Tritte von ihr und von Snoopy. trail: { i Abschnitt, k Tritt, d Richtung }
+  let trail = [],
+    from = 0;
+  const pass = (lo, hi, d) => {
+    const n = [];
+    for (let i = Math.max(1, Math.floor(lo)); i <= hi; i++)
+      feetOf(part(i)).forEach((q, k) => i + q.f > lo && i + q.f <= hi && n.push({ i, k, d }));
+    return d > 0 ? n : n.reverse();
+  };
+  // Spur in Abschnitt i, als Teil des Bauwerks: Schmuck und Türme davor verdecken sie
+  function tracks(i) {
+    if (cur !== 'winter') return '';
+    let s = '';
+    trail.forEach((t, n) => {
+      if (t.i !== i) return;
+      const q = feetOf(part(i))[t.k],
+        a = 0.35 + (0.65 * (n + 1)) / trail.length,
+        odd = t.k % 2 ? 1 : -1,
+        m = (c, z) =>
+          `matrix(${(q.s * UX * z * t.d).toFixed(2)} ${(-UY * z * t.d).toFixed(2)} ${(q.s * UX * z).toFixed(2)} ${(UY * z).toFixed(2)} ${c[0].toFixed(1)} ${c[1].toFixed(1)})`; // Längsachse entlang des Wegs
+      s += `<g opacity="${a.toFixed(2)}" fill="#71839d"><g transform="${m(across(q, 0.1 + odd * 0.055), 0.05)}"><ellipse cx=".35" rx=".85" ry=".52"/><ellipse cx="-.95" rx=".42" ry=".4"/></g><g transform="${m(across(q, -0.14 + odd * 0.03), 0.034)}"><ellipse rx=".6" ry=".72"/><circle cx=".95" cy="-.7" r=".32"/><circle cx="1.2" r=".34"/><circle cx=".95" cy=".7" r=".32"/></g></g>`;
+    });
+    return s && s + BURG.gate(part(i)); // das Tor steht vor der Spur
+  }
+  // Sie steht bei p. Ergibt die Abschnitte, deren Spur sich geändert hat.
+  function walk(p) {
+    if (cur !== 'winter' || !p || p === from) return [];
+    const far = !from || Math.abs(p - from) > 1.5, // Sprung oder erster Auftritt: Spur von unten her
+      neu = far ? pass(Math.max(1, p - 2), p, 1) : p > from ? pass(from, p, 1) : pass(p, from, -1);
+    from = p;
+    if (!neu.length && !far) return [];
+    const old = trail;
+    trail = [...(far ? [] : trail), ...neu].slice(-10);
+    return [...new Set([...old, ...trail].map(t => t.i))];
+  }
+  return {
+    night,
+    scene,
+    deko,
+    tracks,
+    walk,
+    get id() {
+      return cur;
+    },
+    day: D => DAY[cur] || D,
+    // Neue Jahreszeit übernehmen, wenn das Spiel über den Wechsel hinweg offen bleibt
+    tick() {
+      const n = at();
+      if (n === cur) return false;
+      cur = n;
+      trail = [];
+      from = 0;
+      return true;
+    },
+  };
+})();
 // Himmel und ferne Stadt hinter Startseite und Spielfeld. Ein stehendes Bild auf eigener Ebene, das nur bei
 // Größe, Ansicht oder Level neu gezeichnet wird. So kostet die Kulisse beim Spielen keine Zeit.
 const HIMMEL = (() => {
@@ -3800,9 +4073,10 @@ const HIMMEL = (() => {
   };
   let phase = moonAt();
   const colors = () => {
-    const o = {};
-    for (const k in NIGHT)
-      o[k] = Array.isArray(NIGHT[k]) ? NIGHT[k].map((v, i) => mix(v, DUSK[k][i], tone)) : mix(NIGHT[k], DUSK[k], tone);
+    const o = {},
+      N = JAHR.night(NIGHT),
+      T = JAHR.day(DUSK);
+    for (const k in N) o[k] = Array.isArray(N[k]) ? N[k].map((v, i) => mix(v, T[k][i], tone)) : mix(N[k], T[k], tone);
     return o;
   };
   const clear = (hex, a) =>
@@ -3863,7 +4137,7 @@ const HIMMEL = (() => {
     const W = c.clientWidth,
       H = c.clientHeight,
       D = Math.min(devicePixelRatio || 1, 1.5),
-      k = [view, tone, phase, W, H, D].join();
+      k = [JAHR.id, view, tone, phase, W, H, D].join();
     if (k === key || !W || !H) return;
     key = k;
     c.width = Math.round(W * D);
@@ -3909,6 +4183,7 @@ const HIMMEL = (() => {
       g.fillRect(0, y, W, h);
     };
     mist(H * 0.42, H * 0.42, 0.45);
+    JAHR.scene(g, W, H, u, home, m);
     if (home) mist(H * 0.74, H * 0.3, 0.55);
     g.fillStyle = line(H * 0.84, H, [
       [0, clear(m.sky[4], 0)],
@@ -3941,8 +4216,9 @@ const HIMMEL = (() => {
     // Neue Uhrzeit und Mondphase übernehmen. Ergibt true, wenn sich die Farben geändert haben.
     tick() {
       const t = mood(),
-        p = moonAt();
-      if (t === tone && p === phase) return false;
+        p = moonAt(),
+        s = JAHR.tick();
+      if (t === tone && p === phase && !s) return false;
       tone = t;
       phase = p;
       draw();
@@ -5239,7 +5515,7 @@ function stepSvg(i, cur, end) {
         : ''),
     hill = `${-TILE * 2 * UX},0 0,${-TILE * 2 * UY} ${TILE * 2 * UX},0 0,${TILE * 2 * UY}`;
   return (
-    `<g ${pos}>${body}${done ? `<use href="#lamp${s}"/>` : ''}</g>` +
+    `<g ${pos}>${body}${JAHR.deko(i)}<g class="spur">${JAHR.tracks(i)}</g>${done ? `<use href="#lamp${s}"/>` : ''}</g>` +
     `<path class="shaft" data-n="${i}" d="M-63 58L0 94L63 58V310H-63Z" ${pos} aria-hidden="true"/>` + // unten: hinlaufen, oben: spielen
     `<g class="cell ${done ? 'done' : i === cur ? 'now' : ''}" data-n="${i}" tabindex="0" role="button" aria-label="Level ${i}${done ? ', ' + SCHMUCK.name(i) : ''}" ${pos}>` +
     `<path class="hit" d="M-63 0V58L0 94L63 58V0L36 -76H-36Z"/><polygon class="f" points="${hill}"/>${num}` +
@@ -5278,7 +5554,7 @@ function drawSteps() {
   // Nur neue und geänderte Türme entstehen neu. So bleiben Auswahl und laufende Bewegungen beim Blättern erhalten. Hinten zuerst.
   let before = steps.firstChild;
   for (let i = hi; i >= lo; i--) {
-    const state = [FEST.now() ? 1 : 0, save.auf[i] || 0, save.done[i] || 0, i === cur, Math.max(0, i - end), i < end + 2].join();
+    const state = [JAHR.id, FEST.now() ? 1 : 0, save.auf[i] || 0, save.done[i] || 0, i === cur, Math.max(0, i - end), i < end + 2].join();
     let el = shown.get(i);
     if (!el || el.state !== state || i === fresh) {
       const neu = document.createElementNS('http://www.w3.org/2000/svg', 'g');
@@ -5320,6 +5596,10 @@ function passGate(i, f) {
   gate.innerHTML = want ? BURG.gate(part(i)) : '';
 }
 function placeHero(p, hop = 0, dir = 1) {
+  for (const k of JAHR.walk(p)) {
+    const g = shown.get(k)?.querySelector('.spur'); // nur, was gerade gezeichnet ist
+    if (g) g.innerHTML = JAHR.tracks(k);
+  }
   const i = Math.floor(p),
     f = p - i,
     at = along(p),
@@ -5419,10 +5699,18 @@ function paintTowers() {
   for (const k of ['t0', 't1', 'wl', 'wr', 'trim', 'trim2', 'd0', 'd1', 'deep']) comb.style.setProperty('--' + k, m[k]);
 }
 // Der Himmel zieht mit der Uhrzeit mit, auch wenn das Spiel offen bleibt. Beim Ziehen und Wandern wartet er.
+let jahrSeen = JAHR.id;
 function daylight() {
-  if (!document.hidden && !drag && !fly.length && HIMMEL.tick()) {
+  if (document.hidden || drag || fly.length) return;
+  if (HIMMEL.tick()) {
     paintTowers();
     dirty();
+  }
+  if (jahrSeen !== JAHR.id) {
+    // neue Jahreszeit bei offenem Spiel
+    jahrSeen = JAHR.id;
+    SCHNEE.set(snowOn());
+    if (!$('#map').hidden) drawMap(false);
   }
 }
 setInterval(daylight, 30000);
@@ -7609,11 +7897,7 @@ SCHNEE.hooks.land = q => {
   }
   dirty();
 };
-const season = () => {
-    const d = new Date(),
-      m = d.getMonth();
-    return m === 11 || (m === 0 && d.getDate() <= 6);
-  },
+const season = () => JAHR.id === 'winter',
   snowOn = () => (save.snow === undefined ? season() : save.snow);
 // ---------- Ablauf eines Zuges ----------
 function tween(ms, fn) {
