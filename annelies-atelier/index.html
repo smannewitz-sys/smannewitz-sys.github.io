@@ -1366,7 +1366,7 @@ body:not(.party) .hut {
   <label id="snwL"><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 33</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 34</span></div>
   <div class="links"><button class="quiet reset" id="move">Fortschritt mitnehmen</button><button class="quiet reset" id="reset">Fortschritt zurücksetzen</button></div>
 </dialog>
 <dialog id="carry">
@@ -3856,7 +3856,7 @@ $('#dayGo').onclick = () => {
   $('#week').innerHTML = [6, 5, 4, 3, 2, 1, 0]
     .map(k => {
       const has = save.tag[d - k];
-      return `<li class="${has ? 'has' : ''}"><button data-day="${d - k}" aria-label="${dayName(d - k)}${has ? ', geschafft' : k ? ', nachholen' : ''}"><svg viewBox="0 0 100 100" aria-hidden="true">${has ? dayStone(d - k) : '<circle cx="50" cy="50" r="24" fill="none" stroke="${k ? '#d3aa55' : '#8a7a5c'}" stroke-width="4" stroke-dasharray="5 8" stroke-linecap="round"/>'}</svg><span>${k ? dayDate(d - k, { weekday: 'short' }).slice(0, 2) : 'heute'}</span></button></li>`;
+      return `<li class="${has ? 'has' : ''}"><button data-day="${d - k}" aria-label="${dayName(d - k)}${has ? ', geschafft' : k ? ', nachholen' : ''}"><svg viewBox="0 0 100 100" aria-hidden="true">${has ? dayStone(d - k) : `<circle cx="50" cy="50" r="24" fill="none" stroke="${k ? '#d3aa55' : '#8a7a5c'}" stroke-width="4" stroke-dasharray="5 8" stroke-linecap="round"/>`}</svg><span>${k ? dayDate(d - k, { weekday: 'short' }).slice(0, 2) : 'heute'}</span></button></li>`;
     })
     .join('');
   $('#dayN').textContent = all
