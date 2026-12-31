@@ -1311,7 +1311,7 @@ body:not(.party) .hut {
   <label id="snwL"><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 29</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 30</span></div>
   <div class="links"><button class="quiet reset" id="move">Fortschritt mitnehmen</button><button class="quiet reset" id="reset">Fortschritt zurücksetzen</button></div>
 </dialog>
 <dialog id="carry">
@@ -3391,6 +3391,7 @@ const playLabel = k => `Level ${k} ${(running(k) || { m: [] }).m.length ? 'forts
 // ---------- Klänge ----------
 // Alles entsteht hier im Spiel: Beim Laden werden wenige Klangkörper samt Nachhall einmal berechnet und danach nur noch abgespielt.
 // Alle Töne stammen aus derselben Fünftonleiter, darum passt immer alles zusammen, auch wenn schnell gespielt wird.
+const WOOF = 420; // Abstand der beiden Beller in Millisekunden, so lang wie ein Hopser
 const KLANG = (() => {
   const RATE = 44100,
     BASE = 523.25, // die Klangkörper sind auf c'' gestimmt
@@ -3467,7 +3468,87 @@ const KLANG = (() => {
     const p = c.startRendering();
     if (p && p.catch) p.catch(() => {});
   }
+  // Ein Beller, gerechnet wie eine Stimme: Stimmbänder mit steilem Anstieg und rundem Abfall, ein Maul, das auf und wieder zu geht,
+  // dazu rauer Atem. f ist die höchste Tonhöhe, len die Dauer, rau der Anteil Atem.
+  function voice(f, len, rau, howl) {
+    const N = howl ? 9 : 24, // Obertöne
+      n = Math.round((len + 0.05) * RATE),
+      d = new Float32Array(n),
+      ease = (a, b, x) => ((x = Math.max(0, Math.min(1, (x - a) / (b - a)))), x * x * (3 - 2 * x)),
+      band = [0, 0, 0].map(() => [0, 0]), // Gedächtnis der drei Mundresonanzen für den Atem
+      amp = new Float32Array(N);
+    let phase = 0,
+      wob = 0,
+      peak = 0,
+      form = [];
+    for (let i = 0; i < n; i++) {
+      const t = i / RATE,
+        x = t / len,
+        open = howl ? 0.12 * ease(0, 0.3, x) : ease(0.02, 0.22, x) * (1 - 0.75 * ease(0.45, 1, x)); // beim Heulen bleibt das Maul rund: Uuuh
+      wob += (Math.random() - 0.5) * 0.02 - wob * 0.004;
+      const pitch = howl
+        ? f *
+          (0.62 + 0.38 * ease(0, 0.3, x) - 0.3 * ease(0.62, 1.05, x)) *
+          (1 + wob * 0.12 + 0.012 * ease(0.3, 0.6, x) * Math.sin(33 * t))
+        : f * (0.55 + 0.45 * ease(0, 0.24, x) - 0.5 * ease(0.34, 1.05, x)) * (1 + wob * 0.35);
+      phase += pitch / RATE;
+      if (i % 32 === 0) {
+        form = [
+          [520 + 780 * open, 300, 1],
+          [1700 + 900 * open, 480, 0.55],
+          [4100 + 500 * open, 900, 0.22],
+        ];
+        for (let k = 0; k < N; k++) {
+          const h = pitch * (k + 1);
+          amp[k] =
+            h > 9500 ? 0 : (0.05 + form.reduce((a, [c, b, g]) => a + g / (1 + ((h - c) / (b * 0.75)) ** 2), 0)) / (k + 1) ** 0.55;
+        }
+      }
+      let v = 0;
+      for (let k = 0; k < N; k++) if (amp[k]) v += amp[k] * Math.sin(6.2832 * (k + 1) * phase + k * k * 0.35);
+      v *= 1 + (howl ? 0.06 : 0.4) * ease(0.15, 0.4, x) * Math.sin(3.1416 * phase); // jede zweite Schwingung stärker, das klingt heiser
+      const air = Math.random() * 2 - 1;
+      let w = 0;
+      form.forEach(([c, b, g], k) => {
+        const r = Math.exp((-3.1416 * b) / RATE),
+          m = band[k],
+          y = air * (1 - r) * 1.6 + 2 * r * Math.cos((6.2832 * c) / RATE) * m[0] - r * r * m[1];
+        m[1] = m[0];
+        m[0] = y;
+        w += y * g;
+      });
+      const body = howl ? ease(0, 0.16, x) * (1 - ease(0.6, 1, x)) : ease(0, 0.045, x) * (1 - ease(0.4, 1, x)) ** 1.4,
+        puff = ease(0, 0.1, x) * (1 - ease(0.55, 1.2, x)); // der Atem hält etwas länger: Wu-ff
+      d[i] = Math.tanh(1.5 * (v * body * (1 - rau * 0.5) + w * puff * rau * (0.75 + 0.5 * Math.sin(6.2832 * phase))));
+      peak = Math.max(peak, Math.abs(d[i]));
+    }
+    for (let i = 0; i < n; i++) d[i] *= 0.9 / peak;
+    return d;
+  }
+  function bark(name, f, len, rau, howl) {
+    if (!Offline) return;
+    const c = new Offline(2, Math.round((len + 0.75) * RATE), RATE),
+      s = c.createBufferSource(),
+      send = c.createGain(),
+      rev = c.createConvolver(),
+      d = voice(f, len, rau, howl);
+    s.buffer = c.createBuffer(1, d.length, RATE);
+    s.buffer.getChannelData(0).set(d);
+    rev.buffer = hall(c, 0.7, 0.5);
+    send.gain.value = howl ? 0.5 : 0.12;
+    s.connect(c.destination);
+    s.connect(send).connect(rev).connect(c.destination);
+    s.start(0);
+    c.oncomplete = e => {
+      body[name] = e.renderedBuffer;
+      if (howl) sound(name, 1, 0.3);
+    };
+    const p = c.startRendering();
+    if (p && p.catch) p.catch(() => {});
+  }
   try {
+    bark('wau', 820, 0.17, 0.5);
+    bark('wuff', 740, 0.19, 0.55);
     build(
       'kalimba',
       1.7,
@@ -3536,7 +3617,8 @@ const KLANG = (() => {
   // Hält iPadOS den Ton mitten im Klang an, knackt es oder ein Rest bleibt hängen. Darum blendet das Spiel beim Verlassen
   // sofort aus und beendet alles, was klingt. Die Rampe läuft im Tonsystem selbst, auch wenn die Seite schon angehalten ist.
   let away = false,
-    rest = 0;
+    rest = 0,
+    late = 0; // Zeitpunkt eines Bellens, das auf den Ton wartet
   function leave() {
     if (!ac || away) return;
     away = true;
@@ -3563,7 +3645,9 @@ const KLANG = (() => {
       const t = ac.currentTime;
       main.gain.cancelScheduledValues(t);
       main.gain.setValueAtTime(0, t);
-      main.gain.linearRampToValueAtTime(1, t + 0.35);
+      main.gain.linearRampToValueAtTime(1, t + (late ? 0.03 : 0.35));
+      if (late && performance.now() - late < 1500) KLANG.woof();
+      late = 0;
       mood();
     };
     if (ac.state === 'running') fadeIn();
@@ -3688,6 +3772,7 @@ const KLANG = (() => {
     start,
     mood,
     body,
+    bark,
     get voices() {
       return voices.length;
     },
@@ -3701,10 +3786,18 @@ const KLANG = (() => {
       sound('holz', 0.5, human(0.16), 0, pan);
       [8, 10, 12].forEach((k, q) => bell(k, 0.025, 0.12 + q * 0.09, pan));
     }),
-    // Snoopy freut sich: zwei kurze, weiche Wuff
+    // Snoopy bellt zweimal, hell und freundlich wie ein kleiner Hund. Jedes Mal ein wenig anders.
     woof: on(() => {
-      sound('holz', 1.75, 0.4);
-      sound('holz', 1.5, 0.45, 0.17);
+      if (away) return (late = performance.now()); // der Ton wacht gerade erst auf, gleich danach bellt er
+      const r = 0.95 + Math.random() * 0.1;
+      sound('wau', r, 0.42);
+      sound('wuff', r * (0.96 + Math.random() * 0.08), 0.46, WOOF / 1000);
+    }),
+    // Vollmond: ein leises, langes Heulen. Erst beim ersten Mal berechnet, es wird selten gebraucht.
+    howl: on(() => {
+      if (!ac || away) return;
+      if (body.heul) sound('heul', 0.95 + Math.random() * 0.1, 0.3);
+      else bark('heul', 690, 1.9, 0.07, true);
     }),
     // Neuer Rekord: kurzer Glockenlauf nach oben
     record: on(() => [4, 7, 9, 12].forEach((n, k) => bell(n, 0.16, 0.75 + k * 0.11, (k - 1.5) * 0.2))),
@@ -4774,12 +4867,68 @@ const HUND = (() => {
         '#5b4338',
         1.1,
       ) +
+      // Offenes Maul, nur beim Bellen zu sehen
+      (m
+        ? ''
+        : `<g class="maul" style="display:none"><path d="M-6.4 ${y + 1.4}Q-3 ${y + 3.4} 0 ${y + 1.6}Q3 ${y + 3.4} 6.4 ${y + 1.4}Q6.6 ${y + 11} 0 ${y + 11.6}Q-6.6 ${y + 11} -6.4 ${y + 1.4}Z" fill="#3a1a1a" stroke="#fffaf1" stroke-width="2.4" stroke-linejoin="round"/><path d="M-3.9 ${y + 8.2}Q0 ${y + 4.6} 3.9 ${y + 8.2}Q2.8 ${y + 10.4} 0 ${y + 10.5}Q-2.8 ${y + 10.4} -3.9 ${y + 8.2}Z" fill="#c9696b"/></g>`) +
       `<g class="hut"><path d="M-10 -19Q0 -24 10 -19L1.5 -43Q0 -45 -1.5 -43Z" fill="#9a72cf" stroke="#9a72cf" stroke-width="2" stroke-linejoin="round"/><path d="M-7.5 -26L7 -29M-4.5 -34.5L4 -36.5" stroke="#f0d692" stroke-width="2.6" stroke-linecap="round"/><circle cy="-45" r="4" fill="#f0d692"/></g>`
     );
   }
   const paw = (x, y, s = 1) =>
     `<ellipse cx="${x}" cy="${y}" rx="${6.6 * s}" ry="${3.9 * s}" fill="#fffaf0"/>` +
     line(`M${x + 1 * s} ${y + 0.6}V${y + 2.6 * s}M${x + 3.6 * s} ${y + 0.4}V${y + 2.2 * s}`, '#cbb9a2', 0.9);
+  // Kopf von der Seite, die Schnauze zum Mond gereckt, Augen zu, das Maul klein und rund
+  function howlHead() {
+    const face =
+      blob(
+        [
+          [-17, 2],
+          [-13, -13],
+          [0, -18],
+          [12, -13],
+          [22, -8],
+          [31, -6.5],
+          [33, -2],
+          [27, 1.5],
+          [22, 4],
+          [25, 7],
+          [22, 11],
+          [12, 13],
+          [0, 17],
+          [-12, 14],
+        ],
+        'url(#hK)',
+      ) +
+      blob(
+        [
+          [-16, 3],
+          [-13, -12.5],
+          [-3, -17.6],
+          [6, -15],
+          [10, -7],
+          [5, 1],
+          [-5, 6],
+        ],
+        'url(#hP)',
+      ) +
+      `<path d="M31 -0.4Q24 0.6 20.5 4Q22 6.6 25 7.2Q28.5 4.6 31 -0.4Z" fill="#3a1a1a"/><ellipse cx="32" cy="-5" rx="3.6" ry="3.2" fill="${K}"/>` +
+      line('M3.5 -6.5Q7.5 -2.8 11.5 -6.5', K, 1.7);
+    return (
+      at(5, -61, -58, 1.12, face) +
+      blob(
+        [
+          [-1, -68, 0],
+          [-9, -70],
+          [-17, -62],
+          [-20, -49],
+          [-15, -45, 1],
+          [-8, -51],
+          [-2, -59],
+        ],
+        'url(#hO)',
+      )
+    );
+  }
   function sit(v, m) {
     const o = BUILD[v],
       hy = (m === 'traurig' ? -59 : -64) - (v === 'F' ? 1 : 0);
@@ -4827,7 +4976,7 @@ const HUND = (() => {
       paw(9.5, -3.8) +
       line('M16 -34V-6', '#f8f0e3', 8.6) +
       paw(17.5, -3.8, 1.05) +
-      at(12, hy, m === 'traurig' ? 12 : 4, o.h, head(v, m))
+      (m === 'heult' ? howlHead() : at(12, hy, m === 'traurig' ? 12 : 4, o.h, head(v, m)))
     );
   }
   const z =
@@ -4941,8 +5090,10 @@ const dog = document.createElementNS('http://www.w3.org/2000/svg', 'g');
 dog.id = 'dog';
 dog.setAttribute('aria-hidden', 'true');
 dog.innerHTML =
+  // Unsichtbare Tippfläche: Er ist klein, ein Tipp knapp daneben soll trotzdem ihn treffen und nicht das Level starten
+  '<ellipse class="tap" cy="-42" rx="80" ry="76" fill="#000" fill-opacity="0"/>' +
   '<ellipse class="sh" rx="32" ry="8" fill="#000" opacity=".4"/><g class="flip">' +
-  `<g data-pose="sit">${HUND.sit()}</g><g data-pose="sleep">${HUND.sleep()}</g><g data-pose="run">${HUND.run()}</g></g>`;
+  `<g data-pose="sit">${HUND.sit()}</g><g data-pose="howl">${HUND.sit('heult')}</g><g data-pose="sleep">${HUND.sleep()}</g><g data-pose="run">${HUND.run()}</g></g>`;
 hero.after(dog);
 const DOGS = 0.37; // Größe auf dem Turm
 let dogP = 0, // Ort zwischen zwei Türmen wie bei der Goldschmiedin
@@ -5042,14 +5193,55 @@ function dogJump(dir, far = 9, n = 2, high = 17) {
   dogAct = { t0: performance.now(), len: 420 * n, dir, far, n, high };
   dogWake();
 }
+// Beim Bellen geht das Maul im Takt der beiden Laute auf
+const dogMouth = dog.querySelectorAll('.maul'),
+  mouth = on => dogMouth.forEach(g => (g.style.display = on ? '' : 'none'));
+let barking = [];
+function dogBark() {
+  if (dogPose === 'howl') dogPoseTo('sit');
+  KLANG.woof();
+  barking.forEach(clearTimeout);
+  barking = [0, WOOF].flatMap(t => [setTimeout(mouth, t + 15, true), setTimeout(mouth, t + 175, false)]);
+}
 dog.addEventListener('click', e => {
   e.stopPropagation();
   KLANG.start();
-  KLANG.woof();
+  dogBark();
   dogJump(1, 0, 2, 9);
   if (calm) dogPoseTo('sit');
   dogIdle = performance.now();
 });
+// Bei Vollmond (der Tag selbst und je rund ein Tag davor und danach) heult er ab und zu den Mond an
+let howling = 0;
+const fullMoon = () => Math.abs(HIMMEL.moonAt() - 180) <= 15;
+function dogHowl() {
+  if ($('#map').hidden || walk || dogLoop || howling) return false;
+  dogPoseTo('howl');
+  const w = dog.querySelector('[data-pose="howl"]').getBoundingClientRect(),
+    side = HIMMEL.moon[0] < w.x + w.width / 2 ? -1 : 1;
+  dogFlip.setAttribute('transform', `scale(${side} 1)`);
+  howling = setTimeout(() => {
+    KLANG.howl();
+    howling = setTimeout(() => {
+      howling = 0;
+      if (dogPose !== 'howl') return;
+      dogPoseTo('sit');
+      dogIdle = performance.now();
+      placeDog();
+    }, 2700);
+  }, 350);
+  return true;
+}
+function howlSoon(first) {
+  setTimeout(
+    () => {
+      if (fullMoon() && !document.hidden && $('#cheer').hidden && !document.querySelector('dialog[open]')) dogHowl();
+      howlSoon();
+    },
+    1000 * (first ? 10 + Math.random() * 10 : 60 + Math.random() * 90),
+  );
+}
+howlSoon(true);
 // Nach einer Weile Ruhe schläft er ein
 setInterval(() => {
   if (dogPose === 'sit' && !dogLoop && !document.hidden && !$('#map').hidden && performance.now() - dogIdle > 9000)
