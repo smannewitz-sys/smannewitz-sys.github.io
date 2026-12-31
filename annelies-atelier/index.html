@@ -1367,7 +1367,7 @@ body:not(.party) .hut {
   <label id="snwL"><input type="checkbox" id="snw"> Schnee</label>
   <label id="tltL"><input type="checkbox" id="tlt"> Schnee folgt der Neigung des iPads</label><p id="tltP" class="quiet" hidden>Der Lagesensor ist nicht freigegeben. Schließ das Spiel ganz, öffne es neu und schalte es hier noch einmal ein.</p>
   <label><input type="checkbox" id="sym"> Zeichen auf den Steinen, damit Farben leichter zu unterscheiden sind</label>
-  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 36</span></div>
+  <div class="row"><button class="main-btn" data-close>Weiterspielen</button><span class="quiet">Version 37</span></div>
   <div class="links"><button class="quiet reset" id="move">Fortschritt mitnehmen</button><button class="quiet reset" id="reset">Fortschritt zurücksetzen</button></div>
 </dialog>
 <dialog id="carry">
@@ -4168,12 +4168,14 @@ const KEY = 'annelies-atelier-2';
 // Sachen für Snoopy: Name, Bild für Vitrine und Plakette, Herkunft
 const SNOOPY = {
   halsband: {
-    name: 'Rotes Halsband',
-    satz: 'Snoopy bekommt ein rotes Halsband und trägt es gleich.',
+    name: 'Rotes Halstuch',
+    satz: 'Snoopy bekommt ein rotes Halstuch und trägt es gleich.',
     von: 'Für die Neujahrsaufgabe vom 1. Januar 2027.',
     art:
-      '<ellipse cx="50" cy="44" rx="37" ry="23" fill="none" stroke="#6d1a20" stroke-width="13"/><ellipse cx="50" cy="42.5" rx="37" ry="23" fill="none" stroke="#c0353c" stroke-width="10"/><path d="M15 36A37 23 0 0 1 50 19.5" fill="none" stroke="#e4777a" stroke-width="2.6" stroke-linecap="round"/>' +
-      '<rect x="66" y="50" width="15" height="17" rx="4" transform="rotate(-24 73 58)" fill="none" stroke="url(#au)" stroke-width="4"/><circle cx="50" cy="69" r="4" fill="none" stroke="url(#au)" stroke-width="3"/><circle cx="50" cy="82" r="11.5" fill="url(#au)"/><g fill="#7d5c22"><ellipse cx="50" cy="85" rx="4.6" ry="3.8"/><circle cx="44.4" cy="80.6" r="1.8"/><circle cx="48" cy="77.4" r="1.9"/><circle cx="52" cy="77.4" r="1.9"/><circle cx="55.6" cy="80.6" r="1.8"/></g>',
+      '<path d="M22 27Q8 14 5 24Q8 34 22 31ZM20 30Q6 36 9 45Q18 44 25 33Z" fill="#8f2129" stroke="#8f2129" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M22 31Q56 45 90 27L60 80Q56 87 51 80Z" fill="#bf343b" stroke="#bf343b" stroke-width="5" stroke-linejoin="round"/><path d="M57 40L90 27L60 80Q58 84 55.5 84Z" fill="#8f2129" opacity=".35"/>' +
+      '<g fill="#f6e3cf"><circle cx="42" cy="48" r="2.4"/><circle cx="56" cy="52" r="2.4"/><circle cx="70" cy="47" r="2.4"/><circle cx="49" cy="60" r="2.4"/><circle cx="63" cy="60" r="2.4"/><circle cx="56" cy="71" r="2.4"/></g>' +
+      '<path d="M22 29Q56 43 90 25" fill="none" stroke="#8f2129" stroke-width="11" stroke-linecap="round"/><path d="M22 28.5Q56 42.5 90 24.5" fill="none" stroke="#d2474c" stroke-width="8" stroke-linecap="round"/><circle cx="21" cy="29" r="6.5" fill="#d2474c" stroke="#8f2129" stroke-width="2"/>',
   },
 };
 const GAME = 5; // Nummer der Levelfassung, bei geänderten Leveln erhöhen
@@ -4688,7 +4690,7 @@ $('#dayGo').onclick = () => {
     (done
       ? `Geschafft, dein Rekord: ${stacks(done)}.`
       : special(d)
-        ? 'Die Neujahrsaufgabe ist besonders schwer. Schaffst du sie, bekommt Snoopy ein rotes Halsband.'
+        ? 'Die Neujahrsaufgabe ist besonders schwer. Schaffst du sie, bekommt Snoopy ein rotes Halstuch.'
         : 'Heute wartet ein eigenes Muster auf dich.');
   $('#week').innerHTML = [6, 5, 4, 3, 2, 1, 0]
     .map(k => {
@@ -4703,7 +4705,7 @@ $('#dayGo').onclick = () => {
     $('#dayN').textContent += ' Verpasste Tage kannst du antippen und nachholen.';
   for (const k of [1, 2, 3, 4, 5, 6])
     if (prize(d - k))
-      $('#dayN').textContent += ` Das rote Halsband für Snoopy kannst du noch bis zum ${dayName(d - k + 6)} holen.`;
+      $('#dayN').textContent += ` Das rote Halstuch für Snoopy kannst du noch bis zum ${dayName(d - k + 6)} holen.`;
   $('#week')
     .querySelectorAll('button')
     .forEach(
@@ -5774,9 +5776,26 @@ const HUND = (() => {
       )
     );
   }
-  // Halsband: ein Band um den Hals mit goldener Marke. Der Kopf liegt davor und verdeckt den oberen Rand.
-  const collar = (d, x, y, w = 5.4) =>
-    `<g class="halsband">${line(d, '#6d1a20', w + 1.8)}${line(d, '#c0353c', w)}<circle cx="${x}" cy="${y}" r="3.9" fill="#7d5c22"/><circle cx="${x}" cy="${y}" r="3.1" fill="#e6bd72"/></g>`;
+  // Dreieckstuch: um den Hals gelegt, die Spitze hängt vorn. Der Kopf liegt davor und verdeckt den oberen Rand.
+  // a und b sind die Enden am Hals, c die Spitze, q der tiefste Punkt der umgeschlagenen Kante.
+  const scarf = (a, b, c, q) => {
+    const mix = (u, v, t) => [u[0] + (v[0] - u[0]) * t, u[1] + (v[1] - u[1]) * t],
+      p = v => v.map(f1).join(' '),
+      edge = `M${p(a)}Q${p(q)} ${p(b)}`,
+      dot = (u, v) => {
+        const m = mix(mix(a, b, u), c, v);
+        return `<circle cx="${f1(m[0])}" cy="${f1(m[1])}" r="1.15" fill="#f6e3cf"/>`;
+      };
+    return (
+      `<g class="halsband"><path d="${edge}L${p(mix(b, c, 0.86))}Q${p(c)} ${p(mix(a, c, 0.86))}Z" fill="#bf343b" stroke="#bf343b" stroke-width="2.4" stroke-linejoin="round"/>` +
+      `<path d="M${p(mix(a, b, 0.5))}L${p(b)}L${p(mix(b, c, 0.86))}Q${p(c)} ${p(c)}Z" fill="#8f2129" opacity=".35"/>` +
+      dot(0.3, 0.42) +
+      dot(0.7, 0.42) +
+      dot(0.5, 0.6) +
+      dot(0.5, 0.3) +
+      `${line(edge, '#8f2129', 5.6)}${line(edge, '#d2474c', 4)}</g>`
+    );
+  };
   function sit(v, m) {
     const o = BUILD[v],
       hy = (m === 'traurig' ? -59 : -64) - (v === 'F' ? 1 : 0);
@@ -5824,7 +5843,7 @@ const HUND = (() => {
       paw(9.5, -3.8) +
       line('M16 -34V-6', '#f8f0e3', 8.6) +
       paw(17.5, -3.8, 1.05) +
-      (m === 'heult' ? collar('M-9 -45Q5 -36 19 -47', 7, -36) : collar('M-9.5 -42Q6 -32 20 -40', 9, -32.5)) +
+      (m === 'heult' ? scarf([-9, -46], [19, -47], [7, -19], [5, -38]) : scarf([-9.5, -43], [20, -41], [7, -15], [6, -33])) +
       (m === 'heult' ? howlHead() : at(12, hy, m === 'traurig' ? 12 : 4, o.h, head(v, m)))
     );
   }
@@ -5887,7 +5906,7 @@ const HUND = (() => {
       paw(-12, -3.6, 1.15) +
       line('M16 -4H30', '#e6d9c5', 7.5) +
       paw(34, -3.8) +
-      collar('M-8 -26Q-2 -12 -5 -3', -3, -9) +
+      scarf([-8, -26], [-6, -4], [-27, -8], [-9, -14]) +
       at(17, v === 'F' ? -19 : -18, 10, o.h * 0.92, head(v, 'zu')) +
       z
     );
@@ -5929,7 +5948,7 @@ const HUND = (() => {
       ) +
       leg(-23, -20, '#efe4d4', 8.5) +
       leg(18, -20, '#fbf4e8', 8) +
-      collar('M10 -36Q20 -26 30 -27', 23, -23) +
+      scarf([9, -37], [31, -29], [15, -8], [19, -27]) +
       at(25, -50, -4, o.h * 0.92, head(v, ''))
     );
   }
@@ -6110,7 +6129,7 @@ function drawFest() {
   const s = special(dayNow());
   if (!f && s && !save.hund[s.preis]) {
     el.hidden = false;
-    el.textContent = 'Frohes neues Jahr, Annelie! In der Neujahrsaufgabe wartet ein rotes Halsband für Snoopy.';
+    el.textContent = 'Frohes neues Jahr, Annelie! In der Neujahrsaufgabe wartet ein rotes Halstuch für Snoopy.';
     return;
   }
   el.hidden = !f;
@@ -7503,7 +7522,7 @@ function hud(v = st) {
   let s =
     isDay(n) && !st.moves
       ? special(n)
-        ? special(n).name + (save.hund[special(n).preis] ? '' : '. Für den Sieg bekommt Snoopy ein rotes Halsband.')
+        ? special(n).name + (save.hund[special(n).preis] ? '' : '. Für den Sieg bekommt Snoopy ein rotes Halstuch.')
         : `Tagesaufgabe vom ${dayName(n)}`
       : TIPS[n] && st.moves < 4
         ? TIPS[n]
