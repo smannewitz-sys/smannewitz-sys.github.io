@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');
+/* Hell/Dunkel: gespeicherte Wahl, sonst Geräteeinstellung */
+try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KI im Alltag: Wo wir meiner Einschätzung nach stehen · Stephan Mannewitz</title>
+<meta name="description" content="Was sich über KI belegen lässt: wie schnell sie besser wird, wo sie im Alltag still mitläuft, warum bisher kaum Stellen wegfallen und wer künftig Steuern zahlt.">
+<link rel="canonical" href="https://smannewitz-sys.github.io/notiz-ki-stand.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Stephan Mannewitz">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://smannewitz-sys.github.io/notiz-ki-stand.html">
+<meta property="og:title" content="KI im Alltag: Wo wir meiner Einschätzung nach stehen · Stephan Mannewitz">
+<meta property="og:description" content="Was sich über KI belegen lässt: wie schnell sie besser wird, wo sie im Alltag still mitläuft, warum bisher kaum Stellen wegfallen und wer künftig Steuern zahlt.">
+<meta property="og:image" content="https://smannewitz-sys.github.io/og-ki-stand.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Notiz: KI im Alltag – Wo wir meiner Einschätzung nach stehen">
+<meta property="article:published_time" content="2027-01-01">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1d1f'/%3E%3Cpath d='M28.9 26.4 C27.9 24.3 25.8 23.2 22.9 23.2 C19.4 23.2 17 24.9 17 27.6 C17 30.4 19.4 31.4 23 32.2 C26.8 33 29.3 34.4 29.3 37.4 C29.3 40.3 26.8 42.1 23 42.1 C19.8 42.1 17.3 40.8 16.4 38.4' fill='none' stroke='%23f5f5f7' stroke-width='5.8'/%3E%3Cpath d='M28.6 45 V20.6 L40 41.2 L51.4 20.6 V45' fill='none' stroke='%230a84ff' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PublicSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Schrift: Public Sans (SIL Open Font License), selbst gehostet – keine Verbindung zu Google */
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSans-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSans-LightItalic.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSans-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSans-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSans-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSans-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+
+/* Notiz-Layout – Mannewitz Design System. Eine Lesespalte (720px), Tabellen und Kennzahlen dürfen breiter laufen. */
+:root {
+  --surface: #000000; --surface-muted: #1c1c1e; --ink: #f5f5f7; --ink-muted: #a1a1a6;
+  --hairline: #38383c; --accent: #0a84ff; --accent-ink: #ffffff;
+  --positive: #30d158; --critical: #ff453a;
+  --card: var(--surface-muted); --card-border: rgba(255,255,255,.09);
+  --card-sheen: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.015) 45%, rgba(255,255,255,0)); --glow: rgba(10,132,255,.16);
+  --shadow-tile: inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -8px rgba(0,0,0,.6);
+  --shadow-panel: inset 0 1px 0 rgba(255,255,255,.07), 0 20px 48px -16px rgba(0,0,0,.7); --panel-border: rgba(255,255,255,.09);
+  --hover-border: rgba(10,132,255,.55); --logo-stroke: #5a5a5e;
+  color-scheme: dark;
+}
+/* Helles Theme (warm getönt): folgt der Geräteeinstellung oder der Wahl über den Schalter (data-theme) */
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --surface: #f7f5f0; --surface-muted: #efece5; --card: #ffffff; --ink: #1d1d1f; --ink-muted: #66645f;
+  --hairline: #dedad1; --accent: #0066cc; --positive: #157a3f; --critical: #c9252d;
+  --card-border: rgba(0,0,0,.06); --card-sheen: linear-gradient(transparent, transparent); --glow: rgba(0,113,227,.10);
+  --shadow-tile: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px -12px rgba(0,0,0,.12); --shadow-panel: none; --panel-border: rgba(0,0,0,.05);
+  --hover-border: rgba(0,113,227,.45); --logo-stroke: #1d1d1f;
+  color-scheme: light;
+} }
+:root[data-theme="light"] {
+  --surface: #f7f5f0; --surface-muted: #efece5; --card: #ffffff; --ink: #1d1d1f; --ink-muted: #66645f;
+  --hairline: #dedad1; --accent: #0066cc; --positive: #157a3f; --critical: #c9252d;
+  --card-border: rgba(0,0,0,.06); --card-sheen: linear-gradient(transparent, transparent); --glow: rgba(0,113,227,.10);
+  --shadow-tile: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px -12px rgba(0,0,0,.12); --shadow-panel: none; --panel-border: rgba(0,0,0,.05);
+  --hover-border: rgba(0,113,227,.45); --logo-stroke: #1d1d1f;
+  color-scheme: light;
+}
+:root {
+  --sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
+  --radius-md: 12px; --radius-lg: 20px; --radius-pill: 980px;
+}
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 28px; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+img { max-width: 100%; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 720px) { .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--hairline); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 16px; letter-spacing: -0.01em; color: var(--ink); }
+.brand:hover { text-decoration: none; }
+.brand svg { width: 38px; height: 38px; flex: none; }
+.back { font-size: 14px; color: var(--ink-muted); }
+.back:hover { color: var(--ink); text-decoration: none; }
+
+article { max-width: 720px; margin: 0 auto; padding-block: 64px 32px; }
+.label { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.label .cat { color: var(--accent); }
+h1 { margin: 16px 0 0; font-size: clamp(34px, 6vw, 48px); line-height: 1.1; font-weight: 700; letter-spacing: -0.028em; text-wrap: balance; }
+.lede { margin: 20px 0 0; font-size: 21px; line-height: 32px; color: var(--ink-muted); }
+.meta { margin-top: 24px; padding-bottom: 32px; border-bottom: 1px solid var(--hairline); font-size: 14px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+h2 { margin: 56px 0 0; font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.018em; text-wrap: balance; }
+h3 { margin: 32px 0 0; font-size: 19px; line-height: 26px; font-weight: 600; }
+p { margin: 16px 0 0; }
+ul, ol { margin: 16px 0 0; padding-left: 22px; }
+li + li { margin-top: 8px; }
+strong { font-weight: 600; }
+
+.verdict { margin-top: 32px; padding: 24px; border-radius: var(--radius-lg); background: var(--surface-muted); }
+.verdict .label { display: block; margin-bottom: 8px; }
+.verdict p { margin: 0; font-size: 19px; line-height: 29px; }
+
+.figures { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); border-radius: var(--radius-md); overflow: hidden; }
+@media (min-width: 640px) { .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.figures div { background: var(--surface); padding: 16px; min-width: 0; }
+.figures b { display: block; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.figures span { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+
+.table-wrap { margin-top: 20px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 600; background: var(--surface-muted); padding: 10px 12px; white-space: nowrap; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+td.r, th.r { text-align: right; }
+tr.sum td { font-weight: 600; }
+tr.hl td { color: var(--accent); font-weight: 600; }
+.pos { color: var(--positive); } .neg { color: var(--critical); }
+
+.note { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--hairline); font-size: 14px; line-height: 21px; color: var(--ink-muted); }
+.note ul { padding-left: 18px; }
+.note .note-intro { margin: 0; }
+.note li + li { margin-top: 4px; }
+
+.next { max-width: 720px; margin: 0 auto 64px; display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 22px; line-height: 22px; border-radius: var(--radius-pill); font-size: 15px; font-weight: 500; border: 1px solid var(--hairline); color: var(--ink); }
+.btn:hover { background: var(--surface-muted); text-decoration: none; }
+
+footer { border-top: 1px solid var(--hairline); padding-block: 32px 48px; font-size: 13px; color: var(--ink-muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer a { color: var(--ink-muted); }
+.skip { position: absolute; left: 16px; top: -48px; z-index: 20; padding: 8px 14px; border-radius: 8px; background: #0071e3; color: #fff; font-size: 14px; font-weight: 600; } .skip:focus { top: 12px; text-decoration: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+html { scroll-padding-top: 76px; }
+.hdr-right { display: flex; align-items: center; gap: 16px; }
+.lang { border: 1px solid var(--hairline); border-radius: var(--radius-pill); padding: 0 10px; line-height: 24px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--ink-muted); }
+.lang:hover { color: var(--ink); text-decoration: none; }
+.brand, .back { white-space: nowrap; }
+@media (max-width: 420px) { .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+
+/* Kursiv-Akzent: zweiter Teil des Titels, normales Gewicht */
+h1 em { font-style: italic; font-weight: 400; letter-spacing: -0.015em; }
+
+/* Tiefe (Design System, Abschnitt Website): Kurzfazit als Fläche mit Schimmer, Kennzahlen als Kacheln */
+.verdict { border-radius: 24px; border: 1px solid var(--panel-border); background: radial-gradient(120% 140% at 0% 0%, var(--glow), transparent 55%), var(--surface-muted); box-shadow: var(--shadow-panel); }
+.figures { gap: 12px; background: none; border: 0; border-radius: 0; overflow: visible; }
+.figures div { border-radius: 16px; border: 1px solid var(--card-border); background: var(--card-sheen), var(--card); box-shadow: var(--shadow-tile); }
+.figures b { font-variant-numeric: proportional-nums lining-nums; }
+
+/* Bewegung: nur mit JavaScript und ohne "Bewegung reduzieren" */
+:root { --ease-out: cubic-bezier(.2, .7, .2, 1); }
+@keyframes fade-up { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js article > .label, .js article > h1, .js article > .lede, .js article > .meta { animation: fade-up .9s var(--ease-out) both; }
+  .js article > h1 { animation-delay: .08s; }
+  .js article > .lede { animation-delay: .16s; }
+  .js article > .meta { animation-delay: .24s; }
+  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); }
+  .js .reveal.visible { opacity: 1; transform: none; }
+  .js .reveal-stagger > * { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+  .js .reveal-stagger.visible > * { opacity: 1; transform: none; }
+  .js .reveal-stagger.visible > :nth-child(2) { transition-delay: 70ms; }
+  .js .reveal-stagger.visible > :nth-child(3) { transition-delay: 140ms; }
+  .js .reveal-stagger.visible > :nth-child(4) { transition-delay: 210ms; }
+  .js .reveal-stagger.visible > :nth-child(n+5) { transition-delay: 280ms; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .next .btn { transition: transform .35s var(--ease-out), border-color .35s var(--ease-out), background-color .2s ease; }
+  .next .btn:hover { transform: translateY(-2px); border-color: var(--hover-border); }
+}
+.theme-toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -10px -10px; padding: 0; border: 0; background: none; color: var(--ink-muted); cursor: pointer; border-radius: 980px; }
+.theme-toggle:hover { color: var(--ink); }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: block; } :root[data-theme="dark"] .theme-toggle .moon { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-toggle .sun { display: block; } :root:not([data-theme="light"]) .theme-toggle .moon { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true"><rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="#1d1d1f" style="stroke: var(--logo-stroke)" stroke-width="1.5"/><path d="M28.9 26.4 C27.9 24.3 25.8 23.2 22.9 23.2 C19.4 23.2 17 24.9 17 27.6 C17 30.4 19.4 31.4 23 32.2 C26.8 33 29.3 34.4 29.3 37.4 C29.3 40.3 26.8 42.1 23 42.1 C19.8 42.1 17.3 40.8 16.4 38.4" fill="none" stroke="#f5f5f7" stroke-width="5.8"/><path d="M28.6 45 V20.6 L40 41.2 L51.4 20.6 V45" fill="none" stroke="#0a84ff" stroke-opacity=".92" stroke-width="2.6" stroke-linejoin="round"/></svg><span class="brand-name">Stephan Mannewitz</span></a>
+    <span class="hdr-right"><a class="back" href="index.html#notizen">← Alle Notizen</a><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Helles oder dunkles Design umschalten"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button></span>
+  </div>
+</header>
+
+<main class="wrap" id="inhalt">
+<article>
+  <span class="label"><span class="cat">KI und Arbeit</span> · Erfahrung und Recherche</span>
+  <h1>KI im Alltag: <em>Wo wir meiner Einschätzung nach stehen</em></h1>
+  <p class="lede">KI nimmt mir Arbeit ab. Entlassungen sehe ich deswegen aber nicht. Ich leite die Supply Chain in einem mittelständischen Unternehmen, und dieser Widerspruch beschäftigt mich: Die Technik rast, der Betrieb verändert sich langsam.</p>
+  <div class="meta">1. Januar 2027 · 10 Min. Lesezeit</div>
+
+  <p>Also habe ich nachgesehen, was sich belegen lässt.</p>
+
+  <div class="verdict">
+    <span class="label">Das Ergebnis in einem Satz</span>
+    <p>Das Tempo ist echt, KI steckt längst in Dingen, die niemand so nennt, und die Folgen für die Arbeit kommen bisher anders als befürchtet.</p>
+  </div>
+
+
+  <h2>Das Tempo ist messbar</h2>
+  <p>Die Organisation METR misst, wie lange ein Mensch für Aufgaben braucht, die ein KI-Modell in der Hälfte der Fälle allein löst. Meist geht es dabei ums Programmieren. Diese Spanne verdoppelt sich etwa <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">alle 3,61 Monate<span class="sr-only"> (öffnet in neuem Fenster)</span></a>. Die Unsicherheit ist groß: Es können auch zwei oder fünf Monate sein.</p>
+  <p>Dahinter steckt viel Rechenleistung. Für das Training großer Sprachmodelle <a href="https://epoch.ai/trends" target="_blank" rel="noopener">verfünffacht sie sich<span class="sr-only"> (öffnet in neuem Fenster)</span></a> seit 2020 jedes Jahr.</p>
+  <p>Grenzen gibt es trotzdem. Wo es kein klares Richtig oder Falsch gibt, urteilen die Modelle laut METR noch schlechter als Fachleute.</p>
+
+  <h2>Wo KI steckt, ohne dass man es merkt</h2>
+  <p>In Deutschland nutzt jeder Dritte ab 16 Jahren KI mindestens einmal pro Woche, <a href="https://www.bitkom.org/Presse/Presseinformation/Ein-Drittel-nutzt-KI-mindestens-einmal-pro-Woche" target="_blank" rel="noopener">15 % sogar täglich<span class="sr-only"> (öffnet in neuem Fenster)</span></a>. Dabei denkt man meist an Chatbots. Spannender finde ich die Stellen, an denen KI still mitläuft:</p>
+  <ul>
+    <li><strong>An der Kasse:</strong> Bei Kartenzahlungen kann eine KI in Millisekunden prüfen, ob Betrug dahintersteckt. Visa vergibt dafür <a href="https://corporate.visa.com/en/solutions/visa-protect/insights/ai-fraud-detection.html" target="_blank" rel="noopener">Risikowerte von 0 bis 99<span class="sr-only"> (öffnet in neuem Fenster)</span></a>.</li>
+    <li><strong>Im Wetterbericht:</strong> Das europäische Wetterzentrum rechnet seit 2025 auch mit KI. Sie ist bei manchen Werten <a href="https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ensemble-ai-forecasts-become-operational" target="_blank" rel="noopener">bis zu 20 % besser<span class="sr-only"> (öffnet in neuem Fenster)</span></a> als das klassische Modell und braucht rund 1.000-mal weniger Energie. Eine <a href="https://arxiv.org/pdf/2606.02508" target="_blank" rel="noopener">andere Auswertung<span class="sr-only"> (öffnet in neuem Fenster)</span></a> sieht beim Wind an Messstationen aber das klassische Modell vorn, vor allem ohne statistische Nachbearbeitung.</li>
+    <li><strong>Im Gemüseregal:</strong> Ein Edeka-Händler in Bad Fallingbostel bestellt Obst und Gemüse mit KI in 25 Minuten statt gut einer Stunde. Er schreibt nach eigenen Angaben <a href="https://lebensmittelpraxis.de/industrie-aktuell/sortiment/48550-obst-und-gemuese-zeitfresser-disposition-wie-ki-den-bestellprozess-verkuerzt-und-abschriften-um-30-prozent-senkt.html" target="_blank" rel="noopener">30 % weniger Ware ab<span class="sr-only"> (öffnet in neuem Fenster)</span></a>.</li>
+    <li><strong>An der Biotonne:</strong> In Reutlingen sucht eine KI mit Kameras am Müllwagen nach Plastik. Findet sie welches, bleibt die Tonne <a href="https://www.staatsanzeiger.de/nachrichten/kreis-und-kommune/ki-muellwagen-in-reutlingen-wer-falsch-trennt-zahlt-drauf/" target="_blank" rel="noopener">ungeleert stehen<span class="sr-only"> (öffnet in neuem Fenster)</span></a>.</li>
+    <li><strong>Im Schwimmbad:</strong> Hamburg stattet bis Ende 2027 alle 20 öffentlichen Hallenbäder mit Kameras aus, deren KI <a href="https://www.aerzteblatt.de/news/kunstliche-intelligenz-soll-rettungsschwimmer-in-hamburg-unterstutzen-998cb50e-462e-48ef-8e34-6aa4a0132392" target="_blank" rel="noopener">drohendes Ertrinken erkennt<span class="sr-only"> (öffnet in neuem Fenster)</span></a>.</li>
+    <li><strong>In der Krebsvorsorge:</strong> In einer deutschen Studie mit über 460.000 Frauen fanden Ärzte mit KI <a href="https://www.monitor-versorgungsforschung.de/news/ki-verbessert-brustkrebserkennung/" target="_blank" rel="noopener">6,7 statt 5,7 Brustkrebsfälle<span class="sr-only"> (öffnet in neuem Fenster)</span></a> je 1.000 Untersuchte. Ob sie die KI nutzten, <a href="https://research.uni-luebeck.de/de/projects/praim-prospective-multicenter-observational-study-of-an-integrate/" target="_blank" rel="noopener">entschieden die Ärzte selbst<span class="sr-only"> (öffnet in neuem Fenster)</span></a>.</li>
+  </ul>
+
+  <h2>Wie ich es im Betrieb erlebe</h2>
+  <p>Am deutlichsten merke ich es bei der Einführung von Business Central, unserer neuen Unternehmenssoftware (ERP). Früher hing bei so einem Projekt viel an den Beratern. Ich musste warten, bis ein Termin frei war oder eine E-Mail beantwortet wurde. Dann kam ein Vorschlag, und ich musste gezielt nachhaken, um ihn zu verstehen.</p>
+  <p>Heute stelle ich die Frage sofort und im Zusammenhang. Bei Stücklisten zum Beispiel gibt es drei Methoden, den Materialverbrauch zu buchen: vorwärts, rückwärts oder manuell. Ich beschreibe die Fragestellung und diskutiere mögliche Lösungen durch. Fehler sind dabei, trotzdem bin ich deutlich schneller. Im Scherz sage ich manchmal, dass die Beratungsfirmen ein großes Problem bekommen.</p>
+  <p>Es fühlt sich an, als säße ein Beraterteam neben mir, und zwar für fast alle Themen: von Vertragsfragen bis zur Bestandsplanung. Auswertungen sind besser geworden und Entscheidungen fallen schneller.</p>
+  <p>Dabei verändert sich auch meine Rolle. Manager bin ich ohnehin, aber inzwischen fühle ich mich auch wie ein Manager von KI-Mitarbeitern. Der Unterschied: Bei vielen Aufgaben muss ich nicht erst überlegen, wer gerade Zeit hat, denn die KI kann einen Großteil davon abdecken. Dadurch werden die Wege und Zeiten kürzer. Die Ergebnisse prüfe ich trotzdem, und die Verantwortung bleibt bei mir.</p>
+  <p>Die Grenze ist die Datenqualität. Shit in, shit out. Noch steckt viel Handarbeit darin, Daten sauber aufzubereiten. Das dürfte leichter werden, wenn die KI direkt an die Systeme angebunden ist, etwa über MCP. Das ist ein Standard, mit dem KI auf andere Programme zugreifen kann.</p>
+
+  <h2>Warum kaum Stellen wegfallen</h2>
+  <p>Mein Eindruck aus der Praxis passt zur Studienlage. Fast 9.000 Führungskräfte aus sieben Ländern berichten, KI habe die Beschäftigung in ihren Firmen in drei Jahren <a href="https://www.nber.org/papers/w34836" target="_blank" rel="noopener">unterm Strich praktisch nicht verändert<span class="sr-only"> (öffnet in neuem Fenster)</span></a>. In Deutschland ist die Beschäftigung in stark KI-betroffenen Berufen seit 2022 sogar <a href="https://idw-online.de/en/news879027" target="_blank" rel="noopener">besser gelaufen als in den übrigen<span class="sr-only"> (öffnet in neuem Fenster)</span></a>, so das Institut für Arbeitsmarkt- und Berufsforschung (IAB).</p>
+  <p>Dafür finde ich vier Gründe:</p>
+  <ul>
+    <li><strong>Die Zeit wird neu gefüllt.</strong> In einer dänischen Studie mit 25.000 Beschäftigten stecken 85 % der Nutzer die gesparte Zeit <a href="https://brookings.edu/articles/still-waters-rapid-currents-early-labor-market-transformation-under-generative-ai" target="_blank" rel="noopener">in andere Aufgaben<span class="sr-only"> (öffnet in neuem Fenster)</span></a>.</li>
+    <li><strong>Nachbessern kostet.</strong> Laut einer Umfrage des Softwareanbieters Workday gehen rund 37 % der Ersparnis <a href="https://www.axios.com/2026/01/14/ai-jobs-productivity-workslop" target="_blank" rel="noopener">für Korrekturen<span class="sr-only"> (öffnet in neuem Fenster)</span></a> wieder verloren.</li>
+    <li><strong>Umbau drückt zuerst die Leistung.</strong> In der US-Industrie folgte schon vor ChatGPT auf den KI-Einsatz <a href="https://www.census.gov/library/working-papers/2025/adrm/CES-WP-25-27.html" target="_blank" rel="noopener">erst ein Rückgang, dann Wachstum<span class="sr-only"> (öffnet in neuem Fenster)</span></a>. Ältere Betriebe traf es stärker.</li>
+    <li><strong>Viele stehen am Anfang.</strong> 57 % der deutschen Unternehmen ab 20 Beschäftigten nutzen KI. Von den Nutzern sagen 59 %, sie schöpften das Potenzial <a href="https://www.bitkom.org/Presse/Presseinformation/Erstmals-nutzt-die-Mehrheit-der-Unternehmen-KI" target="_blank" rel="noopener">überhaupt nicht aus<span class="sr-only"> (öffnet in neuem Fenster)</span></a>.</li>
+  </ul>
+  <p>Dazu kommt: Die gesparten Stunden verteilen sich auf viele Schreibtische. Selbst wenn sie zusammen eine Stelle ergeben, lässt sich die nicht einfach streichen. Ich rechne eher damit, dass frei werdende Stellen hier und da nicht nachbesetzt werden.</p>
+  <h3>Was dagegen spricht</h3>
+  <p>Der Effekt könnte sich bei den Jüngsten verstecken. In den USA liegt die Beschäftigung der 22- bis 25-Jährigen in KI-nahen Berufen <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/" target="_blank" rel="noopener">19 % unter dem Vergleichswert<span class="sr-only"> (öffnet in neuem Fenster)</span></a>. Das liegt eher an weniger Einstellungen als an Entlassungen. Die Autoren betonen, dass sie damit keine Ursache beweisen.</p>
+  <p>Der frühere Siemens-Chef Klaus Kleinfeld hält den Trend schon für klar: KI verringere das Stellenangebot. In einem <a href="https://www.zeit.de/wirtschaft/2026-12/uenstliche-intelligenz-zeitalter-digitalisierung-unternehmen-entwicklung" target="_blank" rel="noopener">Gastbeitrag für die ZEIT<span class="sr-only"> (öffnet in neuem Fenster)</span></a> vom 31. Dezember 2026 verweist er auf New York: Dort gibt es für Berufseinsteiger in Design, Medien und Text <a href="https://pfnyc.org/news/new-yorks-ai-revolution-is-already-transforming-commercial-real-estate-and-entry-level-career-pathways-new-report-from-partnership-for-new-york-city-finds" target="_blank" rel="noopener">40,6 % weniger Stellenanzeigen<span class="sr-only"> (öffnet in neuem Fenster)</span></a> als 2022. Auch beim KI-Unternehmen Anthropic ist der Anteil der Einsteiger an den technischen Neueinstellungen <a href="https://santageai.com/news/2026/10/18/anthropic-junior-hiring-27-to-9-percent" target="_blank" rel="noopener">von 27 auf 9 % gefallen<span class="sr-only"> (öffnet in neuem Fenster)</span></a>. Beides deutet in dieselbe Richtung, beweist aber noch nichts: Anzeigen sind keine Einstellungen, und ein KI-Labor ist kein typischer Betrieb.</p>
+  <p>In Deutschland findet das IAB bei den 20- bis 29-Jährigen bisher nur einen schwachen Zusammenhang, der statistisch nicht gesichert ist. Er wird aber mit der Zeit stärker. Auffälliger sind die Industrie und nichtakademische Berufe. Dass weniger Junge beschäftigt sind, erklärt das Institut vor allem mit der schwachen Konjunktur.</p>
+  <p>Und KI kann sich lohnen: Mittelständler, die sie einsetzen, sind je Vollzeitkraft <a href="https://www.kfw.de/PDF/Download-Center/Konzernthemen/Research/PDF-Dokumente-Fokus-Volkswirtschaft/Fokus-2026/Fokus-Nr.-558-September-2026-KI-Wirkung.pdf" target="_blank" rel="noopener">rund 3,4 % produktiver<span class="sr-only"> (öffnet in neuem Fenster)</span></a> als vergleichbare Firmen ohne KI. Ob das an der KI liegt oder erfolgreiche Firmen sie eher einführen, lässt die KfW offen.</p>
+  <h3>Arbeit ist mehr als Lohn</h3>
+  <p>Kleinfeld stellt eine Frage, die in den Statistiken fehlt: Was passiert mit uns, wenn Arbeit wegfällt? Ein Grundeinkommen könne entlasten, schreibt er, aber keinen Sinn stiften. Er würde das Geld lieber in Arbeit stecken, die heute liegen bleibt, etwa in Pflege, Bildung und Kinderbetreuung.</p>
+
+  <h2>Kopieren, kombinieren, erfinden</h2>
+  <p>Oft heißt es, KI kopiere ja nur. Menschen tun das auch, oft ohne es zu merken. In Versuchen von 1989 gaben Teilnehmer in <a href="https://www.apa.org/monitor/feb02/glitch" target="_blank" rel="noopener">3 bis 9 % der Fälle<span class="sr-only"> (öffnet in neuem Fenster)</span></a> fremde Ideen versehentlich als eigene aus.</p>
+  <p>In einem Worttest mit rund 100.000 Menschen schnitten Sprachmodelle <a href="https://www.utoronto.ca/news/ai-more-creative-most-not-all-humans-study" target="_blank" rel="noopener">besser ab als der Durchschnitt<span class="sr-only"> (öffnet in neuem Fenster)</span></a>. Sehr kreative Menschen lagen deutlich vor ihnen. Der Test misst allerdings nur, wie weit Wörter inhaltlich auseinanderliegen.</p>
+  <p>Weiter geht ein Beispiel aus der Mathematik. Im Mai 2026 widerlegte ein Modell von OpenAI eine Vermutung aus dem Jahr 1946, mit Werkzeugen aus einem <a href="https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/" target="_blank" rel="noopener">weit entfernten Fachgebiet<span class="sr-only"> (öffnet in neuem Fenster)</span></a>. Neun Mathematiker prüften den Beweis und schrieben ihn kürzer und verständlicher auf.</p>
+  <p>Es ging um ein Punkterätsel: Wie muss man Punkte auf ein Blatt setzen, damit möglichst viele Paare genau gleich weit auseinanderliegen? Fast alle hielten ein gleichmäßiges Gitter, wie auf Karopapier, für nahezu unschlagbar. Die KI zeigte, dass es besser geht.</p>
+  <p>Warum war da vorher niemand draufgekommen? Die meisten glaubten, die Vermutung stimme, und wollten sie <a href="https://arxiv.org/pdf/2605.20695" target="_blank" rel="noopener">beweisen, nicht widerlegen<span class="sr-only"> (öffnet in neuem Fenster)</span></a>. Außerdem lag das passende Werkzeug in einem anderen Fachgebiet. Jacob Tsimerman, einer der neun Prüfer, hatte einen ähnlichen Weg selbst probiert und war gescheitert. Solche Versuche kosten viel Zeit und führen oft ins Leere.</p>
+  <p>Die KI blieb an diesem Weg dran. Das hat die Fachleute beeindruckt. Der Mathematiker Timothy Gowers hätte die Arbeit ohne Zögern für eine der angesehensten Fachzeitschriften empfohlen, wenn sie von einem Menschen gekommen wäre.</p>
+  <p>80 Jahre war die Frage offen. Nach dem Beweis der KI dauerte es nur wenige Tage, bis Menschen das Ergebnis <a href="https://teorth.github.io/optimizationproblems/constants/84a.html" target="_blank" rel="noopener">genauer gefasst und weiter verbessert<span class="sr-only"> (öffnet in neuem Fenster)</span></a> hatten, teils wieder mit KI. Wie lange sie allein gebraucht hätten, weiß niemand.</p>
+  <p>Von selbst klüger wird ein Chatbot im Alltag dadurch nicht. Besser wird er, wenn der Hersteller eine neue Version veröffentlicht.</p>
+
+  <h2>Wer zahlt, wenn Maschinen arbeiten?</h2>
+  <p>Der Staat lebt von Arbeit. Die Lohnsteuer brachte 2025 rund 262,7 Mrd. €, die Körperschaftsteuer <a href="https://www.experten.de/id/4950350/steuerrekord-2025-arbeit-und-konsum-tragen-das-wachstum/index.pdf" target="_blank" rel="noopener">39,2 Mrd. €<span class="sr-only"> (öffnet in neuem Fenster)</span></a>. Sinkt der Anteil der Löhne am Volkseinkommen um fünf Prozentpunkte, fehlen nach <a href="notiz-sozialstaat.html">meiner Überschlagsrechnung</a> rund 35 Mrd. € im Jahr. Das ist eine Schätzung.</p>
+  <p>Kleinfeld beschreibt dasselbe Problem und erinnert daran, dass es so einen Umbau schon einmal gab. Als der Wohlstand vom Boden in die Fabriken wanderte, führten Staaten die moderne Einkommensteuer ein, Preußen zum Beispiel 1891. Jetzt seien Daten die neue Machtbasis. Weil KI mit dem gesammelten Wissen der Menschheit trainiert werde, dürften die Erträge nicht allein den Konzernen zufallen.</p>
+  <p>Eine Robotersteuer halte ich für den falschen Weg. Bei Software lässt sich kaum festlegen, was ein Roboter ist. Südkorea kürzte großen Firmen 2018 die Steuervorteile für Automatisierung. Danach wurden <a href="https://itif.org/publications/2026/02/09/industries-impacted-by-quasi-robot-tax-south-korea-reduced-industrial-robot-installations/" target="_blank" rel="noopener">weniger Roboter installiert<span class="sr-only"> (öffnet in neuem Fenster)</span></a> als in vergleichbaren Branchen Japans. Ein Effekt auf die Beschäftigung insgesamt war nicht nachweisbar.</p>
+  <p>Kleinfeld verweist auf eine neuere Idee, die Token-Steuer. Token sind die kleinen Texteinheiten, die ein KI-Modell verarbeitet und nach denen Anbieter abrechnen. Was gezählt wird, ist hier klarer als beim Begriff „Roboter“. Im US-Kongress wurde dazu im August 2026 <a href="https://fortune.com/2026/09/01/bill-tax-ai-tokens-fund-jobs-technology-unemployment/" target="_blank" rel="noopener">ein Gesetzentwurf<span class="sr-only"> (öffnet in neuem Fenster)</span></a> eingebracht. Fachleute des Internationalen Währungsfonds rieten schon 2024 <a href="https://www.imf.org/en/Blogs/Articles/2024/06/17/fiscal-policy-can-help-broaden-the-gains-of-ai-to-humanity" target="_blank" rel="noopener">von einer Sondersteuer auf KI ab<span class="sr-only"> (öffnet in neuem Fenster)</span></a>, weil sie Investitionen bremsen könne. Sie empfahlen, Kapitaleinkommen stärker zu besteuern.</p>
+  <p>Ich bin eher dafür, die Unternehmen stärker zu besteuern, die mit KI Geld verdienen, und nicht vor allem die Menschen, die arbeiten. Spannend wird, wie sich KI auf die Gewinne auswirkt. Wie so eine Steuer genau aussehen sollte, muss man sich noch gründlich anschauen. Kleinfeld drängt zur Eile und gibt uns 15 Jahre. Ich sehe wegen KI heute noch keine akute Lücke, denn bisher fallen kaum Stellen weg. Die Regeln sollten aber stehen, bevor sich das ändert.</p>
+
+  <h2>Ende 2027</h2>
+  <p>Die Prognosen liegen weit auseinander. Die sechs Forscher des AI Futures Project erwarten im Mittel zwischen Mai und November 2027 eine KI, die <a href="https://www.forbes.com/sites/anishasircar/2026/11/12/ai-futures-project-pulls-its-intelligence-explosion-forecast-into-2027/" target="_blank" rel="noopener">Programmieren vollständig automatisiert<span class="sr-only"> (öffnet in neuem Fenster)</span></a> und beim Forschen mit den Besten mithält. Ihre Termine haben sie schon mehrfach in beide Richtungen verschoben.</p>
+  <p>An der Universität Stanford klingt es nüchterner. Der Informatiker James Landay erwartet für 2027 <a href="https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts" target="_blank" rel="noopener">mehr Roboter für einfache Aufgaben<span class="sr-only"> (öffnet in neuem Fenster)</span></a>, etwa in Fabriken, aber auch Vorführungen, die mehr Selbstständigkeit vortäuschen, als da ist. Bis Roboter wirklich so selbstständig sind, dauert es seiner Ansicht nach noch ein paar Jahre.</p>
+  <p>Meine eigene Annahme: Ende 2027 erledigt KI deutlich längere Aufgaben am Stück, vor allem am Computer und dort, wo sich das Ergebnis prüfen lässt. Ziele setzen und Verantwortung tragen bleibt bei uns. Im Mittelstand kommt das später an, weil Abläufe sich langsamer ändern als Software.</p>
+  <p>Wer wissen will, ob KI im eigenen Betrieb etwas bringt, sollte deshalb ganze Abläufe messen, zum Beispiel die Durchlaufzeit einer Bestellung. Gesparte Minuten sagen wenig.</p>
+  <p>Kleinfeld vermisst vor allem den Willen zum Mitgestalten. Nur 8 % der Deutschen glauben, dass es der nächsten Generation <a href="https://www.edelman.com/de/de/trust/2026/trust-barometer" target="_blank" rel="noopener">besser gehen wird<span class="sr-only"> (öffnet in neuem Fenster)</span></a>. Im Betrieb lässt sich damit im Kleinen anfangen: einen Ablauf auswählen, KI ausprobieren, nachmessen.</p>
+
+  <div class="note">
+    <p class="note-intro"><strong>Zur Recherche:</strong> Mit KI-Unterstützung recherchiert und geschrieben, Zahlen mit Quellen belegt oder als Schätzung markiert. Die Quellen sind direkt im Text verlinkt, Stand 1. Januar 2027. Der Gastbeitrag von Klaus Kleinfeld heißt <a href="https://www.zeit.de/wirtschaft/2026-12/uenstliche-intelligenz-zeitalter-digitalisierung-unternehmen-entwicklung" target="_blank" rel="noopener">„Wem gehört das Zeitalter der künstlichen Intelligenz?“<span class="sr-only"> (öffnet in neuem Fenster)</span></a> und erschien am 31. Dezember 2026 in der ZEIT. Die Angaben von Visa, dem Wetterzentrum, Workday und dem Edeka-Händler stammen von den Anbietern und Anwendern selbst.</p>
+  </div>
+</article>
+<nav class="next" aria-label="Weitere Notizen">
+  <a class="btn" href="notiz-ki-arbeitsalltag.html">Ältere Notiz: KI im Arbeitsalltag →</a>
+  <a class="btn" href="index.html#notizen">Alle Notizen</a>
+</nav>
+</main>
+
+<footer><div class="wrap"><span>© 2027 Stephan Mannewitz</span><span><a href="index.html">Startseite</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="https://www.linkedin.com/in/stephan-mannewitz/" target="_blank" rel="noopener">LinkedIn ↗<span class="sr-only"> (öffnet in neuem Fenster)</span></a></span></div></footer>
+<script>
+(function () {
+  var meta = document.querySelector('article .meta'); if (!meta) return;
+  var els = [];
+  for (var el = meta.nextElementSibling; el; el = el.nextElementSibling) {
+    el.classList.add(el.classList.contains('figures') ? 'reveal-stagger' : 'reveal'); els.push(el);
+  }
+  var nav = document.querySelector('nav.next'); if (nav) { nav.classList.add('reveal-stagger'); els.push(nav); }
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('visible'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme-toggle');
+  var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  function current() { return root.getAttribute('data-theme') || (mq && !mq.matches ? 'light' : 'dark'); }
+  function label() { btn.setAttribute('aria-label', current() === 'dark' ? 'Zum hellen Design wechseln' : 'Zum dunklen Design wechseln'); }
+  btn.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', next === 'dark' ? '#000000' : '#f7f5f0'); });
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener('change', label);
+  label();
+})();
+</script>
+<script data-goatcounter="https://smannewitz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
