@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');
+/* Hell/Dunkel: gespeicherte Wahl, sonst Geräteeinstellung */
+try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI in everyday life: where I think we stand · Stephan Mannewitz</title>
+<meta name="description" content="What the evidence says about AI: how fast it is improving, where it runs quietly in everyday life, why hardly any jobs are disappearing so far and who will pay taxes in future.">
+<link rel="canonical" href="https://smannewitz-sys.github.io/en/notiz-ki-stand.html">
+<link rel="alternate" hreflang="de" href="https://smannewitz-sys.github.io/notiz-ki-stand.html">
+<link rel="alternate" hreflang="en" href="https://smannewitz-sys.github.io/en/notiz-ki-stand.html">
+<link rel="alternate" hreflang="x-default" href="https://smannewitz-sys.github.io/notiz-ki-stand.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Stephan Mannewitz">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://smannewitz-sys.github.io/en/notiz-ki-stand.html">
+<meta property="og:title" content="AI in everyday life: where I think we stand · Stephan Mannewitz">
+<meta property="og:description" content="What the evidence says about AI: how fast it is improving, where it runs quietly in everyday life, why hardly any jobs are disappearing so far and who will pay taxes in future.">
+<meta property="og:image" content="https://smannewitz-sys.github.io/og-ki-stand-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Note: AI in everyday life – where I think we stand">
+<meta property="article:published_time" content="2027-01-01">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1d1f'/%3E%3Cpath d='M28.9 26.4 C27.9 24.3 25.8 23.2 22.9 23.2 C19.4 23.2 17 24.9 17 27.6 C17 30.4 19.4 31.4 23 32.2 C26.8 33 29.3 34.4 29.3 37.4 C29.3 40.3 26.8 42.1 23 42.1 C19.8 42.1 17.3 40.8 16.4 38.4' fill='none' stroke='%23f5f5f7' stroke-width='5.8'/%3E%3Cpath d='M28.6 45 V20.6 L40 41.2 L51.4 20.6 V45' fill='none' stroke='%230a84ff' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/PublicSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Schrift: Public Sans (SIL Open Font License), selbst gehostet – keine Verbindung zu Google */
+@font-face { font-family: "Public Sans"; src: url("../fonts/PublicSans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("../fonts/PublicSans-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("../fonts/PublicSans-LightItalic.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("../fonts/PublicSans-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("../fonts/PublicSans-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("../fonts/PublicSans-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("../fonts/PublicSans-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+
+/* Notiz-Layout – Mannewitz Design System. Eine Lesespalte (720px), Tabellen und Kennzahlen dürfen breiter laufen. */
+:root {
+  --surface: #000000; --surface-muted: #1c1c1e; --ink: #f5f5f7; --ink-muted: #a1a1a6;
+  --hairline: #38383c; --accent: #0a84ff; --accent-ink: #ffffff;
+  --positive: #30d158; --critical: #ff453a;
+  --card: var(--surface-muted); --card-border: rgba(255,255,255,.09);
+  --card-sheen: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.015) 45%, rgba(255,255,255,0)); --glow: rgba(10,132,255,.16);
+  --shadow-tile: inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -8px rgba(0,0,0,.6);
+  --shadow-panel: inset 0 1px 0 rgba(255,255,255,.07), 0 20px 48px -16px rgba(0,0,0,.7); --panel-border: rgba(255,255,255,.09);
+  --hover-border: rgba(10,132,255,.55); --logo-stroke: #5a5a5e;
+  color-scheme: dark;
+}
+/* Helles Theme (warm getönt): folgt der Geräteeinstellung oder der Wahl über den Schalter (data-theme) */
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --surface: #f7f5f0; --surface-muted: #efece5; --card: #ffffff; --ink: #1d1d1f; --ink-muted: #66645f;
+  --hairline: #dedad1; --accent: #0066cc; --positive: #157a3f; --critical: #c9252d;
+  --card-border: rgba(0,0,0,.06); --card-sheen: linear-gradient(transparent, transparent); --glow: rgba(0,113,227,.10);
+  --shadow-tile: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px -12px rgba(0,0,0,.12); --shadow-panel: none; --panel-border: rgba(0,0,0,.05);
+  --hover-border: rgba(0,113,227,.45); --logo-stroke: #1d1d1f;
+  color-scheme: light;
+} }
+:root[data-theme="light"] {
+  --surface: #f7f5f0; --surface-muted: #efece5; --card: #ffffff; --ink: #1d1d1f; --ink-muted: #66645f;
+  --hairline: #dedad1; --accent: #0066cc; --positive: #157a3f; --critical: #c9252d;
+  --card-border: rgba(0,0,0,.06); --card-sheen: linear-gradient(transparent, transparent); --glow: rgba(0,113,227,.10);
+  --shadow-tile: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px -12px rgba(0,0,0,.12); --shadow-panel: none; --panel-border: rgba(0,0,0,.05);
+  --hover-border: rgba(0,113,227,.45); --logo-stroke: #1d1d1f;
+  color-scheme: light;
+}
+:root {
+  --sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
+  --radius-md: 12px; --radius-lg: 20px; --radius-pill: 980px;
+}
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 28px; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+img { max-width: 100%; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 720px) { .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--hairline); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 16px; letter-spacing: -0.01em; color: var(--ink); }
+.brand:hover { text-decoration: none; }
+.brand svg { width: 38px; height: 38px; flex: none; }
+.back { font-size: 14px; color: var(--ink-muted); }
+.back:hover { color: var(--ink); text-decoration: none; }
+
+article { max-width: 720px; margin: 0 auto; padding-block: 64px 32px; }
+.label { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.label .cat { color: var(--accent); }
+h1 { margin: 16px 0 0; font-size: clamp(34px, 6vw, 48px); line-height: 1.1; font-weight: 700; letter-spacing: -0.028em; text-wrap: balance; }
+.lede { margin: 20px 0 0; font-size: 21px; line-height: 32px; color: var(--ink-muted); }
+.meta { margin-top: 24px; padding-bottom: 32px; border-bottom: 1px solid var(--hairline); font-size: 14px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+h2 { margin: 56px 0 0; font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.018em; text-wrap: balance; }
+h3 { margin: 32px 0 0; font-size: 19px; line-height: 26px; font-weight: 600; }
+p { margin: 16px 0 0; }
+ul, ol { margin: 16px 0 0; padding-left: 22px; }
+li + li { margin-top: 8px; }
+strong { font-weight: 600; }
+
+.verdict { margin-top: 32px; padding: 24px; border-radius: var(--radius-lg); background: var(--surface-muted); }
+.verdict .label { display: block; margin-bottom: 8px; }
+.verdict p { margin: 0; font-size: 19px; line-height: 29px; }
+
+.figures { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); border-radius: var(--radius-md); overflow: hidden; }
+@media (min-width: 640px) { .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.figures div { background: var(--surface); padding: 16px; min-width: 0; }
+.figures b { display: block; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.figures span { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+
+.table-wrap { margin-top: 20px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 600; background: var(--surface-muted); padding: 10px 12px; white-space: nowrap; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+td.r, th.r { text-align: right; }
+tr.sum td { font-weight: 600; }
+tr.hl td { color: var(--accent); font-weight: 600; }
+.pos { color: var(--positive); } .neg { color: var(--critical); }
+
+.note { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--hairline); font-size: 14px; line-height: 21px; color: var(--ink-muted); }
+.note ul { padding-left: 18px; }
+.note .note-intro { margin: 0; }
+.note li + li { margin-top: 4px; }
+
+.next { max-width: 720px; margin: 0 auto 64px; display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 22px; line-height: 22px; border-radius: var(--radius-pill); font-size: 15px; font-weight: 500; border: 1px solid var(--hairline); color: var(--ink); }
+.btn:hover { background: var(--surface-muted); text-decoration: none; }
+
+footer { border-top: 1px solid var(--hairline); padding-block: 32px 48px; font-size: 13px; color: var(--ink-muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer a { color: var(--ink-muted); }
+.skip { position: absolute; left: 16px; top: -48px; z-index: 20; padding: 8px 14px; border-radius: 8px; background: #0071e3; color: #fff; font-size: 14px; font-weight: 600; } .skip:focus { top: 12px; text-decoration: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+html { scroll-padding-top: 76px; }
+.hdr-right { display: flex; align-items: center; gap: 16px; }
+.lang { border: 1px solid var(--hairline); border-radius: var(--radius-pill); padding: 0 10px; line-height: 24px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--ink-muted); }
+.lang:hover { color: var(--ink); text-decoration: none; }
+.brand, .back { white-space: nowrap; }
+@media (max-width: 420px) { .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+
+/* Kursiv-Akzent: zweiter Teil des Titels, normales Gewicht */
+h1 em { font-style: italic; font-weight: 400; letter-spacing: -0.015em; }
+
+/* Tiefe (Design System, Abschnitt Website): Kurzfazit als Fläche mit Schimmer, Kennzahlen als Kacheln */
+.verdict { border-radius: 24px; border: 1px solid var(--panel-border); background: radial-gradient(120% 140% at 0% 0%, var(--glow), transparent 55%), var(--surface-muted); box-shadow: var(--shadow-panel); }
+.figures { gap: 12px; background: none; border: 0; border-radius: 0; overflow: visible; }
+.figures div { border-radius: 16px; border: 1px solid var(--card-border); background: var(--card-sheen), var(--card); box-shadow: var(--shadow-tile); }
+.figures b { font-variant-numeric: proportional-nums lining-nums; }
+
+/* Bewegung: nur mit JavaScript und ohne "Bewegung reduzieren" */
+:root { --ease-out: cubic-bezier(.2, .7, .2, 1); }
+@keyframes fade-up { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js article > .label, .js article > h1, .js article > .lede, .js article > .meta { animation: fade-up .9s var(--ease-out) both; }
+  .js article > h1 { animation-delay: .08s; }
+  .js article > .lede { animation-delay: .16s; }
+  .js article > .meta { animation-delay: .24s; }
+  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); }
+  .js .reveal.visible { opacity: 1; transform: none; }
+  .js .reveal-stagger > * { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+  .js .reveal-stagger.visible > * { opacity: 1; transform: none; }
+  .js .reveal-stagger.visible > :nth-child(2) { transition-delay: 70ms; }
+  .js .reveal-stagger.visible > :nth-child(3) { transition-delay: 140ms; }
+  .js .reveal-stagger.visible > :nth-child(4) { transition-delay: 210ms; }
+  .js .reveal-stagger.visible > :nth-child(n+5) { transition-delay: 280ms; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .next .btn { transition: transform .35s var(--ease-out), border-color .35s var(--ease-out), background-color .2s ease; }
+  .next .btn:hover { transform: translateY(-2px); border-color: var(--hover-border); }
+}
+.theme-toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -10px -10px; padding: 0; border: 0; background: none; color: var(--ink-muted); cursor: pointer; border-radius: 980px; }
+.theme-toggle:hover { color: var(--ink); }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: block; } :root[data-theme="dark"] .theme-toggle .moon { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-toggle .sun { display: block; } :root:not([data-theme="light"]) .theme-toggle .moon { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true"><rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="#1d1d1f" style="stroke: var(--logo-stroke)" stroke-width="1.5"/><path d="M28.9 26.4 C27.9 24.3 25.8 23.2 22.9 23.2 C19.4 23.2 17 24.9 17 27.6 C17 30.4 19.4 31.4 23 32.2 C26.8 33 29.3 34.4 29.3 37.4 C29.3 40.3 26.8 42.1 23 42.1 C19.8 42.1 17.3 40.8 16.4 38.4" fill="none" stroke="#f5f5f7" stroke-width="5.8"/><path d="M28.6 45 V20.6 L40 41.2 L51.4 20.6 V45" fill="none" stroke="#0a84ff" stroke-opacity=".92" stroke-width="2.6" stroke-linejoin="round"/></svg><span class="brand-name">Stephan Mannewitz</span></a>
+    <span class="hdr-right"><a class="back" href="./#notes">← All notes</a><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark design"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><a class="lang" href="../notiz-ki-stand.html" lang="de" hreflang="de">DE<span class="sr-only"> – Deutsche Version</span></a></span>
+  </div>
+</header>
+
+<main class="wrap" id="content">
+<article>
+  <span class="label"><span class="cat">AI and work</span> · Experience and research</span>
+  <h1>AI in everyday life: <em>where I think we stand</em></h1>
+  <p class="lede">AI takes work off my hands. But I don’t see layoffs because of it. I run the supply chain at a mid-sized company, and this contradiction keeps me thinking: the technology is racing ahead, while the business changes slowly.</p>
+  <div class="meta">January 1, 2027 · 11 min read</div>
+
+  <p>So I looked into what the evidence shows.</p>
+
+  <div class="verdict">
+    <span class="label">The result in one sentence</span>
+    <p>The pace is real, AI has long been part of things nobody calls AI, and so far the effects on work are not the ones people feared.</p>
+  </div>
+
+  <h2>The pace is measurable</h2>
+  <p>The research organization METR measures how long a human needs for tasks that an AI model can solve on its own half of the time. Most of them are programming tasks. That time span doubles roughly <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">every 3.61 months<span class="sr-only"> (opens in a new window)</span></a>. The uncertainty is large: it could also be two months or five.</p>
+  <p>Behind this is a lot of computing power. The amount used to train large language models has <a href="https://epoch.ai/trends" target="_blank" rel="noopener">grown fivefold<span class="sr-only"> (opens in a new window)</span></a> every year since 2020.</p>
+  <p>There are still limits. Where there is no clear right or wrong, the models’ judgment is still worse than that of experts, according to METR.</p>
+
+  <h2>Where AI is at work without anyone noticing</h2>
+  <p>In Germany, one in three people aged 16 and over uses AI at least once a week, and <a href="https://www.bitkom.org/Presse/Presseinformation/Ein-Drittel-nutzt-KI-mindestens-einmal-pro-Woche" target="_blank" rel="noopener">15% use it every day<span class="sr-only"> (opens in a new window)</span></a>. Most people think of chatbots here. I find the places where AI runs quietly in the background more interesting:</p>
+  <ul>
+    <li><strong>At the checkout:</strong> When you pay by card, an AI can check within milliseconds whether fraud is involved. Visa assigns <a href="https://corporate.visa.com/en/solutions/visa-protect/insights/ai-fraud-detection.html" target="_blank" rel="noopener">risk scores from 0 to 99<span class="sr-only"> (opens in a new window)</span></a>.</li>
+    <li><strong>In the weather forecast:</strong> The European weather center has also been using AI for its forecasts since 2025. For some measures it is <a href="https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ensemble-ai-forecasts-become-operational" target="_blank" rel="noopener">up to 20% better<span class="sr-only"> (opens in a new window)</span></a> than the conventional model, and it uses around 1,000 times less energy. <a href="https://arxiv.org/pdf/2606.02508" target="_blank" rel="noopener">Another analysis<span class="sr-only"> (opens in a new window)</span></a>, however, sees the conventional model ahead for wind at weather stations, especially without statistical post-processing.</li>
+    <li><strong>In the produce aisle:</strong> An Edeka supermarket owner in Bad Fallingbostel, Germany, orders fruit and vegetables with AI in 25 minutes instead of a good hour. By his own account, he <a href="https://lebensmittelpraxis.de/industrie-aktuell/sortiment/48550-obst-und-gemuese-zeitfresser-disposition-wie-ki-den-bestellprozess-verkuerzt-und-abschriften-um-30-prozent-senkt.html" target="_blank" rel="noopener">writes off 30% less produce<span class="sr-only"> (opens in a new window)</span></a>.</li>
+    <li><strong>At the organic waste bin:</strong> In Reutlingen, Germany, an AI with cameras on the garbage truck looks for plastic. If it finds any, the bin is <a href="https://www.staatsanzeiger.de/nachrichten/kreis-und-kommune/ki-muellwagen-in-reutlingen-wer-falsch-trennt-zahlt-drauf/" target="_blank" rel="noopener">left unemptied<span class="sr-only"> (opens in a new window)</span></a>.</li>
+    <li><strong>At the swimming pool:</strong> By the end of 2027, Hamburg is equipping all 20 of its public indoor pools with cameras whose AI <a href="https://www.aerzteblatt.de/news/kunstliche-intelligenz-soll-rettungsschwimmer-in-hamburg-unterstutzen-998cb50e-462e-48ef-8e34-6aa4a0132392" target="_blank" rel="noopener">detects when someone is at risk of drowning<span class="sr-only"> (opens in a new window)</span></a>.</li>
+    <li><strong>In cancer screening:</strong> In a German study of more than 460,000 women, doctors using AI found <a href="https://www.monitor-versorgungsforschung.de/news/ki-verbessert-brustkrebserkennung/" target="_blank" rel="noopener">6.7 instead of 5.7 breast cancers<span class="sr-only"> (opens in a new window)</span></a> per 1,000 women screened. Whether to use the AI was <a href="https://research.uni-luebeck.de/de/projects/praim-prospective-multicenter-observational-study-of-an-integrate/" target="_blank" rel="noopener">up to the doctors themselves<span class="sr-only"> (opens in a new window)</span></a>.</li>
+  </ul>
+
+  <h2>What I see at work</h2>
+  <p>I notice it most in the rollout of Business Central, our new enterprise software (ERP). In the past, a project like this depended heavily on the consultants. I had to wait until an appointment was available or an email was answered. Then a proposal came, and I had to ask specific follow-up questions to understand it.</p>
+  <p>Today I ask the question right away and in context. With bills of materials, for example, there are three ways to post material consumption: forward, backward or manual. I describe the question and talk through possible solutions. There are mistakes, but I’m still much faster. I sometimes joke that the consulting firms are going to have a big problem.</p>
+  <p>It feels like having a team of consultants sitting next to me, and for almost any topic: from contract questions to inventory planning. Analyses have become better and decisions are made faster.</p>
+  <p>My role is changing too. I’m a manager anyway, but by now I also feel like a manager of AI employees. The difference: for many tasks I don’t have to think about who has time right now, because the AI can cover a large part of them. That makes everything quicker and more direct. I still check the results, and the responsibility stays with me.</p>
+  <p>The limit is data quality. Shit in, shit out. Preparing data properly still takes a lot of manual work. That should get easier once the AI is connected directly to the systems, for example through MCP. That is a standard that lets AI access other programs.</p>
+
+  <h2>Why hardly any jobs are disappearing</h2>
+  <p>My impression from practice matches the research. Almost 9,000 executives from seven countries report that, on balance, AI has left employment at their companies <a href="https://www.nber.org/papers/w34836" target="_blank" rel="noopener">practically unchanged<span class="sr-only"> (opens in a new window)</span></a> over three years. In Germany, employment in occupations strongly affected by AI has even <a href="https://idw-online.de/en/news879027" target="_blank" rel="noopener">done better than in the others<span class="sr-only"> (opens in a new window)</span></a> since 2022, according to the Institute for Employment Research (IAB).</p>
+  <p>I see four reasons for this:</p>
+  <ul>
+    <li><strong>The time gets filled again.</strong> In a Danish study of 25,000 workers, 85% of users put the time they save <a href="https://brookings.edu/articles/still-waters-rapid-currents-early-labor-market-transformation-under-generative-ai" target="_blank" rel="noopener">into other tasks<span class="sr-only"> (opens in a new window)</span></a>.</li>
+    <li><strong>Fixing things costs time.</strong> According to a survey by the software company Workday, around 37% of the time saved is lost again <a href="https://www.axios.com/2026/01/14/ai-jobs-productivity-workslop" target="_blank" rel="noopener">to rework<span class="sr-only"> (opens in a new window)</span></a>.</li>
+    <li><strong>Change hurts performance first.</strong> In US manufacturing, even before ChatGPT, the use of AI was followed by <a href="https://www.census.gov/library/working-papers/2025/adrm/CES-WP-25-27.html" target="_blank" rel="noopener">a decline first, then growth<span class="sr-only"> (opens in a new window)</span></a>. Older businesses were hit harder.</li>
+    <li><strong>Many are just getting started.</strong> 57% of German companies with 20 or more employees use AI. Of those users, 59% say they are <a href="https://www.bitkom.org/Presse/Presseinformation/Erstmals-nutzt-die-Mehrheit-der-Unternehmen-KI" target="_blank" rel="noopener">not tapping its potential at all<span class="sr-only"> (opens in a new window)</span></a>.</li>
+  </ul>
+  <p>On top of that, the hours saved are spread across many desks. Even if they add up to one full position, you can’t simply cut it. I rather expect that here and there, positions that become vacant won’t be filled again.</p>
+  <h3>What speaks against this</h3>
+  <p>The effect could be hidden among the youngest. In the US, employment of 22- to 25-year-olds in AI-related occupations is <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/" target="_blank" rel="noopener">19% below the comparison level<span class="sr-only"> (opens in a new window)</span></a>. That is due more to less hiring than to layoffs. The authors stress that this does not prove a cause.</p>
+  <p>Former Siemens CEO Klaus Kleinfeld considers the trend already clear: AI is reducing the number of jobs on offer. In a <a href="https://www.zeit.de/wirtschaft/2026-12/uenstliche-intelligenz-zeitalter-digitalisierung-unternehmen-entwicklung" target="_blank" rel="noopener">guest article for the German weekly DIE ZEIT<span class="sr-only"> (opens in a new window)</span></a> of December 31, 2026, he points to New York: there are <a href="https://pfnyc.org/news/new-yorks-ai-revolution-is-already-transforming-commercial-real-estate-and-entry-level-career-pathways-new-report-from-partnership-for-new-york-city-finds" target="_blank" rel="noopener">40.6% fewer job postings<span class="sr-only"> (opens in a new window)</span></a> there for entry-level workers in design, media and writing than in 2022. At the AI company Anthropic, too, the share of junior roles among technical hires has <a href="https://santageai.com/news/2026/10/18/anthropic-junior-hiring-27-to-9-percent" target="_blank" rel="noopener">fallen from 27% to 9%<span class="sr-only"> (opens in a new window)</span></a>. Both point in the same direction but don’t prove anything yet: postings are not hires, and an AI lab is not a typical business.</p>
+  <p>In Germany, the IAB has so far found only a weak link among 20- to 29-year-olds, and it is not statistically significant. But it is getting stronger over time. Manufacturing and non-academic occupations stand out more. The institute attributes the fact that fewer young people are employed mainly to the weak economy.</p>
+  <p>And AI can pay off: mid-sized companies that use it are <a href="https://www.kfw.de/PDF/Download-Center/Konzernthemen/Research/PDF-Dokumente-Fokus-Volkswirtschaft/Fokus-2026/Fokus-Nr.-558-September-2026-KI-Wirkung.pdf" target="_blank" rel="noopener">around 3.4% more productive<span class="sr-only"> (opens in a new window)</span></a> per full-time employee than comparable companies without AI. Whether that is because of AI, or because successful companies are more likely to adopt it, is left open by KfW, the German development bank behind the study.</p>
+  <h3>Work is more than wages</h3>
+  <p>Kleinfeld asks a question that is missing from the statistics: what happens to us when work disappears? A basic income could ease the burden, he writes, but it can’t give meaning. He would rather put the money into work that is left undone today, for example in care, education and childcare.</p>
+
+  <h2>Copying, combining, inventing</h2>
+  <p>People often say that AI only copies. Humans do that too, often without noticing. In experiments from 1989, participants unintentionally passed off other people’s ideas as their own in <a href="https://www.apa.org/monitor/feb02/glitch" target="_blank" rel="noopener">3 to 9% of cases<span class="sr-only"> (opens in a new window)</span></a>.</p>
+  <p>In a word test with around 100,000 people, language models did <a href="https://www.utoronto.ca/news/ai-more-creative-most-not-all-humans-study" target="_blank" rel="noopener">better than the average<span class="sr-only"> (opens in a new window)</span></a>. Very creative people were clearly ahead of them. However, the test only measures how far apart words are in meaning.</p>
+  <p>An example from mathematics goes further. In May 2026, a model from OpenAI disproved a conjecture from 1946, using tools from a <a href="https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/" target="_blank" rel="noopener">distant field<span class="sr-only"> (opens in a new window)</span></a>. Nine mathematicians checked the proof and wrote it up in a shorter and clearer form.</p>
+  <p>It was about a puzzle with points: how do you place points on a sheet of paper so that as many pairs as possible are exactly the same distance apart? Almost everyone thought an even grid, like on graph paper, was nearly unbeatable. The AI showed that you can do better.</p>
+  <p>Why had nobody thought of it before? Most believed the conjecture was true and wanted to <a href="https://arxiv.org/pdf/2605.20695" target="_blank" rel="noopener">prove it, not disprove it<span class="sr-only"> (opens in a new window)</span></a>. Besides, the right tool was in a different field. Jacob Tsimerman, one of the nine reviewers, had tried a similar approach himself and failed. Attempts like that take a lot of time and often lead nowhere.</p>
+  <p>The AI stuck with this approach. That impressed the experts. The mathematician Timothy Gowers would have recommended the paper for one of the most respected journals without hesitation if it had come from a human.</p>
+  <p>The question had been open for 80 years. After the AI’s proof, it took only a few days for people to <a href="https://teorth.github.io/optimizationproblems/constants/84a.html" target="_blank" rel="noopener">pin down and further improve<span class="sr-only"> (opens in a new window)</span></a> the result, in part again with AI. Nobody knows how long they would have needed on their own.</p>
+  <p>None of this makes an everyday chatbot smarter by itself. It gets better when its maker releases a new version.</p>
+
+  <h2>Who pays when machines do the work?</h2>
+  <p>The state lives off work. In 2025, Germany’s wage tax brought in around €262.7 billion, corporate income tax <a href="https://www.experten.de/id/4950350/steuerrekord-2025-arbeit-und-konsum-tragen-das-wachstum/index.pdf" target="_blank" rel="noopener">€39.2 billion<span class="sr-only"> (opens in a new window)</span></a>. If the share of wages in national income falls by five percentage points, around €35 billion a year will be missing, by <a href="../notiz-sozialstaat.html" hreflang="de">my rough calculation<span class="sr-only"> (German)</span></a>. That is an estimate.</p>
+  <p>Kleinfeld describes the same problem and reminds us that there has been a shift like this before. When wealth moved from land to factories, states introduced the modern income tax, Prussia for example in 1891. Now, he says, data is the new basis of power. Because AI is trained on the collected knowledge of humanity, the returns should not go to the corporations alone.</p>
+  <p>I think a robot tax is the wrong approach. With software, it’s hard to define what a robot even is. In 2018, South Korea cut tax benefits for automation for large companies. After that, <a href="https://itif.org/publications/2026/02/09/industries-impacted-by-quasi-robot-tax-south-korea-reduced-industrial-robot-installations/" target="_blank" rel="noopener">fewer robots were installed<span class="sr-only"> (opens in a new window)</span></a> than in comparable industries in Japan. No effect on overall employment could be shown.</p>
+  <p>Kleinfeld points to a newer idea, the token tax. Tokens are the small units of text that an AI model processes and that providers bill by. What gets counted is clearer here than with the term “robot”. In August 2026, <a href="https://fortune.com/2026/09/01/bill-tax-ai-tokens-fund-jobs-technology-unemployment/" target="_blank" rel="noopener">a bill<span class="sr-only"> (opens in a new window)</span></a> on this was introduced in the US Congress. Experts at the International Monetary Fund <a href="https://www.imf.org/en/Blogs/Articles/2024/06/17/fiscal-policy-can-help-broaden-the-gains-of-ai-to-humanity" target="_blank" rel="noopener">advised against a special tax on AI<span class="sr-only"> (opens in a new window)</span></a> back in 2024 because it could slow investment. They recommended taxing capital income more heavily.</p>
+  <p>I’m more in favor of placing a higher tax on the companies that make money with AI, and not mainly on the people who work. It will be interesting to see how AI affects profits. What exactly such a tax should look like still needs a thorough look. Kleinfeld urges us to hurry and gives us 15 years. I don’t see an acute shortfall because of AI today, since hardly any jobs are disappearing so far. But the rules should be in place before that changes.</p>
+
+  <h2>The end of 2027</h2>
+  <p>The forecasts are far apart. The six researchers of the AI Futures Project expect, with median dates between May and November 2027, an AI that <a href="https://www.forbes.com/sites/anishasircar/2026/11/12/ai-futures-project-pulls-its-intelligence-explosion-forecast-into-2027/" target="_blank" rel="noopener">fully automates programming<span class="sr-only"> (opens in a new window)</span></a> and keeps up with the best in research. They have already moved their dates several times, in both directions.</p>
+  <p>Stanford University sounds more sober. For 2027, computer scientist James Landay expects <a href="https://hai.stanford.edu/news/what-will-happen-in-ai-in-2027-eight-predictions-from-stanford-hai-experts" target="_blank" rel="noopener">more robots for simple tasks<span class="sr-only"> (opens in a new window)</span></a>, for example in factories, but also demos that suggest more autonomy than is really there. In his view, it will take a few more years until robots are truly that autonomous.</p>
+  <p>My own assumption: by the end of 2027, AI will handle much longer tasks in one go, mainly on the computer and where the result can be checked. Setting goals and taking responsibility remains our job. In mid-sized companies this will arrive later, because processes change more slowly than software.</p>
+  <p>If you want to know whether AI is doing any good in your own business, you should therefore measure whole processes, for example the lead time of an order. Minutes saved don’t tell you much.</p>
+  <p>What Kleinfeld misses most is the will to help shape things. Only 8% of Germans believe that the next generation <a href="https://www.edelman.com/de/de/trust/2026/trust-barometer" target="_blank" rel="noopener">will be better off<span class="sr-only"> (opens in a new window)</span></a>. At work, you can start small: pick one process, try AI, measure the result.</p>
+
+  <div class="note">
+    <p class="note-intro"><strong>About the research:</strong> Researched and written with the help of AI, with figures backed by sources or marked as estimates. The sources are linked directly in the text, as of January 1, 2027; many of them are in German. Klaus Kleinfeld’s guest article is titled <a href="https://www.zeit.de/wirtschaft/2026-12/uenstliche-intelligenz-zeitalter-digitalisierung-unternehmen-entwicklung" target="_blank" rel="noopener">“Wem gehört das Zeitalter der künstlichen Intelligenz?”<span class="sr-only"> (opens in a new window)</span></a> (“Who owns the age of artificial intelligence?”) and appeared in DIE ZEIT on December 31, 2026. The figures from Visa, the weather center, Workday and the Edeka store owner come from the providers and users themselves. This is a translation of the German original.</p>
+  </div>
+</article>
+<nav class="next" aria-label="More notes">
+  <a class="btn" href="notiz-ki-arbeitsalltag.html">Older note: AI at work →</a>
+  <a class="btn" href="./#notes">All notes</a>
+</nav>
+</main>
+
+<footer><div class="wrap"><span>© 2027 Stephan Mannewitz</span><span><a href="./">Home</a> · <a href="../impressum.html" hreflang="de">Legal notice (German)</a> · <a href="../datenschutz.html" hreflang="de">Privacy policy (German)</a> · <a href="https://www.linkedin.com/in/stephan-mannewitz/" target="_blank" rel="noopener">LinkedIn ↗<span class="sr-only"> (opens in a new window)</span></a></span></div></footer>
+<script>
+(function () {
+  var meta = document.querySelector('article .meta'); if (!meta) return;
+  var els = [];
+  for (var el = meta.nextElementSibling; el; el = el.nextElementSibling) {
+    el.classList.add(el.classList.contains('figures') ? 'reveal-stagger' : 'reveal'); els.push(el);
+  }
+  var nav = document.querySelector('nav.next'); if (nav) { nav.classList.add('reveal-stagger'); els.push(nav); }
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('visible'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme-toggle');
+  var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  function current() { return root.getAttribute('data-theme') || (mq && !mq.matches ? 'light' : 'dark'); }
+  function label() { btn.setAttribute('aria-label', current() === 'dark' ? 'Switch to light design' : 'Switch to dark design'); }
+  btn.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', next === 'dark' ? '#000000' : '#f7f5f0'); });
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener('change', label);
+  label();
+})();
+</script>
+<script data-goatcounter="https://smannewitz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
